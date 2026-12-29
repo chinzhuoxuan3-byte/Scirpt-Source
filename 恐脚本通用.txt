@@ -1,0 +1,3989 @@
+--Yskid。
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+local player = game:GetService("Players").LocalPlayer
+local plrId = player.UserId
+local filename = "script_count_" .. plrId .. ".txt"
+local count = 0
+if pcall(function() return readfile(filename) end) then
+    local data = readfile(filename)
+    count = tonumber(data) or 0
+end
+count = count + 1
+pcall(function() writefile(filename, tostring(count)) end)
+kbTadaAsset = nil
+task.spawn(function()
+    local ok, data = pcall(function() return game:HttpGet("https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/TADA.WAV") end)
+    if ok and data then
+        pcall(function()
+            if makefolder and not isfolder("恐脚本") then makefolder("恐脚本") end
+            writefile("恐脚本/TADA.WAV", data)
+        end)
+        local ok2, asset = pcall(function() return getcustomasset("恐脚本/TADA.WAV") end)
+        if ok2 and asset then kbTadaAsset = asset end
+    end
+end)
+kbDingAsset = nil
+task.spawn(function()
+    local ok, data = pcall(function() return game:HttpGet("https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/DING.WAV") end)
+    if ok and data then
+        pcall(function()
+            if makefolder and not isfolder("恐脚本") then makefolder("恐脚本") end
+            writefile("恐脚本/DING.WAV", data)
+        end)
+        local ok2, asset = pcall(function() return getcustomasset("恐脚本/DING.WAV") end)
+        if ok2 and asset then kbDingAsset = asset end
+    end
+end)
+kbPlayDing = function()
+    if kbToggleSoundMuted then return end
+    if not kbDingAsset then
+        pcall(function()
+            local asset = getcustomasset("恐脚本/DING.WAV")
+            if asset then kbDingAsset = asset end
+        end)
+    end
+    if not kbDingAsset then return end
+    pcall(function()
+        local kbDingSound = Instance.new("Sound")
+        kbDingSound.SoundId = kbDingAsset
+        kbDingSound.Volume = 2
+        kbDingSound.Parent = game:GetService("SoundService")
+        game:GetService("SoundService"):PlayLocalSound(kbDingSound)
+        kbDingSound.Ended:Connect(function() kbDingSound:Destroy() end)
+    end)
+end
+kbPlayTada = function()
+    if not kbTadaAsset then
+        pcall(function()
+            local asset = getcustomasset("恐脚本/TADA.WAV")
+            if asset then kbTadaAsset = asset end
+        end)
+    end
+    if not kbTadaAsset then return end
+    pcall(function()
+        local kbTadaSound = Instance.new("Sound")
+        kbTadaSound.SoundId = kbTadaAsset
+        kbTadaSound.Volume = 2
+        kbTadaSound.Parent = game:GetService("SoundService")
+        game:GetService("SoundService"):PlayLocalSound(kbTadaSound)
+        kbTadaSound.Ended:Connect(function() kbTadaSound:Destroy() end)
+    end)
+end
+local Player = player
+local TweenService = game:GetService("TweenService")
+local HttpService = game:GetService("HttpService")
+local kbPopupSoundMuted = false
+pcall(function()
+    local kbCfgFolder2 = "恐脚本/配置"
+    local kbAutoPath2 = kbCfgFolder2 .. "/autoload.txt"
+    if isfile(kbAutoPath2) then
+        local nm = readfile(kbAutoPath2)
+        if nm and nm ~= "" then
+            local path = kbCfgFolder2 .. "/" .. nm .. ".json"
+            if isfile(path) then
+                local data = HttpService:JSONDecode(readfile(path))
+                if type(data) == "table" then
+                    local saved = data["SettingsTab/关闭开头弹窗音效"]
+                    if saved and saved.t == "Toggle" then
+                        kbPopupSoundMuted = saved.v
+                    end
+                end
+            end
+        end
+    end
+end)
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+local pendingSliderValues = {}
+local sliderReleaseActions = {}
+UserInputService.InputEnded:Connect(function(input, gameProcessed)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        for id, value in pairs(pendingSliderValues) do
+            if sliderReleaseActions[id] then sliderReleaseActions[id](value) end
+            pendingSliderValues[id] = nil
+        end
+    end
+end)
+if not kbPopupSoundMuted then kbPlayDing() end
+WindUI:Notify({
+    Title = "恐脚本--通用",
+    Content = "作者：恐拜大帝\nQQ：3999698324\n感谢ROB支持",
+    Icon = "rbxassetid://5107182114",
+    Duration = 5,
+})
+task.wait(1.5)
+if not kbPopupSoundMuted then kbPlayDing() end
+WindUI:Notify({
+    Title = "永久免费",
+    Content = "恐脚本永久免费如果你是花钱购买，请联系商家退款",
+    Duration = 5,
+})
+local jumpFloatActive = false
+local jumpFloatGui = nil
+local jumpFloatBtn = nil
+local jumpPanel = nil
+local jumpHeight = 60
+local espEnabled = false
+local espBillboards = {}
+local espConnections = {}
+local espHighlights = {}
+local lastEspUpdate = 0
+local lastQuickFlash = 0
+local espRenderConn = nil
+local espCleanupActive = false
+local myLastPos = nil
+local espUpdateInterval = 0.1
+local quickFlashInterval = 5
+local isQuickFlashing = false
+local function cleanupESP(player)
+    local char = player.Character
+    if char then
+        pcall(function()
+            local hl = char:FindFirstChild("EspHighlight")
+            if hl then hl:Destroy() end
+        end)
+        pcall(function()
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                local bb = hrp:FindFirstChild("EspBillboard")
+                if bb then bb:Destroy() end
+            end
+        end)
+    end
+    espBillboards[player] = nil
+    espHighlights[player] = nil
+end
+local function disconnectEspEvents(player)
+    if espConnections[player] then
+        for _, conn in ipairs(espConnections[player]) do
+            pcall(function() conn:Disconnect() end)
+        end
+        espConnections[player] = nil
+    end
+end
+local function createESP(player)
+    if player == LocalPlayer then return end
+    local char = player.Character
+    if not char then return end
+    pcall(function()
+        local hl = char:FindFirstChild("EspHighlight")
+        if hl then hl:Destroy() end
+    end)
+    pcall(function()
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            local bb = hrp:FindFirstChild("EspBillboard")
+            if bb then bb:Destroy() end
+        end
+    end)
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then
+        task.spawn(function()
+            local success = pcall(function() char:WaitForChild("HumanoidRootPart", 5) end)
+            if success and espEnabled and player.Parent then createESP(player) end
+        end)
+        return
+    end
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "EspHighlight"
+    highlight.Parent = char
+    highlight.FillTransparency = 0.5
+    highlight.FillColor = Color3.fromRGB(255, 255, 0)
+    highlight.OutlineColor = Color3.fromRGB(255, 255, 0)
+    highlight.OutlineTransparency = 0
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    espHighlights[player] = highlight
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "EspBillboard"
+    billboard.Parent = hrp
+    billboard.Size = UDim2.new(0, 200, 0, 50)
+    billboard.StudsOffset = Vector3.new(0, 3, 0)
+    billboard.AlwaysOnTop = true
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Name = "NameLabel"
+    nameLabel.Parent = billboard
+    nameLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = player.Name
+    nameLabel.TextColor3 = Color3.fromRGB(255, 255, 0)
+    nameLabel.TextStrokeTransparency = 0
+    nameLabel.TextSize = 14
+    nameLabel.Font = Enum.Font.SourceSansBold
+    local distLabel = Instance.new("TextLabel")
+    distLabel.Name = "DistLabel"
+    distLabel.Parent = billboard
+    distLabel.Size = UDim2.new(1, 0, 0.5, 0)
+    distLabel.Position = UDim2.new(0, 0, 0.5, 0)
+    distLabel.BackgroundTransparency = 1
+    distLabel.Text = "0m"
+    distLabel.TextColor3 = Color3.fromRGB(255, 255, 0)
+    distLabel.TextStrokeTransparency = 0
+    distLabel.TextSize = 12
+    distLabel.Font = Enum.Font.SourceSans
+    espBillboards[player] = billboard
+end
+local function setupPlayerESP(player)
+    if player == LocalPlayer then return end
+    if espConnections[player] then
+        for _, conn in ipairs(espConnections[player]) do
+            pcall(function() conn:Disconnect() end)
+        end
+    end
+    espConnections[player] = {}
+    local charAddedConn = player.CharacterAdded:Connect(function(char)
+        task.spawn(function()
+            pcall(function() char:WaitForChild("HumanoidRootPart", 5) end)
+            if espEnabled then
+                task.wait(0.1)
+                createESP(player)
+            end
+        end)
+    end)
+    local charRemovingConn = player.CharacterRemoving:Connect(function()
+        cleanupESP(player)
+    end)
+    table.insert(espConnections[player], charAddedConn)
+    table.insert(espConnections[player], charRemovingConn)
+    if player.Character and espEnabled then createESP(player) end
+end
+Players.PlayerAdded:Connect(function(player)
+    if espEnabled then task.spawn(function() setupPlayerESP(player) end) end
+    if AntiFlingEnabled then task.spawn(function() setupAntiFlingForPlayer(player) end) end
+end)
+Players.PlayerRemoving:Connect(function(player)
+    cleanupESP(player)
+    disconnectEspEvents(player)
+end)
+local function quickFlashCleanup() end
+local function startEspLoops()
+    if espRenderConn then return end
+    espCleanupActive = true
+    espRenderConn = task.spawn(function()
+        while espCleanupActive do
+            local myChar = LocalPlayer.Character
+            local myPos = myChar and myChar:FindFirstChild("HumanoidRootPart") and myChar.HumanoidRootPart.Position
+            for _, player in ipairs(Players:GetPlayers()) do
+                if player == LocalPlayer then continue end
+                local char = player.Character
+                local hasBillboard = espBillboards[player] and espBillboards[player].Parent
+                local hasHighlight = espHighlights[player] and espHighlights[player].Parent
+                if char and char:FindFirstChild("HumanoidRootPart") then
+                    if not hasBillboard or not hasHighlight then
+                        pcall(function() createESP(player) end)
+                    elseif myPos then
+                        local billboard = espBillboards[player]
+                        local distLabel = billboard and billboard:FindFirstChild("DistLabel")
+                        if distLabel then
+                            local dist = (char.HumanoidRootPart.Position - myPos).Magnitude
+                            distLabel.Text = string.format("%.0fm", dist)
+                        end
+                    end
+                else
+                    if hasBillboard or hasHighlight then
+                        pcall(function() cleanupESP(player) end)
+                    end
+                end
+            end
+            task.wait(0.1)
+        end
+    end)
+end
+local function stopEspLoops()
+    espCleanupActive = false
+    espRenderConn = nil
+end
+local infiniteJumpConn = nil
+local NightVisionEnabled = false
+local AutoTranslateEnabled = false
+local FollowNearestEnabled = false
+local LockViewEnabled = false
+local CrosshairEnabled = false
+local CrosshairSpinEnabled = false
+local translateLoop = nil
+local translatedTexts = {}
+local speedAntiPull = nil
+local SpinEnabled = false
+local SpinSpeed = 360
+local spinConnection = nil
+local antiAFKEnabled = false
+local antiAFKConnection = nil
+local UIButtons = {}
+local AntiFlingEnabled = false
+local AntiFlingConnection = nil
+local antiFlingOriginalStates = {}
+local antiFlingCharAddedConns = {}
+local FieldOfViewValue = 70
+local CameraModeConn = nil
+local FOVConn = nil
+local function disablePlayerCollision(player)
+    if player == LocalPlayer then return end
+    local char = player.Character
+    if not char then return end
+    pcall(function()
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                if antiFlingOriginalStates[part] == nil then antiFlingOriginalStates[part] = part.CanCollide end
+                part.CanCollide = false
+            end
+        end
+    end)
+end
+local function enablePlayerCollision(player)
+    if player == LocalPlayer then return end
+    local char = player.Character
+    if not char then return end
+    pcall(function()
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                if antiFlingOriginalStates[part] ~= nil then
+                    part.CanCollide = antiFlingOriginalStates[part]
+                    antiFlingOriginalStates[part] = nil
+                end
+            end
+        end
+    end)
+end
+local function enableAllPlayersCollision()
+    for part, state in pairs(antiFlingOriginalStates) do
+        pcall(function() if part and part.Parent then part.CanCollide = state end end)
+    end
+    antiFlingOriginalStates = {}
+end
+local function setupAntiFlingForPlayer(player)
+    if player == LocalPlayer then return end
+    disablePlayerCollision(player)
+    if antiFlingCharAddedConns[player] then
+        pcall(function() antiFlingCharAddedConns[player]:Disconnect() end)
+    end
+    antiFlingCharAddedConns[player] = player.CharacterAdded:Connect(function(char)
+        if not AntiFlingEnabled then return end
+        task.spawn(function()
+            task.wait(0.3)
+            if AntiFlingEnabled and player.Parent then disablePlayerCollision(player) end
+        end)
+    end)
+end
+local function cleanupAntiFlingForPlayer(player)
+    if antiFlingCharAddedConns[player] then
+        pcall(function() antiFlingCharAddedConns[player]:Disconnect() end)
+        antiFlingCharAddedConns[player] = nil
+    end
+    enablePlayerCollision(player)
+end
+local function startAntiFling()
+    if AntiFlingConnection then AntiFlingConnection:Disconnect() end
+    for _, p in ipairs(Players:GetPlayers()) do setupAntiFlingForPlayer(p) end
+    local lastAntiFlingCheck = 0
+    AntiFlingConnection = RunService.Heartbeat:Connect(function()
+        local now = tick()
+        if now - lastAntiFlingCheck >= 0.5 then
+            lastAntiFlingCheck = now
+            for _, p in ipairs(Players:GetPlayers()) do
+                if p ~= LocalPlayer and p.Character then
+                    pcall(function()
+                        for _, part in ipairs(p.Character:GetDescendants()) do
+                            if part:IsA("BasePart") and part.CanCollide then
+                                if antiFlingOriginalStates[part] == nil then antiFlingOriginalStates[part] = part.CanCollide end
+                                part.CanCollide = false
+                            end
+                        end
+                    end)
+                end
+            end
+        end
+        local char = LocalPlayer.Character
+        if char then
+            local root = char:FindFirstChild("HumanoidRootPart")
+            if root then
+                if root.AssemblyLinearVelocity.Magnitude > 100 then root.AssemblyLinearVelocity = Vector3.zero end
+                if root.AssemblyAngularVelocity.Magnitude > 20 then root.AssemblyAngularVelocity = Vector3.zero end
+            end
+        end
+    end)
+end
+local function stopAntiFling()
+    if AntiFlingConnection then AntiFlingConnection:Disconnect() end
+    AntiFlingConnection = nil
+    for player, conn in pairs(antiFlingCharAddedConns) do
+        pcall(function() conn:Disconnect() end)
+    end
+    antiFlingCharAddedConns = {}
+    enableAllPlayersCollision()
+end
+Players.PlayerRemoving:Connect(function(player)
+    cleanupAntiFlingForPlayer(player)
+end)
+local function startSpin()
+    if spinConnection then spinConnection:Disconnect() end
+    spinConnection = nil
+    pcall(function() if getgenv().kbSpinBAV then getgenv().kbSpinBAV:Destroy() end end)
+    local char = LocalPlayer.Character
+    if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+    local root = char.HumanoidRootPart
+    getgenv().kbSpinBAV = Instance.new("BodyAngularVelocity")
+    getgenv().kbSpinBAV.Name = "KbSpinBAV"
+    getgenv().kbSpinBAV.Parent = root
+    getgenv().kbSpinBAV.AngularVelocity = Vector3.new(0, math.rad(SpinSpeed), 0)
+    getgenv().kbSpinBAV.MaxTorque = Vector3.new(0, 1e9, 0)
+    getgenv().kbSpinBAV.P = 10000
+    spinConnection = RunService.Heartbeat:Connect(function()
+        if getgenv().kbSpinBAV and getgenv().kbSpinBAV.Parent then
+            getgenv().kbSpinBAV.AngularVelocity = Vector3.new(0, math.rad(SpinSpeed), 0)
+        end
+    end)
+end
+local function stopSpin()
+    SpinEnabled = false
+    if spinConnection then spinConnection:Disconnect() end
+    spinConnection = nil
+    pcall(function() if getgenv().kbSpinBAV then getgenv().kbSpinBAV:Destroy() end end)
+end
+local function startAntiAFK()
+    if antiAFKConnection then antiAFKConnection:Disconnect() end
+    antiAFKConnection = LocalPlayer.Idled:Connect(function()
+        local vu = game:GetService("VirtualUser")
+        vu:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+        wait(1)
+        vu:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+    end)
+end
+local function stopAntiAFK()
+    if antiAFKConnection then antiAFKConnection:Disconnect() end
+    antiAFKConnection = nil
+end
+local function getHumanoid()
+    local char = LocalPlayer.Character
+    if char then return char:FindFirstChild("Humanoid") end
+end
+local InfiniteJumpEnabled = false
+
+local function setupInfiniteJump()
+    local char = LocalPlayer.Character
+    if not char then return end
+    local humanoid = char:WaitForChild("Humanoid")
+    local rootPart = char:WaitForChild("HumanoidRootPart")
+    if infiniteJumpConn then infiniteJumpConn:Disconnect() end
+    infiniteJumpConn = humanoid:GetPropertyChangedSignal("Jump"):Connect(function()
+        if not InfiniteJumpEnabled then return end
+        if humanoid.Jump then
+            rootPart.Velocity = Vector3.new(rootPart.Velocity.X, 50, rootPart.Velocity.Z)
+        end
+    end)
+end
+local function stopInfiniteJump()
+    if infiniteJumpConn then infiniteJumpConn:Disconnect() end
+    infiniteJumpConn = nil
+end
+
+
+local KBLock = { enabled = false, target = nil, conn = nil, range = 1.5, faceTarget = false, sink = false, sinkDepth = 0 }
+local function startLock(targetPlayer)
+    if KBLock.conn then KBLock.conn:Disconnect() end
+    KBLock.target = targetPlayer
+    KBLock.enabled = true
+    KBLock.conn = RunService.Heartbeat:Connect(function()
+        if not KBLock.enabled then return end
+        if not KBLock.target then return end
+        local tChar = KBLock.target.Character
+        if not tChar or not tChar:FindFirstChild("HumanoidRootPart") then return end
+        local myChar = LocalPlayer.Character
+        if not myChar or not myChar:FindFirstChild("HumanoidRootPart") then return end
+        local myRoot = myChar.HumanoidRootPart
+        local tRoot = tChar.HumanoidRootPart
+        local myHum = myChar:FindFirstChildOfClass("Humanoid")
+        local offset = CFrame.new(0, 0, KBLock.range)
+        local goalCF = tRoot.CFrame * offset
+        if KBLock.faceTarget then
+            goalCF = CFrame.new(goalCF.Position, tRoot.Position)
+            if KBLock.sink and KBLock.sinkDepth > 0 then
+                goalCF = goalCF * CFrame.Angles(math.rad(25), 0, 0)
+            end
+        end
+        if KBLock.sink and KBLock.sinkDepth > 0 then
+            goalCF = CFrame.new(goalCF.Position.X, goalCF.Position.Y - KBLock.sinkDepth, goalCF.Position.Z) * goalCF.Rotation
+        end
+        if myChar.PrimaryPart then
+            myChar:PivotTo(goalCF)
+        else
+            myRoot.CFrame = goalCF
+        end
+        if myHum then myHum:ChangeState(Enum.HumanoidStateType.Climbing) end
+    end)
+    WindUI:Notify({ Title = "锁人", Content = "开始锁定 " .. targetPlayer.Name, Duration = 3 })
+end
+local function stopLock()
+    KBLock.enabled = false
+    if KBLock.conn then KBLock.conn:Disconnect() end
+    KBLock.conn = nil
+    KBLock.target = nil
+    local myChar = LocalPlayer.Character
+    if myChar then
+        local myHum = myChar:FindFirstChildOfClass("Humanoid")
+        if myHum then
+            myHum:ChangeState(Enum.HumanoidStateType.Running)
+        end
+    end
+    WindUI:Notify({ Title = "锁人", Content = "已停止锁人", Duration = 3 })
+end
+local function updateCameraMode()
+    if ForceFirstPersonEnabled then
+        Camera.CameraMode = Enum.CameraMode.LockFirstPerson
+    elseif ForceThirdPersonEnabled then
+        Camera.CameraMode = Enum.CameraMode.Classic
+    end
+end
+local function startCameraModeLoop()
+    if CameraModeConn then CameraModeConn:Disconnect() end
+    CameraModeConn = RunService.RenderStepped:Connect(function()
+        if ForceFirstPersonEnabled then
+            if Camera.CameraMode ~= Enum.CameraMode.LockFirstPerson then Camera.CameraMode = Enum.CameraMode.LockFirstPerson end
+        elseif ForceThirdPersonEnabled then
+            if Camera.CameraMode ~= Enum.CameraMode.Classic then Camera.CameraMode = Enum.CameraMode.Classic end
+        end
+    end)
+    if FOVConn then FOVConn:Disconnect() end
+    FOVConn = RunService.RenderStepped:Connect(function()
+        if Camera.FieldOfView ~= FieldOfViewValue then Camera.FieldOfView = FieldOfViewValue end
+    end)
+end
+local function stopCameraModeLoop()
+    if CameraModeConn then CameraModeConn:Disconnect() end
+    CameraModeConn = nil
+    if FOVConn then FOVConn:Disconnect() end
+    FOVConn = nil
+    Camera.CameraMode = Enum.CameraMode.Classic
+    Camera.FieldOfView = 70
+end
+local CrosshairGui = nil
+local CrosshairFrame = nil
+local function createCrosshair()
+    if CrosshairGui then return end
+    CrosshairGui = Instance.new("ScreenGui")
+    CrosshairGui.Name = "CrosshairGui"
+    CrosshairGui.Parent = LocalPlayer.PlayerGui
+    CrosshairGui.ResetOnSpawn = false
+    CrosshairGui.IgnoreGuiInset = true
+    CrosshairFrame = Instance.new("Frame")
+    CrosshairFrame.Name = "Crosshair"
+    CrosshairFrame.Parent = CrosshairGui
+    CrosshairFrame.Size = UDim2.new(0, 30, 0, 30)
+    CrosshairFrame.Position = UDim2.new(0.5, -15, 0.5, -15)
+    CrosshairFrame.BackgroundTransparency = 1
+    CrosshairFrame.Visible = false
+    local hLine = Instance.new("Frame")
+    hLine.Parent = CrosshairFrame
+    hLine.Size = UDim2.new(1, 0, 0, 2)
+    hLine.Position = UDim2.new(0, 0, 0.5, -1)
+    hLine.BackgroundColor3 = Color3.new(1,1,1)
+    hLine.BorderSizePixel = 0
+    local vLine = Instance.new("Frame")
+    vLine.Parent = CrosshairFrame
+    vLine.Size = UDim2.new(0, 2, 1, 0)
+    vLine.Position = UDim2.new(0.5, -1, 0, 0)
+    vLine.BackgroundColor3 = Color3.new(1,1,1)
+    vLine.BorderSizePixel = 0
+    local dot = Instance.new("Frame")
+    dot.Parent = CrosshairFrame
+    dot.Size = UDim2.new(0, 6, 0, 6)
+    dot.Position = UDim2.new(0.5, -3, 0.5, -3)
+    dot.BackgroundColor3 = Color3.new(1,1,1)
+    dot.BorderSizePixel = 0
+    local dotCorner = Instance.new("UICorner")
+    dotCorner.CornerRadius = UDim.new(1,0)
+    dotCorner.Parent = dot
+end
+local crosshairLastUpdate = 0
+local crosshairConn = nil
+local function startCrosshairLoop()
+    if crosshairConn then return end
+    crosshairConn = RunService.Heartbeat:Connect(function()
+        local now = tick()
+        if now - crosshairLastUpdate < 0.2 then return end
+        crosshairLastUpdate = now
+        if not CrosshairEnabled then
+            if CrosshairFrame then CrosshairFrame.Visible = false end
+            return
+        end
+        if not CrosshairGui then createCrosshair() end
+        if CrosshairSpinEnabled then
+            CrosshairFrame.Rotation = (CrosshairFrame.Rotation + 2) % 360
+        else
+            CrosshairFrame.Rotation = 0
+        end
+        CrosshairFrame.Visible = true
+    end)
+end
+local function stopCrosshairLoop()
+    if crosshairConn then crosshairConn:Disconnect() end
+    crosshairConn = nil
+    if CrosshairFrame then CrosshairFrame.Visible = false end
+end
+local isStealing = false
+local function stealAllItems()
+    if isStealing then return 0 end
+    isStealing = true
+    local count = 0
+    local myBackpack = LocalPlayer:FindFirstChild("Backpack")
+    if not myBackpack then
+        myBackpack = Instance.new("Backpack")
+        myBackpack.Parent = LocalPlayer
+    end
+    for _, targetPlayer in ipairs(Players:GetPlayers()) do
+        if targetPlayer == LocalPlayer or not targetPlayer.Character then continue end
+        local itemContainers = {
+            targetPlayer:FindFirstChild("Backpack"),
+            targetPlayer:FindFirstChild("Inventory"),
+            targetPlayer:FindFirstChild("Storage"),
+            targetPlayer:FindFirstChild("Bag"),
+            targetPlayer.Character:FindFirstChild("Backpack")
+        }
+        for _, container in ipairs(itemContainers) do
+            if not container then continue end
+            for _, item in ipairs(container:GetChildren()) do
+                if item:IsA("Tool") or item:IsA("Model") or item:IsA("Part") or item:IsA("Accessory") then
+                    local success = pcall(function() item.Parent = myBackpack end)
+                    if success then count = count + 1; task.wait(0.1) end
+                end
+            end
+        end
+    end
+    isStealing = false
+    return count
+end
+local function beautifyStats()
+    local leaderstats = LocalPlayer:FindFirstChild("leaderstats")
+    if leaderstats then
+        for _, stat in ipairs(leaderstats:GetChildren()) do
+            if stat:IsA("IntValue") or stat:IsA("NumberValue") then stat.Value = 999 end
+        end
+    end
+    local stats = LocalPlayer:FindFirstChild("Stats") or LocalPlayer:FindFirstChild("stats")
+    if stats then
+        for _, v in ipairs(stats:GetChildren()) do
+            if v:IsA("IntValue") or v:IsA("NumberValue") then v.Value = 999 end
+        end
+    end
+end
+local function isEnglish(text)
+    if not text or text == "" then return false end
+    local englishCount = 0
+    local totalCount = 0
+    for char in text:gmatch(".") do
+        local byte = string.byte(char)
+        if byte then
+            totalCount = totalCount + 1
+            if (byte >= 65 and byte <= 90) or (byte >= 97 and byte <= 122) then
+                englishCount = englishCount + 1
+            end
+        end
+    end
+    if totalCount == 0 then return false end
+    return (englishCount / totalCount) > 0.5
+end
+local function translateText(text)
+    if not text or text == "" or #text < 2 then return nil end
+    if translatedTexts[text] then return translatedTexts[text] end
+    local success, result = pcall(function()
+        local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" .. HttpService:UrlEncode(text)
+        local response = game:HttpGet(url)
+        local decoded = HttpService:JSONDecode(response)
+        if decoded and decoded[1] and decoded[1][1] and decoded[1][1][1] then return decoded[1][1][1] end
+        return nil
+    end)
+    if success and result then translatedTexts[text] = result; return result end
+    return nil
+end
+local function processTextObject(obj)
+    if not AutoTranslateEnabled then return end
+    if not obj:IsA("TextLabel") and not obj:IsA("TextButton") and not obj:IsA("TextBox") then return end
+    local originalText = obj.Text
+    if not originalText or originalText == "" then return end
+    if not isEnglish(originalText) then return end
+    local translated = translateText(originalText)
+    if translated and translated ~= originalText then obj.Text = translated end
+end
+local function scanAndTranslate(container, maxCount)
+    local c = 0
+    for _, obj in ipairs(container:GetDescendants()) do
+        if c >= maxCount then break end
+        if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
+            if isEnglish(obj.Text) then processTextObject(obj); c = c + 1 end
+        end
+    end
+end
+local function startAutoTranslate()
+    if translateLoop then return end
+    translateLoop = true
+    task.spawn(function()
+        while translateLoop and AutoTranslateEnabled do
+            local PlayerGui = LocalPlayer:FindFirstChild("PlayerGui")
+            if PlayerGui then scanAndTranslate(PlayerGui, 5) end
+            pcall(function()
+                for _, gui in ipairs(CoreGui:GetChildren()) do
+                    if gui:IsA("ScreenGui") then scanAndTranslate(gui, 5) end
+                end
+            end)
+            task.wait(0.1)
+        end
+    end)
+end
+local function stopAutoTranslate()
+    translateLoop = false
+end
+local function teleportToPlayer(p)
+    if p and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+        local myChar = LocalPlayer.Character
+        if myChar and myChar:FindFirstChild("HumanoidRootPart") then
+            myChar.HumanoidRootPart.CFrame = p.Character.HumanoidRootPart.CFrame + Vector3.new(0, 0, 3)
+        end
+    end
+end
+local function getNearestPlayer()
+    local nearest = nil
+    local minDist = math.huge
+    local myPos = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and LocalPlayer.Character.HumanoidRootPart.Position
+    if not myPos then return nil end
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            local dist = (p.Character.HumanoidRootPart.Position - myPos).Magnitude
+            if dist < minDist then minDist = dist; nearest = p end
+        end
+    end
+    return nearest
+end
+local function powerfulFling(targetPlayer)
+    if not targetPlayer or not targetPlayer.Character then
+        WindUI:Notify({ Title = "提示", Content = "目标玩家无效", Duration = 3 })
+        return
+    end
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local root = hum and hum.RootPart
+    local tChar = targetPlayer.Character
+    local tHum = tChar:FindFirstChildOfClass("Humanoid")
+    local tRoot = tHum and tHum.RootPart
+    local tHead = tChar:FindFirstChild("Head")
+    local acc = tChar:FindFirstChildOfClass("Accessory")
+    local handle = acc and acc:FindFirstChild("Handle")
+    if not char or not hum or not root then
+        WindUI:Notify({ Title = "提示", Content = "你的角色无效", Duration = 3 })
+        return
+    end
+    if root.Velocity.Magnitude < 50 then getgenv().OldPos = root.CFrame end
+    if not getgenv().FPDH then getgenv().FPDH = Workspace.FallenPartsDestroyHeight end
+    if tHead then
+        Workspace.CurrentCamera.CameraSubject = tHead
+    elseif not tHead and handle then
+        Workspace.CurrentCamera.CameraSubject = handle
+    elseif tHum and tRoot then
+        Workspace.CurrentCamera.CameraSubject = tHum
+    end
+    if not tChar:FindFirstChildWhichIsA("BasePart") then
+        WindUI:Notify({ Title = "提示", Content = "目标没有有效部位", Duration = 3 })
+        return
+    end
+    local FPos = function(bp, pos, ang)
+        root.CFrame = CFrame.new(bp.Position) * pos * ang
+        char:SetPrimaryPartCFrame(CFrame.new(bp.Position) * pos * ang)
+        root.Velocity = Vector3.new(9e7, 9e7 * 10, 9e7)
+        root.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+    end
+    local SFBasePart = function(bp)
+        local timeout = tick() + 2
+        local angle = 0
+        repeat
+            if root and tHum then
+                if bp.Velocity.Magnitude < 50 then
+                    angle = angle + 100
+                    FPos(bp, CFrame.new(0, 1.5, 0) + tHum.MoveDirection * bp.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0) + tHum.MoveDirection * bp.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(2.25, 1.5, -2.25) + tHum.MoveDirection * bp.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(-2.25, -1.5, 2.25) + tHum.MoveDirection * bp.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, 1.5, 0) + tHum.MoveDirection, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0) + tHum.MoveDirection, CFrame.Angles(math.rad(angle), 0, 0))
+                    task.wait()
+                else
+                    FPos(bp, CFrame.new(0, 1.5, tHum.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, -tHum.WalkSpeed), CFrame.Angles(0, 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, 1.5, tHum.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, 1.5, tRoot.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, -tRoot.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, 1.5, tRoot.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(-90), 0, 0))
+                    task.wait()
+                    FPos(bp, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                    task.wait()
+                end
+            else
+                break
+            end
+        until bp.Velocity.Magnitude > 500 or bp.Parent ~= targetPlayer.Character or targetPlayer.Parent ~= Players or targetPlayer.Character ~= tChar or (tHum and tHum.Sit) or hum.Health <= 0 or tick() > timeout
+    end
+    Workspace.FallenPartsDestroyHeight = 0 / 0
+    local bv = Instance.new("BodyVelocity")
+    bv.Name = "EpixVel"
+    bv.Parent = root
+    bv.Velocity = Vector3.new(9e8, 9e8, 9e8)
+    bv.MaxForce = Vector3.new(1 / 0, 1 / 0, 1 / 0)
+    hum:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+    if tRoot and tHead then
+        if (tRoot.CFrame.p - tHead.CFrame.p).Magnitude > 5 then
+            SFBasePart(tHead)
+        else
+            SFBasePart(tRoot)
+        end
+    elseif tRoot and not tHead then
+        SFBasePart(tRoot)
+    elseif not tRoot and tHead then
+        SFBasePart(tHead)
+    elseif not tRoot and not tHead and acc and handle then
+        SFBasePart(handle)
+    else
+        WindUI:Notify({ Title = "提示", Content = "找不到合适的甩飞部位", Duration = 3 })
+        bv:Destroy()
+        return
+    end
+    bv:Destroy()
+    hum:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+    Workspace.CurrentCamera.CameraSubject = hum
+    repeat
+        root.CFrame = getgenv().OldPos * CFrame.new(0, 0.5, 0)
+        char:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, 0.5, 0))
+        hum:ChangeState("GettingUp")
+        for _, x in pairs(char:GetChildren()) do
+            if x:IsA("BasePart") then
+                x.Velocity = Vector3.new()
+                x.RotVelocity = Vector3.new()
+            end
+        end
+        task.wait()
+    until (root.Position - getgenv().OldPos.p).Magnitude < 25
+    Workspace.FallenPartsDestroyHeight = getgenv().FPDH
+    WindUI:Notify({ Title = "甩飞完成", Content = "已完成对 " .. targetPlayer.Name .. " 的甩飞", Duration = 3 })
+end
+local speedAntiPullValue = 16
+local function startSpeedAntiPull(speed)
+    speedAntiPullValue = speed
+    if speedAntiPull then return end
+    local lastCheck = 0
+    speedAntiPull = RunService.Heartbeat:Connect(function()
+        local now = tick()
+        if now - lastCheck < 1.0 then return end
+        lastCheck = now
+        local hum = getHumanoid()
+        if hum then
+            if hum.WalkSpeed ~= speedAntiPullValue then hum.WalkSpeed = speedAntiPullValue end
+        end
+    end)
+end
+local function stopSpeedAntiPull()
+    if speedAntiPull then speedAntiPull:Disconnect(); speedAntiPull = nil end
+end
+local function loadLuGuan()
+    local player = game:GetService("Players").LocalPlayer
+    local ToolName = "撸管（r15）"
+    local function cleanupOldTool()
+        if player:FindFirstChild("Backpack") then
+            local oldTool = player.Backpack:FindFirstChild(ToolName)
+            if oldTool then oldTool:Destroy() end
+        end
+        if player.Character then
+            local oldTool = player.Character:FindFirstChild(ToolName)
+            if oldTool then oldTool:Destroy() end
+        end
+        if workspace:FindFirstChild("animationContainer") then workspace.animationContainer:Destroy() end
+    end
+    local function giveTool()
+        cleanupOldTool()
+        local character = player.Character or player.CharacterAdded:Wait()
+        local humanoid = character:WaitForChild("Humanoid")
+        local backpack = player:WaitForChild("Backpack")
+        local function getCharacterModel()
+            return humanoid.RigType == Enum.HumanoidRigType.R15 and "R15" or "R6"
+        end
+        local animationObject = Instance.new("Animation")
+        animationObject.Name = "animationContainer"
+        animationObject.Parent = workspace
+        if getCharacterModel() == "R15" then
+            animationObject.AnimationId = "rbxassetid://698251653"
+        else
+            animationObject.AnimationId = "rbxassetid://72042024"
+        end
+        local toolObject = Instance.new("Tool")
+        toolObject.Name = ToolName
+        toolObject.RequiresHandle = false
+        toolObject.Parent = backpack
+        local isActive = false
+        local currentAnimationTrack = nil
+        toolObject.Equipped:Connect(function()
+            local char = player.Character
+            local hum = char and char:FindFirstChild("Humanoid")
+            local animator = hum and (hum:FindFirstChildOfClass("Animator") or hum:WaitForChild("Animator"))
+            if not animator then return end
+            isActive = true
+            while isActive do
+                if not currentAnimationTrack then
+                    currentAnimationTrack = animator:LoadAnimation(animationObject)
+                end
+                currentAnimationTrack:Play()
+                currentAnimationTrack:AdjustSpeed(0.7)
+                currentAnimationTrack.TimePosition = 0.6
+                task.wait(0.1)
+                while isActive and currentAnimationTrack and currentAnimationTrack.TimePosition < 0.7 do
+                    task.wait(0.05)
+                end
+                if currentAnimationTrack then
+                    currentAnimationTrack:Stop()
+                    currentAnimationTrack:Destroy()
+                    currentAnimationTrack = nil
+                end
+            end
+        end)
+        toolObject.Unequipped:Connect(function()
+            isActive = false
+            if currentAnimationTrack then
+                currentAnimationTrack:Stop()
+                currentAnimationTrack:Destroy()
+                currentAnimationTrack = nil
+            end
+        end)
+        humanoid.Died:Connect(function()
+            isActive = false
+            if currentAnimationTrack then
+                currentAnimationTrack:Stop()
+                currentAnimationTrack:Destroy()
+                currentAnimationTrack = nil
+            end
+        end)
+    end
+    giveTool()
+    if _G.AutoToolConnection then _G.AutoToolConnection:Disconnect() end
+    _G.AutoToolConnection = player.CharacterAdded:Connect(function(newCharacter)
+        player:WaitForChild("Backpack")
+        task.wait(0.5)
+        giveTool()
+    end)
+end
+local harassEnabled = false
+local harassTarget = nil
+local harassConnection = nil
+local harassSpeed = 5
+local lastSwitchTime = 0
+local isBehind = true
+local function startHarass()
+    if harassConnection then harassConnection:Disconnect() end
+    lastSwitchTime = tick()
+    isBehind = true
+    harassConnection = RunService.Heartbeat:Connect(function(dt)
+        if not harassEnabled or not harassTarget or not harassTarget.Character then return end
+        local now = tick()
+        local myChar = LocalPlayer.Character
+        if not myChar or not myChar:FindFirstChild("HumanoidRootPart") then return end
+        local targetRoot = harassTarget.Character:FindFirstChild("HumanoidRootPart")
+        if not targetRoot then return end
+        local switchInterval = 1 / math.max(harassSpeed, 0.1)
+        local myRoot = myChar.HumanoidRootPart
+        local targetPos = targetRoot.Position
+        local targetLook = targetRoot.CFrame.LookVector
+        if now - lastSwitchTime >= switchInterval then
+            lastSwitchTime = now
+            isBehind = not isBehind
+        end
+        local goalPos
+        if isBehind then
+            goalPos = targetPos + targetLook * -2.5
+        else
+            goalPos = targetPos + targetLook * 2.5
+        end
+        local newPos = myRoot.Position:Lerp(goalPos, math.min(dt * 10, 1))
+        myRoot.CFrame = CFrame.new(newPos, goalPos + targetLook)
+    end)
+end
+local function stopHarass()
+    harassEnabled = false
+    harassTarget = nil
+    if harassConnection then harassConnection:Disconnect() end
+    harassConnection = nil
+    if UIButtons.harassBtn then UIButtons.harassBtn.Text = "操人" end
+    if UIButtons.harassNearestBtn then UIButtons.harassNearestBtn.Text = "操最近的人" end
+    WindUI:Notify({ Title = "操人", Content = "已停止操人", Duration = 2 })
+end
+local function createJumpFloat()
+    if jumpFloatGui then jumpFloatGui:Destroy() end
+    jumpFloatGui = Instance.new("ScreenGui", CoreGui)
+    jumpFloatGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    jumpFloatBtn = Instance.new("TextButton", jumpFloatGui)
+    jumpFloatBtn.Size = UDim2.new(0,60,0,60)
+    jumpFloatBtn.Position = UDim2.new(1,-80,1,-80)
+    jumpFloatBtn.BackgroundColor3 = Color3.new(0,0.5,1)
+    jumpFloatBtn.Text = "↑"
+    jumpFloatBtn.TextColor3 = Color3.new(1,1,1)
+    jumpFloatBtn.TextSize = 40
+    jumpFloatBtn.Font = Enum.Font.SourceSansBold
+    jumpFloatBtn.Active = true
+    jumpFloatBtn.Draggable = true
+    Instance.new("UICorner", jumpFloatBtn).CornerRadius = UDim.new(1,0)
+    local gearBtn = Instance.new("TextButton", jumpFloatGui)
+    gearBtn.Size = UDim2.new(0,24,0,24)
+    gearBtn.Position = UDim2.new(1,-86,1,-86)
+    gearBtn.BackgroundColor3 = Color3.new(0.2,0.2,0.2)
+    gearBtn.Text = "⚙"
+    gearBtn.TextColor3 = Color3.new(1,1,1)
+    gearBtn.TextSize = 18
+    gearBtn.Font = Enum.Font.SourceSansBold
+    gearBtn.Active = true
+    gearBtn.Draggable = true
+    Instance.new("UICorner", gearBtn).CornerRadius = UDim.new(1,0)
+    jumpPanel = Instance.new("Frame", jumpFloatGui)
+    jumpPanel.Size = UDim2.new(0,220,0,140)
+    jumpPanel.Position = UDim2.new(1,-240,1,-160)
+    jumpPanel.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    jumpPanel.Visible = false
+    Instance.new("UICorner", jumpPanel).CornerRadius = UDim.new(0,8)
+    local closeBtn = Instance.new("TextButton", jumpPanel)
+    closeBtn.Size = UDim2.new(0,20,0,20)
+    closeBtn.Position = UDim2.new(1,-25,0,5)
+    closeBtn.BackgroundColor3 = Color3.new(0.8,0.2,0.2)
+    closeBtn.Text = "X"
+    closeBtn.TextColor3 = Color3.new(1,1,1)
+    closeBtn.Font = Enum.Font.SourceSansBold
+    Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(1,0)
+    closeBtn.MouseButton1Click:Connect(function() jumpPanel.Visible = false end)
+    local heightLabel = Instance.new("TextLabel", jumpPanel)
+    heightLabel.Size = UDim2.new(1,-30,0,30)
+    heightLabel.Position = UDim2.new(0,10,0,5)
+    heightLabel.BackgroundTransparency = 1
+    heightLabel.Text = "跳跃高度：" .. jumpHeight .. "m" .. "m"
+    heightLabel.TextColor3 = Color3.new(1,1,1)
+    heightLabel.Font = Enum.Font.SourceSansBold
+    local inputBox = Instance.new("TextBox", jumpPanel)
+    inputBox.Size = UDim2.new(0.6,0,0,30)
+    inputBox.Position = UDim2.new(0.2,0,0,50)
+    inputBox.BackgroundColor3 = Color3.new(0.2,0.2,0.2)
+    inputBox.Text = tostring(jumpHeight)
+    inputBox.TextColor3 = Color3.new(1,1,1)
+    inputBox.Font = Enum.Font.SourceSansBold
+    Instance.new("UICorner", inputBox).CornerRadius = UDim.new(0,6)
+    local confirmBtn = Instance.new("TextButton", jumpPanel)
+    confirmBtn.Size = UDim2.new(0.4,0,0,30)
+    confirmBtn.Position = UDim2.new(0.1,0,0,90)
+    confirmBtn.BackgroundColor3 = Color3.new(0,0.6,0)
+    confirmBtn.Text = "确认"
+    confirmBtn.TextColor3 = Color3.new(1,1,1)
+    confirmBtn.Font = Enum.Font.SourceSansBold
+    Instance.new("UICorner", confirmBtn).CornerRadius = UDim.new(0,6)
+    confirmBtn.MouseButton1Click:Connect(function()
+        local num = tonumber(inputBox.Text)
+        if num and num >= 16 and num <= 100 then
+            jumpHeight = num
+            heightLabel.Text = "跳跃高度：" .. jumpHeight .. "m" .. "m"
+        end
+    end)
+    local resetBtn = Instance.new("TextButton", jumpPanel)
+    resetBtn.Size = UDim2.new(0.4,0,0,30)
+    resetBtn.Position = UDim2.new(0.5,0,0,90)
+    resetBtn.BackgroundColor3 = Color3.new(0.8,0.4,0)
+    resetBtn.Text = "默认"
+    resetBtn.TextColor3 = Color3.new(1,1,1)
+    resetBtn.Font = Enum.Font.SourceSansBold
+    Instance.new("UICorner", resetBtn).CornerRadius = UDim.new(0,6)
+    resetBtn.MouseButton1Click:Connect(function()
+        jumpHeight = 60
+        inputBox.Text = "60"
+        heightLabel.Text = "跳跃高度：" .. jumpHeight .. "m" .. "m"
+    end)
+    gearBtn.MouseButton1Click:Connect(function()
+        jumpPanel.Visible = not jumpPanel.Visible
+    end)
+    local function performJump()
+        if not jumpFloatActive then return end
+        local char = LocalPlayer.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hrp and hum and hum.Health > 0 and hum.FloorMaterial ~= Enum.Material.Air then
+            hrp.Velocity = Vector3.new(hrp.Velocity.X, jumpHeight, hrp.Velocity.Z)
+        end
+    end
+    jumpFloatBtn.MouseButton1Click:Connect(performJump)
+end
+local function destroyJumpFloat()
+    if jumpFloatGui then
+        jumpFloatGui:Destroy()
+        jumpFloatGui = nil
+        jumpPanel = nil
+        jumpFloatBtn = nil
+    end
+end
+local serversFile = "servers_" .. plrId .. ".json"
+local savedServers = {}
+local function loadSavedServers()
+    local success, data = pcall(function() return readfile(serversFile) end)
+    if success and data and data ~= "" then
+        local decoded = HttpService:JSONDecode(data)
+        if decoded and type(decoded) == "table" then
+            savedServers = {}
+            for _, item in ipairs(decoded) do
+                if type(item) == "string" then
+                    table.insert(savedServers, {id = item, name = item})
+                elseif type(item) == "table" and item.id then
+                    table.insert(savedServers, {id = tostring(item.id), name = item.name or tostring(item.id)})
+                end
+            end
+        end
+    end
+    local seen = {}
+    local unique = {}
+    for _, entry in ipairs(savedServers) do
+        if not seen[entry.id] then
+            seen[entry.id] = true
+            table.insert(unique, entry)
+        end
+    end
+    savedServers = unique
+end
+local function saveServers()
+    task.spawn(function()
+        pcall(function() writefile(serversFile, HttpService:JSONEncode(savedServers)) end)
+    end)
+end
+local function addServerId(id, name)
+    if not id or id == "" then return end
+    local sid = tostring(id)
+    for _, entry in ipairs(savedServers) do
+        if entry.id == sid then
+            if name and name ~= entry.name then
+                entry.name = name
+                saveServers()
+            end
+            return
+        end
+    end
+    table.insert(savedServers, {id = sid, name = name or sid})
+    saveServers()
+end
+local function removeServerId(id)
+    if not id then return end
+    local sid = tostring(id)
+    local newList = {}
+    for _, entry in ipairs(savedServers) do
+        if entry.id ~= sid then table.insert(newList, entry) end
+    end
+    savedServers = newList
+    task.spawn(function()
+        pcall(function() writefile(serversFile, HttpService:JSONEncode(savedServers)) end)
+    end)
+    return true
+end
+local function renameServerId(id, newName)
+    if not newName or newName == "" then return false end
+    local sid = tostring(id)
+    for _, entry in ipairs(savedServers) do
+        if entry.id == sid then
+            entry.name = newName
+            saveServers()
+            return true
+        end
+    end
+    return false
+end
+loadSavedServers()
+local function copyToClipboard(text, label)
+    local success = pcall(function()
+        if setclipboard then
+            setclipboard(text)
+        elseif game:GetService("ClipboardService") then
+            game:GetService("ClipboardService"):SetClipboard(text)
+        else
+            error("无法访问剪贴板")
+        end
+    end)
+    WindUI:Notify({
+        Title = label or "提示",
+        Content = success and ("已复制: " .. text) or ("复制失败，请手动复制：" .. text),
+        Duration = 3,
+    })
+end
+local Window = WindUI:CreateWindow({
+    Title = "恐脚本--通用",
+    Icon = "rbxassetid://5107182114",
+    IconThemed = true,
+    Author = "恐拜大帝 | QQ:3999698324 | 已执行 " .. count .. " 次",
+    Folder = "恐脚本",
+    Size = UDim2.fromOffset(800, 450),
+    Transparent = true,
+    Theme = "Dark",
+    User = { Enabled = false, },
+    SideBarWidth = 200,
+    ScrollBarEnabled = true,
+    ToggleKey = Enum.KeyCode.N,
+})
+task.spawn(function()
+    task.wait(1.5)
+    pcall(function()
+        local main = Window.UIElements.Main
+        local topBar = main:FindFirstChild("TopBar") or main:FindFirstChild("Header") or main:FindFirstChild("TitleBar")
+        if not topBar then
+            for _, c in ipairs(main:GetChildren()) do
+                if c:IsA("Frame") and (c.Name:lower():find("top") or c.Name:lower():find("header") or c.Name:lower():find("title")) then
+                    topBar = c
+                    break
+                end
+            end
+        end
+        if topBar then
+            for _, btn in ipairs(topBar:GetDescendants()) do
+                if btn:IsA("TextButton") or btn:IsA("ImageButton") then
+                    local txt = btn.Text or ""
+                    local name = btn.Name:lower()
+                    if txt == "X" or txt == "x" or txt == "_" or txt == "-" or name:find("close") or name:find("exit") or name:find("minimize") or name:find("hide") then
+                        local cover = Instance.new("TextButton")
+                        cover.Name = "KbFixBtn"
+                        cover.Size = UDim2.new(1, 0, 1, 0)
+                        cover.BackgroundTransparency = 1
+                        cover.Text = ""
+                        cover.ZIndex = btn.ZIndex + 100
+                        cover.Parent = btn
+                        cover.MouseButton1Click:Connect(function()
+                            main.Visible = false
+                        end)
+                    end
+                end
+            end
+        end
+    end)
+end)
+Window:EditOpenButton({
+    Title = "恐脚本--通用",
+    Icon = "globe",
+    CornerRadius = UDim.new(0,16),
+    StrokeThickness = 2,
+    Color = ColorSequence.new(
+        Color3.fromHex("FF0F7B"),
+        Color3.fromHex("F89B29")
+    ),
+    Draggable = true,
+})
+local Tabs = {}
+Tabs.NotifyTab = Window:Tab({ Title = "通知", Icon = "bell" })
+Tabs.MainTab = Window:Tab({ Title = "主要", Icon = "zap" })
+Tabs.SecondaryTab = Window:Tab({ Title = "次要", Icon = "mouse-pointer-2" })
+Tabs.MiscTab = Window:Tab({ Title = "杂项", Icon = "settings-2" })
+Tabs.GamesTab = Window:Tab({ Title = "支持服务器", Icon = "gamepad-2" })
+Tabs.SettingsTab = Window:Tab({ Title = "设置", Icon = "settings" })
+kbCfgElements = {}
+for kbTabName, kbTab in pairs(Tabs) do
+    for _, kbMType in ipairs({"Toggle", "Slider", "Dropdown", "Input"}) do
+        local kbOldFunc = kbTab[kbMType]
+        if kbOldFunc then
+            kbTab[kbMType] = function(kbSelf, kbOpt)
+                local kbEl = kbOldFunc(kbSelf, kbOpt)
+                if kbOpt and kbOpt.Title then
+                    local kbKey = kbTabName .. "/" .. kbOpt.Title
+                    if kbTabName ~= "SettingsTab" or kbOpt.Title == "关闭启动音效" or kbOpt.Title == "关闭按钮音效" or kbOpt.Title == "关闭开头弹窗音效" then
+                        kbCfgElements[kbKey] = {el = kbEl, mtype = kbMType}
+                    end
+                end
+                return kbEl
+            end
+        end
+    end
+end
+kbCfgFolder = "恐脚本/配置"
+pcall(function()
+    if makefolder and not isfolder("恐脚本") then makefolder("恐脚本") end
+    if makefolder and not isfolder(kbCfgFolder) then makefolder(kbCfgFolder) end
+end)
+function kbListConfigs()
+    local list = {}
+    if listfiles then
+        local ok, files = pcall(function() return listfiles(kbCfgFolder) end)
+        if ok and files then
+            for _, f in ipairs(files) do
+                local name = f:match("([^/\\]+)%.json$")
+                if name then table.insert(list, name) end
+            end
+        end
+    end
+    table.sort(list)
+    return list
+end
+function kbSaveConfig(name)
+    local data = {}
+    for key, item in pairs(kbCfgElements) do
+        local el = item.el
+        local v
+        if item.mtype == "Toggle" then
+            v = el.Value
+        elseif item.mtype == "Slider" then
+            v = tonumber(el.Value.Default) or el.Value.Default
+        else
+            v = el.Value
+        end
+        if type(v) == "string" or type(v) == "number" or type(v) == "boolean" then
+            data[key] = {t = item.mtype, v = v}
+        end
+    end
+    if kbCurrentBg then data["SettingsTab/切换背景图"] = {t = "Background", v = kbCurrentBg} end
+    writefile(kbCfgFolder .. "/" .. name .. ".json", HttpService:JSONEncode(data))
+end
+function kbLoadConfig(name)
+    local path = kbCfgFolder .. "/" .. name .. ".json"
+    if not isfile or not isfile(path) then return false end
+    local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
+    if not ok or type(data) ~= "table" then return false end
+    local kbOrigNotify = WindUI.Notify
+    local kbOrigPlayDing = kbPlayDing
+    WindUI.Notify = function() end
+    kbPlayDing = function() end
+    for key, saved in pairs(data) do
+        local item = kbCfgElements[key]
+        if item and saved.t == item.mtype then
+            pcall(function()
+                if item.mtype == "Dropdown" then
+                    item.el:Select(saved.v)
+                else
+                    item.el:Set(saved.v)
+                end
+            end)
+        end
+    end
+    kbPlayDing = kbOrigPlayDing
+    WindUI.Notify = kbOrigNotify
+    pendingSliderValues = {}
+    local kbSavedBg = data["SettingsTab/切换背景图"]
+    if kbSavedBg and kbSavedBg.v and kbApplyBackground then
+        pcall(function() kbApplyBackground(kbSavedBg.v) end)
+    end
+    return true
+end
+Window:SelectTab(1)
+Tabs.NotifyTab:Paragraph({
+    Title = "恐脚本--通用",
+    Desc = "创作者：恐拜大帝\n感谢ROB支持\n您已执行 " .. count .. " 次，谢谢您的支持！",
+    Image = "rbxassetid://5107182114",
+    ImageSize = 42,
+})
+local function kbFormatDiff(mins)
+    local sign = ""
+    mins = math.floor(mins)
+    if mins < 0 then
+        sign = "-"
+        mins = -mins
+    end
+    return sign .. string.format("%d天%d小时%d分钟", math.floor(mins / 1440), math.floor((mins % 1440) / 60), mins % 60)
+end
+local kbNowDate = os.date("*t")
+local kbUpdateTime = os.time({year = 2026, month = 9, day = 6, hour = 15, min = 0, sec = 0})
+local kbBirthTime = os.time({year = kbNowDate.year, month = 2, day = 9, hour = 2, min = 27, sec = 0})
+if kbBirthTime > os.time() then
+    kbBirthTime = os.time({year = kbNowDate.year - 1, month = 2, day = 9, hour = 2, min = 27, sec = 0})
+end
+local kbBirthYear = os.date("*t", kbBirthTime).year
+local kbAnnivTime = os.time({year = kbBirthYear + 1, month = 2, day = 9, hour = 2, min = 27, sec = 0})
+Tabs.NotifyTab:Paragraph({
+    Title = "距离最近一次更新",
+    Desc = kbFormatDiff((os.time() - kbUpdateTime) / 60),
+})
+Tabs.NotifyTab:Paragraph({
+    Title = "脚本诞生日期：2月9日 2:27",
+    Desc = "已诞生 " .. kbFormatDiff((os.time() - kbBirthTime) / 60),
+})
+Tabs.NotifyTab:Paragraph({
+    Title = "距离一周年还有",
+    Desc = kbFormatDiff((kbAnnivTime - os.time()) / 60),
+})
+Tabs.NotifyTab:Divider()
+Tabs.NotifyTab:Button({
+    Title = "ROB脚本v3",
+    Desc = "必须用gi加速器",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "ROB脚本v3", Content = "正在加载中...\n必须用gi加速器", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.gitcode.com/ROB5201314/robscript/raw/main/ROB.V3"))()
+        end)
+    end
+})
+Tabs.NotifyTab:Divider()
+Tabs.NotifyTab:Button({
+    Title = "复制作者QQ",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("3999698324", "作者QQ")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "复制大群: 461440703",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("461440703", "大群")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "复制群1: 1106203175",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("1106203175", "群1")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "复制群2: 1001577641",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("1001577641", "群2")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "复制群3: 239824789",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("239824789", "群3")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "复制群4: 1065927925",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("1065927925", "群4")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "恐脚本解卡主群：1102037300",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("1102037300", "恐脚本解卡主群")
+    end
+})
+Tabs.NotifyTab:Button({
+    Title = "恐脚本解卡二群：973191542",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard("973191542", "恐脚本解卡二群")
+    end
+})
+local kbDonateAsset = nil
+Tabs.NotifyTab:Button({
+    Title = "捐赠我",
+    Desc = "你的支持为我带来动力",
+    Callback = function()
+        kbPlayTada()
+        task.spawn(function()
+            if not kbDonateAsset then
+                local ok, result = pcall(function()
+                    local data = game:HttpGet("https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1784393101511_712.jpg")
+                    pcall(function()
+                        if makefolder and not isfolder("恐脚本") then makefolder("恐脚本") end
+                    end)
+                    writefile("恐脚本/赞赏码.jpg", data)
+                    return getcustomasset("恐脚本/赞赏码.jpg")
+                end)
+                if ok and result then
+                    kbDonateAsset = result
+                    WindUI:Notify({ Title = "捐赠我", Content = "赞赏码已保存到你的相册", Duration = 3 })
+                else
+                    WindUI:Notify({ Title = "捐赠我", Content = "图片加载失败", Duration = 3 })
+                    return
+                end
+            else
+                WindUI:Notify({ Title = "捐赠我", Content = "赞赏码已保存到相册，不会再保存", Duration = 3 })
+            end
+            local parentGui = CoreGui
+            if not pcall(function()
+                local t = Instance.new("ScreenGui")
+                t.Parent = CoreGui
+                t:Destroy()
+            end) then
+                parentGui = LocalPlayer:WaitForChild("PlayerGui")
+            end
+            local old = parentGui:FindFirstChild("DonateGui")
+            if old then old:Destroy() end
+            local gui = Instance.new("ScreenGui")
+            gui.Name = "DonateGui"
+            gui.ResetOnSpawn = false
+            gui.Parent = parentGui
+            local img = Instance.new("ImageLabel")
+            img.AnchorPoint = Vector2.new(0.5, 0.5)
+            img.Size = UDim2.new(0, 0, 0, 0)
+            img.Position = UDim2.new(0.5, 0, 0.33, 0)
+            img.Image = kbDonateAsset
+            img.Parent = gui
+            local closeBtn = Instance.new("TextButton")
+            closeBtn.Size = UDim2.new(0, 30, 0, 30)
+            closeBtn.Position = UDim2.new(1, -30, 0, 0)
+            closeBtn.BackgroundTransparency = 1
+            closeBtn.BorderSizePixel = 0
+            closeBtn.Text = "X"
+            closeBtn.TextColor3 = Color3.new(0, 0, 0)
+            closeBtn.TextScaled = true
+            closeBtn.Font = Enum.Font.SourceSansBold
+            closeBtn.Parent = img
+            closeBtn.MouseButton1Click:Connect(function() gui:Destroy() end)
+            img:TweenSize(UDim2.new(0, 300, 0, 300), Enum.EasingDirection.Out, Enum.EasingStyle.Back, 0.3, true)
+        end)
+    end
+})
+Tabs.NotifyTab:Paragraph({
+    Title = "目前捐赠最多的人：",
+    Desc = "宥\nQQ：1072765538\n捐赠金额：52（牛逼）",
+})
+Tabs.MainTab:Toggle({
+    Title = "透视",
+    Value = false,
+    Callback = function(state)
+        espEnabled = state
+        WindUI:Notify({ Title = "透视", Content = state and "已打开" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+        if state then
+            startEspLoops()
+            for _, p in ipairs(Players:GetPlayers()) do setupPlayerESP(p) end
+        else
+            stopEspLoops()
+            for _, p in ipairs(Players:GetPlayers()) do cleanupESP(p) end
+        end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "飞行",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "飞行脚本", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/fly.lua"))()
+        end)
+    end
+})
+local flyV2Enabled = false
+local flyV2Speed = 50
+local flyV2Conn = nil
+local flyV2BV = nil
+local flyV2BG = nil
+local function stopFlyV2()
+    if flyV2Conn then flyV2Conn:Disconnect() flyV2Conn = nil end
+    if flyV2BV then flyV2BV:Destroy() flyV2BV = nil end
+    if flyV2BG then flyV2BG:Destroy() flyV2BG = nil end
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then hum.PlatformStand = false end
+end
+local function startFlyV2()
+    stopFlyV2()
+    local char = LocalPlayer.Character
+    if not char then return end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    local root = char:FindFirstChild("HumanoidRootPart")
+    if not hum or not root then return end
+    hum.PlatformStand = true
+    flyV2BV = Instance.new("BodyVelocity")
+    flyV2BV.MaxForce = Vector3.new(1000000, 1000000, 1000000)
+    flyV2BV.Velocity = Vector3.zero
+    flyV2BV.Parent = root
+    flyV2BG = Instance.new("BodyGyro")
+    flyV2BG.MaxTorque = Vector3.new(1000000, 1000000, 1000000)
+    flyV2BG.P = 10000
+    flyV2BG.D = 500
+    flyV2BG.Parent = root
+    local controlModule = nil
+    pcall(function()
+        controlModule = require(LocalPlayer:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule"):WaitForChild("ControlModule"))
+    end)
+    flyV2Conn = RunService.Heartbeat:Connect(function()
+        if not flyV2BV or not flyV2BV.Parent then return end
+        local mv = Vector3.zero
+        if controlModule then
+            local ok, v = pcall(function() return controlModule:GetMoveVector() end)
+            if ok and v then mv = v end
+        end
+        flyV2BV.Velocity = Camera.CFrame:VectorToWorldSpace(mv) * flyV2Speed
+        flyV2BG.CFrame = Camera.CFrame
+    end)
+end
+LocalPlayer.CharacterAdded:Connect(function(char)
+    if flyV2Enabled then
+        task.wait(1)
+        startFlyV2()
+    end
+end)
+Tabs.MainTab:Toggle({
+    Title = "飞行v2",
+    Value = false,
+    Callback = function(state)
+        flyV2Enabled = state
+        if state then startFlyV2() else stopFlyV2() end
+        WindUI:Notify({ Title = "飞行v2", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+local flyV2SpeedSlider = Tabs.MainTab:Slider({
+    Title = "飞行v2速度 (当前: 50)",
+    Value = { Min = 10, Max = 200, Default = 50, },
+    Callback = function(value) pendingSliderValues["flyv2speed"] = value end
+})
+sliderReleaseActions["flyv2speed"] = function(v)
+    kbPlayDing()
+    flyV2Speed = v
+    WindUI:Notify({ Title = "飞行v2速度", Content = "已设置为：" .. v, Duration = 2 })
+end
+Tabs.MainTab:Input({
+    Title = "输入飞行v2速度",
+    Placeholder = "10 - 200",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        v = math.floor(v)
+        if v > 200 then v = 200 end
+        if v < 10 then v = 10 end
+        flyV2SpeedSlider:Set(v)
+        pendingSliderValues["flyv2speed"] = nil
+        sliderReleaseActions["flyv2speed"](v)
+    end
+})
+local kbBypassFly = { Speed = 100, State = { enabled = false, hrp = nil, hum = nil, microThread = nil, healthThread = nil, diedConn = nil, targetPos = nil, lastTime = 0 }, Anchor = { active = false, head = nil, hrp = nil, hum = nil, rayLength = 3.5, rayCount = 12, verticalLayers = 3 }, Control = nil }
+task.spawn(function()
+    pcall(function()
+        local pm = player.PlayerScripts:FindFirstChild("PlayerModule")
+        if pm then kbBypassFly.Control = require(pm):GetControls() end
+    end)
+end)
+function kbBypassFly.RefreshParts()
+    local char = player.Character
+    if not char then
+        kbBypassFly.State.hrp = nil
+        kbBypassFly.State.hum = nil
+        kbBypassFly.Anchor.hrp = nil
+        kbBypassFly.Anchor.head = nil
+        kbBypassFly.Anchor.hum = nil
+        return
+    end
+    kbBypassFly.State.hrp = char:FindFirstChild("HumanoidRootPart")
+    kbBypassFly.State.hum = char:FindFirstChildOfClass("Humanoid")
+    kbBypassFly.Anchor.hrp = kbBypassFly.State.hrp
+    kbBypassFly.Anchor.head = char:FindFirstChild("Head")
+    kbBypassFly.Anchor.hum = kbBypassFly.State.hum
+end
+function kbBypassFly.DetectWall()
+    local hrp = kbBypassFly.Anchor.hrp
+    if not hrp then return false end
+    local pos = hrp.Position
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Blacklist
+    params.FilterDescendantsInstances = { player.Character }
+    for i = 1, kbBypassFly.Anchor.rayCount do
+        local angle = (i / kbBypassFly.Anchor.rayCount) * 2 * math.pi
+        local dx = math.cos(angle)
+        local dz = math.sin(angle)
+        for j = -(kbBypassFly.Anchor.verticalLayers - 1) // 2, (kbBypassFly.Anchor.verticalLayers - 1) // 2 do
+            local dir = Vector3.new(dx, j * 0.5, dz).Unit
+            local result = workspace:Raycast(pos, dir * kbBypassFly.Anchor.rayLength, params)
+            if result and result.Instance and result.Instance.CanCollide and result.Instance.Transparency < 0.9 then
+                return true
+            end
+        end
+    end
+    return false
+end
+function kbBypassFly.EnterAnchor()
+    if kbBypassFly.Anchor.active then return end
+    if not kbBypassFly.Anchor.head or not kbBypassFly.Anchor.hrp or not kbBypassFly.Anchor.hum then return end
+    kbBypassFly.Anchor.head.Anchored = true
+    kbBypassFly.Anchor.hum.PlatformStand = true
+    kbBypassFly.Anchor.active = true
+end
+function kbBypassFly.ExitAnchor()
+    if not kbBypassFly.Anchor.active then return end
+    if kbBypassFly.Anchor.head and kbBypassFly.Anchor.hum then
+        kbBypassFly.Anchor.head.Anchored = false
+        kbBypassFly.Anchor.hum.PlatformStand = false
+    end
+    kbBypassFly.Anchor.active = false
+end
+function kbBypassFly.MicroStepLoop()
+    kbBypassFly.State.targetPos = kbBypassFly.State.hrp.Position
+    kbBypassFly.State.lastTime = tick()
+    while kbBypassFly.State.enabled do
+        local now = tick()
+        local dt = now - kbBypassFly.State.lastTime
+        kbBypassFly.State.lastTime = now
+        if not kbBypassFly.State.hrp or not kbBypassFly.State.hrp.Parent then break end
+        local inWall = kbBypassFly.DetectWall()
+        if inWall and not kbBypassFly.Anchor.active then
+            kbBypassFly.EnterAnchor()
+        elseif not inWall and kbBypassFly.Anchor.active then
+            kbBypassFly.ExitAnchor()
+        end
+        local moveDir
+        if kbBypassFly.Control then
+            local mv = kbBypassFly.Control:GetMoveVector()
+            local cf = workspace.CurrentCamera.CFrame
+            moveDir = (cf.LookVector * -mv.Z) + (cf.RightVector * mv.X)
+        else
+            moveDir = (kbBypassFly.State.hum and kbBypassFly.State.hum.MoveDirection) or Vector3.zero
+        end
+        local vertical = 0
+        if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+            vertical = 1
+        elseif UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+            vertical = -1
+        end
+        local delta = (moveDir + Vector3.new(0, vertical, 0)) * kbBypassFly.Speed * dt
+        kbBypassFly.State.targetPos = kbBypassFly.State.targetPos + delta
+        local currentPos = kbBypassFly.State.hrp.Position
+        local remaining = kbBypassFly.State.targetPos - currentPos
+        local distance = remaining.Magnitude
+        if distance > 0 then
+            local steps = math.ceil(distance / 10)
+            local stepVec = remaining / steps
+            for i = 1, steps do
+                if not kbBypassFly.State.enabled then break end
+                currentPos = currentPos + stepVec
+                kbBypassFly.State.hrp.CFrame = CFrame.new(currentPos) * kbBypassFly.State.hrp.CFrame.Rotation
+                kbBypassFly.State.hrp.Velocity = Vector3.zero
+            end
+        else
+            kbBypassFly.State.hrp.CFrame = CFrame.new(kbBypassFly.State.targetPos) * kbBypassFly.State.hrp.CFrame.Rotation
+            kbBypassFly.State.hrp.Velocity = Vector3.zero
+        end
+        if kbBypassFly.State.hum then
+            kbBypassFly.State.hum:ChangeState(Enum.HumanoidStateType.Climbing)
+        end
+        task.wait(0.001)
+    end
+end
+function kbBypassFly.HealthLockLoop()
+    while kbBypassFly.State.enabled do
+        if kbBypassFly.State.hum and kbBypassFly.State.hum.Health <= 0 then
+            kbBypassFly.State.hum.Health = kbBypassFly.State.hum.MaxHealth
+        end
+        task.wait(0.1)
+    end
+end
+function kbBypassFly.Start()
+    if kbBypassFly.State.enabled then return end
+    kbBypassFly.RefreshParts()
+    if not kbBypassFly.State.hrp or not kbBypassFly.State.hum then return end
+    kbBypassFly.State.enabled = true
+    kbBypassFly.State.hum:ChangeState(Enum.HumanoidStateType.Climbing)
+    kbBypassFly.State.microThread = task.spawn(kbBypassFly.MicroStepLoop)
+    kbBypassFly.State.healthThread = task.spawn(kbBypassFly.HealthLockLoop)
+    kbBypassFly.State.diedConn = kbBypassFly.State.hum.Died:Connect(function()
+        if kbBypassFly.State.hum and kbBypassFly.State.enabled then
+            kbBypassFly.State.hum.Health = kbBypassFly.State.hum.MaxHealth
+            kbBypassFly.State.hum:ChangeState(Enum.HumanoidStateType.Running)
+        end
+    end)
+end
+function kbBypassFly.Stop()
+    kbBypassFly.State.enabled = false
+    kbBypassFly.ExitAnchor()
+    if kbBypassFly.State.microThread then pcall(function() task.cancel(kbBypassFly.State.microThread) end) kbBypassFly.State.microThread = nil end
+    if kbBypassFly.State.healthThread then pcall(function() task.cancel(kbBypassFly.State.healthThread) end) kbBypassFly.State.healthThread = nil end
+    if kbBypassFly.State.diedConn then kbBypassFly.State.diedConn:Disconnect() kbBypassFly.State.diedConn = nil end
+    if kbBypassFly.State.hum then kbBypassFly.State.hum:ChangeState(Enum.HumanoidStateType.Running) end
+end
+player.CharacterAdded:Connect(function()
+    if kbBypassFly.State.enabled then
+        kbBypassFly.Stop()
+        task.wait(0.2)
+        kbBypassFly.Start()
+    end
+end)
+Tabs.MainTab:Toggle({
+    Title = "绕过飞行（大部分游戏能绕过）",
+    Value = false,
+    Callback = function(state)
+        if state then
+            kbBypassFly.Start()
+            WindUI:Notify({ Title = "绕过飞行", Content = "已开启（大部分游戏能绕过）", Duration = 3 })
+            kbPlayDing()
+        else
+            kbBypassFly.Stop()
+            WindUI:Notify({ Title = "绕过飞行", Content = "已关闭", Duration = 3 })
+            kbPlayDing()
+        end
+    end
+})
+local kbBypassFlySpeedSlider = Tabs.MainTab:Slider({
+    Title = "绕过飞行速度 (当前: 100)",
+    Value = { Min = 10, Max = 500, Default = 100, },
+    Callback = function(value) pendingSliderValues["bypassflyspeed"] = value end
+})
+sliderReleaseActions["bypassflyspeed"] = function(v)
+    kbPlayDing()
+    kbBypassFly.Speed = v
+    WindUI:Notify({ Title = "绕过飞行速度", Content = "已设置为：" .. v, Duration = 2 })
+end
+Tabs.MainTab:Input({
+    Title = "输入绕过飞行速度",
+    Placeholder = "10 - 500",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        v = math.floor(v)
+        if v > 500 then v = 500 end
+        if v < 10 then v = 10 end
+        kbBypassFlySpeedSlider:Set(v)
+        pendingSliderValues["bypassflyspeed"] = nil
+        sliderReleaseActions["bypassflyspeed"](v)
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "飞车",
+    Value = false,
+    Callback = function(state)
+        getgenv()._feiCheOn = state
+        getgenv()._feiCheSpeed = getgenv()._feiCheSpeed or 50
+        if state then
+            local function doFeiChe()
+                local char = LocalPlayer.Character
+                if not char then return end
+                local hrp = char:FindFirstChild("HumanoidRootPart")
+                if not hrp then return end
+                if getgenv()._feiCheBV then pcall(function() getgenv()._feiCheBV:Destroy() end) end
+                if getgenv()._feiCheBG then pcall(function() getgenv()._feiCheBG:Destroy() end) end
+                getgenv()._feiCheBV = Instance.new("BodyVelocity")
+                getgenv()._feiCheBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+                getgenv()._feiCheBV.Velocity = Vector3.zero
+                getgenv()._feiCheBV.Parent = hrp
+                getgenv()._feiCheBG = Instance.new("BodyGyro")
+                getgenv()._feiCheBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+                getgenv()._feiCheBG.P = 100000
+                getgenv()._feiCheBG.D = 5000
+                getgenv()._feiCheBG.Parent = hrp
+                if getgenv()._feiCheConn then pcall(function() getgenv()._feiCheConn:Disconnect() end) end
+                getgenv()._feiCheConn = RunService.RenderStepped:Connect(function()
+                    if not getgenv()._feiCheBV or not getgenv()._feiCheBV.Parent then return end
+                    if not getgenv()._feiCheBG or not getgenv()._feiCheBG.Parent then return end
+                    local camCF = workspace.CurrentCamera.CFrame
+                    getgenv()._feiCheBV.Velocity = camCF.LookVector * getgenv()._feiCheSpeed
+                    getgenv()._feiCheBG.CFrame = camCF
+                end)
+            end
+            doFeiChe()
+            kbPlayDing()
+            WindUI:Notify({ Title = "飞车", Content = "已开启，自动向前飞行", Duration = 3 })
+        else
+            if getgenv()._feiCheConn then pcall(function() getgenv()._feiCheConn:Disconnect() end) getgenv()._feiCheConn = nil end
+            if getgenv()._feiCheBV then pcall(function() getgenv()._feiCheBV:Destroy() end) getgenv()._feiCheBV = nil end
+            if getgenv()._feiCheBG then pcall(function() getgenv()._feiCheBG:Destroy() end) getgenv()._feiCheBG = nil end
+            kbPlayDing()
+            WindUI:Notify({ Title = "飞车", Content = "已关闭", Duration = 3 })
+        end
+    end
+})
+local feiCheSlider = Tabs.MainTab:Slider({
+    Title = "飞车速度 (当前: 50)",
+    Value = { Min = 10, Max = 500, Default = 50, },
+    Callback = function(value)
+        getgenv()._feiCheSpeed = value
+        pendingSliderValues["feichespeed"] = value
+    end
+})
+sliderReleaseActions["feichespeed"] = function(v)
+    kbPlayDing()
+    WindUI:Notify({ Title = "飞车速度", Content = "已设置为：" .. v, Duration = 2 })
+end
+Tabs.MainTab:Input({
+    Title = "输入飞车速度",
+    Placeholder = "10 - 500",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        v = math.floor(v)
+        if v > 500 then v = 500 end
+        if v < 10 then v = 10 end
+        feiCheSlider:Set(v)
+        pendingSliderValues["feichespeed"] = nil
+        sliderReleaseActions["feichespeed"](v)
+    end
+})
+
+Tabs.MainTab:Button({
+    Title = "建造方块",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "建造方块", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/Zt4kkQG9"))()
+        end)
+    end
+})
+LocalPlayer.CharacterAdded:Connect(function()
+    if InfiniteJumpEnabled then
+        task.wait(0.3)
+        setupInfiniteJump()
+    end
+end)
+Tabs.MainTab:Toggle({
+    Title = "无限跳",
+    Value = false,
+    Callback = function(state)
+        InfiniteJumpEnabled = state
+        if state then
+            setupInfiniteJump()
+            WindUI:Notify({ Title = "无限跳", Content = "已开启", Duration = 3 })
+            kbPlayDing()
+        else
+            if infiniteJumpConn then infiniteJumpConn:Disconnect() end
+            infiniteJumpConn = nil
+            WindUI:Notify({ Title = "无限跳", Content = "已关闭", Duration = 3 })
+            kbPlayDing()
+        end
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "穿墙",
+    Value = false,
+    Callback = function(state)
+        local workspace = game:GetService("Workspace")
+        local Players = game:GetService("Players")
+        if state then
+            Clipon = true
+            if not Stepped or not Stepped.Connected then
+                Stepped = game:GetService("RunService").Stepped:Connect(function()
+                    if not Clipon then return end
+                    for _, child in pairs(workspace:GetChildren()) do
+                        if child.Name == Players.LocalPlayer.Name then
+                            for _, part in pairs(workspace[Players.LocalPlayer.Name]:GetChildren()) do
+                                if part:IsA("BasePart") then part.CanCollide = false end
+                            end
+                        end
+                    end
+                end)
+            end
+        else
+            Clipon = false
+            if Stepped then Stepped:Disconnect() end
+            for _, child in pairs(workspace:GetChildren()) do
+                if child.Name == Players.LocalPlayer.Name then
+                    for _, part in pairs(workspace[Players.LocalPlayer.Name]:GetChildren()) do
+                        if part:IsA("BasePart") then part.CanCollide = true end
+                    end
+                end
+            end
+        end
+        WindUI:Notify({ Title = "穿墙", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+local speedToggle = false
+local speedValue = 16
+Tabs.MainTab:Toggle({
+    Title = "修改移速",
+    Value = false,
+    Callback = function(state)
+        speedToggle = state
+        if state then
+            local hum = getHumanoid()
+            if hum then hum.WalkSpeed = speedValue end
+            startSpeedAntiPull(speedValue)
+            WindUI:Notify({ Title = "修改移速", Content = "已开启，当前移速：" .. speedValue, Duration = 3 })
+            if state then kbPlayDing() end
+        else
+            stopSpeedAntiPull()
+            local hum = getHumanoid()
+            if hum then hum.WalkSpeed = 16 end
+            WindUI:Notify({ Title = "修改移速", Content = "已关闭，恢复默认移速", Duration = 3 })
+            if state then kbPlayDing() end
+        end
+    end
+})
+local speedSlider = Tabs.MainTab:Slider({
+    Title = "移速数值 (当前: 16)",
+    Value = { Min = 5, Max = 1000, Default = 16, },
+    Callback = function(value)
+        speedValue = value
+        pendingSliderValues["speedvalue"] = value
+        if speedToggle then
+            local hum = getHumanoid()
+            if hum then hum.WalkSpeed = value end
+            startSpeedAntiPull(value)
+        end
+    end
+})
+sliderReleaseActions["speedvalue"] = function(v) kbPlayDing() end
+Tabs.MainTab:Input({
+    Title = "输入移速数值",
+    Placeholder = "5 - 1000",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        kbPlayDing()
+        v = math.floor(v)
+        if v > 1000 then v = 1000 end
+        if v < 5 then v = 5 end
+        speedSlider:Set(v)
+        pendingSliderValues["speedvalue"] = nil
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "夜视",
+    Value = false,
+    Callback = function(state)
+        NightVisionEnabled = state
+        local Lighting = game:GetService("Lighting")
+        if NightVisionEnabled then
+            Lighting.Ambient = Color3.new(1, 1, 1)
+            Lighting.ColorShift_Bottom = Color3.new(1, 1, 1)
+            Lighting.ColorShift_Top = Color3.new(1, 1, 1)
+            Lighting.FogEnd = 100000
+            Lighting.FogStart = 100000
+            Lighting.Brightness = 1
+            Lighting.GlobalShadows = false
+            Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+            Lighting.ClockTime = 12
+        else
+            Lighting.Ambient = Color3.new(0, 0, 0)
+            Lighting.ColorShift_Bottom = Color3.new(0, 0, 0)
+            Lighting.ColorShift_Top = Color3.new(0, 0, 0)
+            Lighting.FogEnd = 1000
+            Lighting.FogStart = 0
+            Lighting.Brightness = 1
+            Lighting.GlobalShadows = true
+            Lighting.OutdoorAmbient = Color3.new(0.7, 0.7, 0.7)
+        end
+        WindUI:Notify({ Title = "夜视", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "偷取道具",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "偷取道具", Content = "正在偷取道具中...", Duration = 5 })
+        task.spawn(function()
+            local cnt = stealAllItems()
+            WindUI:Notify({ Title = "偷取完成", Content = "共偷取 " .. tostring(cnt) .. " 个道具", Duration = 3 })
+        end)
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "解锁跳跃",
+    Value = false,
+    Callback = function(state)
+        jumpFloatActive = state
+        if state then createJumpFloat() else destroyJumpFloat() end
+        WindUI:Notify({ Title = "解锁跳跃", Content = state and "已显示跳跃按钮" or "已隐藏跳跃按钮", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "甩飞全部人",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "甩飞", Content = "开始甩飞所有玩家...", Duration = 3 })
+        task.spawn(function()
+            local count = 0
+            for _, p in ipairs(Players:GetPlayers()) do
+                if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                    powerfulFling(p)
+                    count = count + 1
+                    task.wait(0.5)
+                end
+            end
+            WindUI:Notify({ Title = "甩飞完成", Content = "共甩飞 " .. tostring(count) .. " 个玩家", Duration = 3 })
+        end)
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "碰飞",
+    Value = false,
+    Callback = function(state)
+        getgenv().kbTouchFlingOn = state
+        if state then
+            if not getgenv().kbOldFPDH then getgenv().kbOldFPDH = workspace.FallenPartsDestroyHeight end
+            workspace.FallenPartsDestroyHeight = 0/0
+            getgenv().kbTouchFlingThread = task.spawn(function()
+                local movel = 0.1
+                while getgenv().kbTouchFlingOn do
+                    RunService.Heartbeat:Wait()
+                    local c = LocalPlayer.Character
+                    local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                    if hrp then
+                        local vel = hrp.Velocity
+                        hrp.Velocity = vel * 10000 + Vector3.new(0, 10000, 0)
+                        RunService.RenderStepped:Wait()
+                        hrp.Velocity = vel
+                        RunService.Stepped:Wait()
+                        hrp.Velocity = vel + Vector3.new(0, movel, 0)
+                        movel = -movel
+                    end
+                end
+            end)
+            WindUI:Notify({ Title = "碰飞", Content = "已开启，别人碰到你将被瞬间弹飞", Duration = 3 })
+            kbPlayDing()
+        else
+            getgenv().kbTouchFlingOn = false
+            pcall(function() workspace.FallenPartsDestroyHeight = getgenv().kbOldFPDH end)
+            WindUI:Notify({ Title = "碰飞", Content = "已关闭", Duration = 3 })
+            kbPlayDing()
+        end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "甩飞最近的人",
+    Callback = function()
+        kbPlayDing()
+        local nearest = nil
+        local minDist = math.huge
+        local myPos = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and LocalPlayer.Character.HumanoidRootPart.Position
+        if not myPos then
+            WindUI:Notify({ Title = "甩飞", Content = "你的角色未加载", Duration = 3 })
+            return
+        end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                local dist = (p.Character.HumanoidRootPart.Position - myPos).Magnitude
+                if dist < minDist then minDist = dist; nearest = p end
+            end
+        end
+        if nearest then
+            WindUI:Notify({ Title = "甩飞", Content = "正在甩飞 " .. nearest.Name, Duration = 3 })
+            task.spawn(function() powerfulFling(nearest) end)
+        else
+            WindUI:Notify({ Title = "甩飞", Content = "未找到其他玩家", Duration = 3 })
+        end
+    end
+})
+local currentFlingTarget = nil
+flingDropdown = Tabs.MainTab:Dropdown({
+    Title = "选定甩飞玩家",
+    Values = {},
+    Callback = function(name)
+        if currentFlingTarget and currentFlingTarget.Name == name then return end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p.Name == name and p ~= LocalPlayer then
+                currentFlingTarget = p
+                break
+            end
+        end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "确定执行甩飞",
+    Callback = function()
+        kbPlayDing()
+        if currentFlingTarget and currentFlingTarget.Parent then
+            WindUI:Notify({ Title = "甩飞", Content = "已选定 " .. currentFlingTarget.Name .. "，开始甩飞", Duration = 3 })
+            task.spawn(function() powerfulFling(currentFlingTarget) end)
+            currentFlingTarget = nil
+            pcall(function() flingDropdown:Select(nil) end)
+        else
+            WindUI:Notify({ Title = "甩飞", Content = "请先选择玩家", Duration = 3 })
+        end
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "循环甩飞",
+    Value = false,
+    Callback = function(state)
+        kbPlayDing()
+        if state then
+            WindUI:Notify({ Title = "循环甩飞", Content = "已开启，将持续甩飞选定目标", Duration = 3 })
+            task.spawn(function()
+                while state do
+                    if currentFlingTarget and currentFlingTarget.Parent and currentFlingTarget.Character then
+                        pcall(function() powerfulFling(currentFlingTarget) end)
+                    end
+                    task.wait(1)
+                end
+            end)
+        else
+            WindUI:Notify({ Title = "循环甩飞", Content = "已关闭", Duration = 3 })
+        end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "祖国人汉化",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "祖国人汉化", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/-/refs/heads/main/祖国人汉化"))()
+        end)
+    end
+})
+Tabs.MainTab:Button({
+    Title = "飞踢脚本汉化（执行有点慢耐心等待）",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "飞踢脚本汉化", Content = "正在加载中...执行有点慢耐心等待", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/-/refs/heads/main/飞踢脚本汉化"))()
+        end)
+    end
+})
+Tabs.MainTab:Button({
+    Title = "自瞄",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "自瞄", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/自瞄"))()
+        end)
+    end
+})
+Tabs.MainTab:Toggle({
+    Title = "防甩飞",
+    Value = false,
+    Callback = function(state)
+        AntiFlingEnabled = state
+        if state then startAntiFling() else stopAntiFling() end
+        WindUI:Notify({ Title = "防甩飞", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+local kbAutoInteract = {
+    On = false,
+    Range = 10,
+    Conn = nil,
+    LastScan = 0,
+    Do = function(self, range)
+        local myChar = LocalPlayer.Character
+        if not myChar then return 0 end
+        local hrp = myChar:FindFirstChild("HumanoidRootPart")
+        if not hrp then return 0 end
+        local myPos = hrp.Position
+        local found = 0
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("ProximityPrompt") then
+                local parent = obj.Parent
+                if parent and parent:IsA("BasePart") then
+                    if (parent.Position - myPos).Magnitude <= range then
+                        pcall(function() fireproximityprompt(obj) end)
+                        found = found + 1
+                    end
+                end
+            end
+        end
+        return found
+    end,
+    FullMap = function(self)
+        local myChar = LocalPlayer.Character
+        if not myChar then return end
+        task.spawn(function()
+            local count = 0
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("ProximityPrompt") then
+                    pcall(function() fireproximityprompt(obj) end)
+                    count = count + 1
+                    if count % 40 == 0 then task.wait() end
+                end
+            end
+            WindUI:Notify({ Title = "全图交互", Content = "已交互 " .. tostring(count) .. " 个对象", Duration = 3 })
+        end)
+    end,
+    Start = function(self)
+        if self.Conn then return end
+        self.LastScan = 0
+        self.Conn = RunService.Heartbeat:Connect(function()
+            local now = tick()
+            if now - self.LastScan < 0.3 then return end
+            self.LastScan = now
+            self:Do(self.Range)
+        end)
+    end,
+    Stop = function(self)
+        if self.Conn then self.Conn:Disconnect() end
+        self.Conn = nil
+    end
+}
+local activeImpersonateClone = nil
+local selectedImpersonateName = ""
+local impersonateHeartbeat = nil
+local impersonateRealChar = nil
+local function resetImpersonate()
+    if impersonateHeartbeat then
+        impersonateHeartbeat:Disconnect()
+        impersonateHeartbeat = nil
+    end
+    if activeImpersonateClone then
+        activeImpersonateClone:Destroy()
+        activeImpersonateClone = nil
+    end
+    local realChar = impersonateRealChar
+    if realChar and realChar.Parent then
+        LocalPlayer.Character = realChar
+        local rh = realChar:FindFirstChildOfClass("Humanoid")
+        if rh then rh.PlatformStand = false end
+        Camera.CameraSubject = rh
+        for _, v in ipairs(realChar:GetDescendants()) do
+            if v:IsA("BasePart") or v:IsA("Decal") then v.Transparency = 0 end
+        end
+        if realChar:FindFirstChild("HumanoidRootPart") then
+            realChar.HumanoidRootPart.CanCollide = false
+        end
+    end
+    impersonateRealChar = nil
+end
+local function startImpersonate(targetName)
+    local target = Players:FindFirstChild(targetName)
+    if not target or not target.Character then
+        WindUI:Notify({Title = "错误", Content = "目标玩家不存在或角色未加载", Type = "error"})
+        return
+    end
+    resetImpersonate()
+    task.wait(0.2)
+    local targetChar = target.Character
+    local realChar = LocalPlayer.Character
+    if not realChar then
+        WindUI:Notify({Title = "错误", Content = "你的角色未加载", Type = "error"})
+        return
+    end
+    impersonateRealChar = realChar
+    targetChar.Archivable = true
+    local clone = targetChar:Clone()
+    clone.Name = "PossessedClone"
+    clone.Parent = workspace
+    activeImpersonateClone = clone
+    local cloneHum = clone:FindFirstChildOfClass("Humanoid")
+    local cloneRoot = clone:FindFirstChild("HumanoidRootPart")
+    for _, v in ipairs(clone:GetDescendants()) do
+        if v:IsA("SelectionBox") or v:IsA("SelectionSphere") or v:IsA("BoxHandleAdornment") or v:IsA("Highlight") then
+            v:Destroy()
+        end
+    end
+    if cloneRoot then cloneRoot.Transparency = 1 end
+    if cloneHum then
+        cloneHum:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+        cloneHum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+        cloneHum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+        cloneHum:SetStateEnabled(Enum.HumanoidStateType.Flying, false)
+        cloneHum:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+    end
+    for _, v in ipairs(clone:GetDescendants()) do
+        if v:IsA("BodyMover") or v:IsA("LinearVelocity") or v:IsA("VectorForce") or v:IsA("AlignPosition") or v:IsA("AlignOrientation") or v:IsA("Torque") then
+            v:Destroy()
+        end
+    end
+    for _, v in ipairs(realChar:GetDescendants()) do
+        if v:IsA("BasePart") or v:IsA("Decal") then v.Transparency = 1 end
+        if v:IsA("BasePart") then v.CanCollide = false end
+    end
+    if realChar:FindFirstChild("HumanoidRootPart") then
+        realChar.HumanoidRootPart.CanCollide = false
+    end
+    LocalPlayer.Character = clone
+    Camera.CameraSubject = cloneHum
+    local animate = clone:FindFirstChild("Animate")
+    if animate then
+        animate.Disabled = true
+        task.wait(0.1)
+        animate.Disabled = false
+    end
+    local realHum = realChar:FindFirstChildOfClass("Humanoid")
+    if realHum then
+        realHum.Died:Connect(function() resetImpersonate() end)
+    end
+    local realHum2 = realChar:FindFirstChildOfClass("Humanoid")
+    if realHum2 then realHum2.PlatformStand = true end
+    impersonateHeartbeat = RunService.Heartbeat:Connect(function()
+        if clone and clone.Parent and cloneRoot and impersonateRealChar and impersonateRealChar:FindFirstChild("HumanoidRootPart") then
+            local realRoot = impersonateRealChar.HumanoidRootPart
+            realRoot.CFrame = cloneRoot.CFrame
+            realRoot.AssemblyLinearVelocity = Vector3.zero
+            realRoot.AssemblyAngularVelocity = Vector3.zero
+            for _, v in ipairs(impersonateRealChar:GetDescendants()) do
+                if v:IsA("BasePart") then
+                    if v.CanCollide then v.CanCollide = false end
+                    if v.Transparency < 1 then v.Transparency = 1 end
+                elseif v:IsA("Decal") and v.Transparency < 1 then
+                    v.Transparency = 1
+                end
+            end
+            if cloneHum and cloneHum:GetState() == Enum.HumanoidStateType.Climbing then
+                cloneHum:ChangeState(Enum.HumanoidStateType.Running)
+            end
+        end
+    end)
+    WindUI:Notify({Title = "成功", Content = "已伪装成: " .. targetName .. "（仅自己可见）", Type = "success"})
+end
+kbSoulOn = false
+kbSoulNoReturn = false
+kbSoulOriginCF = nil
+kbInv1On = false
+kbInv2On = false
+kbInvRealChar = nil
+kbInvFakeChar = nil
+kbInvOldFPDH = nil
+kbInvRespawnConn = nil
+kbInvTrans = {}
+kbInvToggles = {}
+kbShowHalfOn = false
+function kbInvResetTrans()
+    for part, orig in pairs(kbInvTrans) do
+        pcall(function() if part and part.Parent then part.Transparency = orig end end)
+    end
+    kbInvTrans = {}
+end
+function kbInvApplyTrans(c)
+    if not c then return end
+    for _, v in ipairs(c:GetDescendants()) do
+        if v:IsA("BasePart") then
+            if kbInvTrans[v] == nil then kbInvTrans[v] = v.Transparency end
+            v.Transparency = 0.5
+        end
+    end
+end
+function kbInvResetAll()
+    kbSoulOn = false
+    kbSoulOriginCF = nil
+    kbInv1On = false
+    kbInv2On = false
+    if kbInvRespawnConn then
+        pcall(function() kbInvRespawnConn:Disconnect() end)
+        kbInvRespawnConn = nil
+    end
+    kbInvResetTrans()
+    pcall(function() if kbInvFakeChar then kbInvFakeChar:Destroy() end end)
+    kbInvFakeChar = nil
+    kbInvRealChar = nil
+    if kbInvOldFPDH then
+        pcall(function() workspace.FallenPartsDestroyHeight = kbInvOldFPDH end)
+        kbInvOldFPDH = nil
+    end
+end
+function kbInvSetup()
+    if kbInvFakeChar and kbInvFakeChar.Parent then return true end
+    local char = LocalPlayer.Character
+    if not char or not char:FindFirstChild("HumanoidRootPart") then
+        WindUI:Notify({Title = "提示", Content = "角色未加载", Duration = 3})
+        return false
+    end
+    pcall(function() char.Archivable = true end)
+    local ok, clone = pcall(function() return char:Clone() end)
+    if not ok or not clone then
+        WindUI:Notify({Title = "提示", Content = "克隆失败，当前注入器不支持", Duration = 3})
+        return false
+    end
+    kbInvOldFPDH = workspace.FallenPartsDestroyHeight
+    workspace.FallenPartsDestroyHeight = 0/0
+    kbInvRealChar = char
+    clone.Parent = workspace
+    LocalPlayer.Character = clone
+    kbInvFakeChar = clone
+    pcall(function()
+        for _, v in ipairs(clone:GetDescendants()) do
+            if v:IsA("BasePart") or v:IsA("Decal") then
+                v.Transparency = kbShowHalfOn and 0.5 or 1
+            end
+        end
+    end)
+    local hum = clone:FindFirstChildOfClass("Humanoid")
+    if hum then workspace.CurrentCamera.CameraSubject = hum end
+    kbInvRespawnConn = LocalPlayer.CharacterAdded:Connect(function(newChar)
+        local had = kbInvFakeChar ~= nil or kbInvRealChar ~= nil
+        kbInvResetAll()
+        pcall(function()
+            for _, t in pairs(kbInvToggles) do t:Set(false) end
+        end)
+        if had then
+            task.spawn(function()
+                task.wait(0.5)
+                local h = newChar and newChar:FindFirstChildOfClass("Humanoid")
+                if h then workspace.CurrentCamera.CameraSubject = h end
+            end)
+        end
+    end)
+    return true
+end
+function kbInvCheckRestore()
+    if kbSoulOn or kbInv1On or kbInv2On then return end
+    local fake = kbInvFakeChar
+    local real = kbInvRealChar
+    local backCF = nil
+    if fake and fake.Parent then
+        local h = fake:FindFirstChild("HumanoidRootPart")
+        if h then backCF = h.CFrame end
+    end
+    if kbInvRespawnConn then
+        pcall(function() kbInvRespawnConn:Disconnect() end)
+        kbInvRespawnConn = nil
+    end
+    kbInvResetTrans()
+    pcall(function() if fake then fake:Destroy() end end)
+    kbInvFakeChar = nil
+    kbInvRealChar = nil
+    if kbInvOldFPDH then
+        pcall(function() workspace.FallenPartsDestroyHeight = kbInvOldFPDH end)
+        kbInvOldFPDH = nil
+    end
+    if real and real.Parent ~= nil then
+        pcall(function() real.Parent = workspace end)
+        LocalPlayer.Character = real
+        if backCF then
+            pcall(function() real:MoveTo(backCF.Position) end)
+        end
+        local hum = real:FindFirstChildOfClass("Humanoid")
+        if hum then workspace.CurrentCamera.CameraSubject = hum end
+    end
+end
+kbInvToggles[2] = Tabs.MainTab:Toggle({
+    Title = "隐身v1",
+    Default = false,
+    Callback = function(state)
+        kbPlayDing()
+        if state then
+            if not kbInvSetup() then
+                pcall(function() kbInvToggles[2]:Set(false) end)
+                return
+            end
+            kbInv1On = true
+            task.spawn(function()
+                local real = kbInvRealChar
+                if not real then return end
+                local wasCut = (real.Parent == nil)
+                if wasCut then pcall(function() real.Parent = workspace end) end
+                pcall(function() real:MoveTo(real:GetPivot().Position - Vector3.new(0, 10000, 0)) end)
+                task.wait(0.3)
+                if wasCut and kbSoulOn then pcall(function() real.Parent = nil end) end
+            end)
+            WindUI:Notify({Title = "隐身v1", Content = "已开启", Duration = 3})
+        else
+            kbInv1On = false
+            pcall(function()
+                if kbInvRealChar then
+                    kbInvRealChar:MoveTo(kbInvRealChar:GetPivot().Position + Vector3.new(0, 10000, 0))
+                end
+            end)
+            kbInvCheckRestore()
+            WindUI:Notify({Title = "隐身v1", Content = "已关闭", Duration = 3})
+        end
+    end,
+})
+kbInvToggles[3] = Tabs.MainTab:Toggle({
+    Title = "隐身v2",
+    Default = false,
+    Callback = function(state)
+        kbPlayDing()
+        if state then
+            local char = LocalPlayer.Character
+            if not char then
+                WindUI:Notify({Title = "隐身v2", Content = "角色未加载", Duration = 3})
+                pcall(function() kbInvToggles[3]:Set(false) end)
+                return
+            end
+            kbInv2On = true
+            task.spawn(function()
+                if kbInvOldFPDH then
+                    pcall(function() workspace.FallenPartsDestroyHeight = kbInvOldFPDH end)
+                    kbInvOldFPDH = nil
+                end
+                pcall(function() char:MoveTo(Vector3.new(0, -1000000, 0)) end)
+            end)
+            WindUI:Notify({Title = "隐身v2", Content = "已开启", Duration = 3})
+        else
+            kbInv2On = false
+            kbInvCheckRestore()
+            WindUI:Notify({Title = "隐身v2", Content = "已关闭，重置角色即可恢复", Duration = 3})
+        end
+    end,
+})
+kbInvToggles[4] = Tabs.MainTab:Toggle({
+    Title = "显示半透明",
+    Default = false,
+    Callback = function(state)
+        kbPlayDing()
+        kbShowHalfOn = state
+        pcall(function()
+            if kbInvFakeChar then
+                for _, v in ipairs(kbInvFakeChar:GetDescendants()) do
+                    if v:IsA("BasePart") or v:IsA("Decal") then
+                        v.Transparency = state and 0.5 or 1
+                    end
+                end
+            end
+        end)
+        WindUI:Notify({Title = "显示半透明", Content = state and "已开启" or "已关闭", Duration = 3})
+    end,
+})
+Tabs.MainTab:Button({
+    Title = "设置重生点",
+    Callback = function()
+        kbPlayDing()
+        local char = player.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+        getgenv()._kbSpawnPos = hrp.Position
+        if getgenv()._kbSpawnPart and getgenv()._kbSpawnPart.Parent then
+            getgenv()._kbSpawnPart:Destroy()
+        end
+        local part = Instance.new("Part")
+        part.Name = "KbSpawnMarker"
+        part.Anchored = true
+        part.CanCollide = false
+        part.CanQuery = false
+        part.CanTouch = false
+        part.Transparency = 1
+        part.Size = Vector3.new(0.1, 0.1, 0.1)
+        part.CFrame = CFrame.new(getgenv()._kbSpawnPos)
+        part.Parent = workspace
+        local bb = Instance.new("BillboardGui")
+        bb.Size = UDim2.new(0, 120, 0, 40)
+        bb.StudsOffset = Vector3.new(0, -3, 0)
+        bb.AlwaysOnTop = true
+        bb.Parent = part
+        local lbl = Instance.new("TextLabel")
+        lbl.Size = UDim2.new(1, 0, 1, 0)
+        lbl.BackgroundTransparency = 1
+        lbl.Text = "重生点"
+        lbl.TextColor3 = Color3.fromRGB(0, 255, 0)
+        lbl.TextStrokeTransparency = 0
+        lbl.TextSize = 18
+        lbl.Font = Enum.Font.SourceSansBold
+        lbl.Parent = bb
+        getgenv()._kbSpawnPart = part
+        if getgenv()._kbSpawnConn then
+            pcall(function() getgenv()._kbSpawnConn:Disconnect() end)
+        end
+        getgenv()._kbSpawnConn = player.CharacterAdded:Connect(function(nc)
+            if not getgenv()._kbSpawnPos then return end
+            task.spawn(function()
+                local nr = nc:WaitForChild("HumanoidRootPart", 3)
+                if nr then
+                    task.wait(0.1)
+                    pcall(function() nr.CFrame = CFrame.new(getgenv()._kbSpawnPos) end)
+                end
+            end)
+        end)
+        WindUI:Notify({ Title = "设置重生点", Content = "重生点已设置", Duration = 3 })
+    end
+})
+Tabs.MainTab:Button({
+    Title = "删除重生点",
+    Callback = function()
+        kbPlayDing()
+        getgenv()._kbSpawnPos = nil
+        if getgenv()._kbSpawnPart and getgenv()._kbSpawnPart.Parent then
+            getgenv()._kbSpawnPart:Destroy()
+        end
+        getgenv()._kbSpawnPart = nil
+        if getgenv()._kbSpawnConn then
+            pcall(function() getgenv()._kbSpawnConn:Disconnect() end)
+            getgenv()._kbSpawnConn = nil
+        end
+        WindUI:Notify({ Title = "删除重生点", Content = "重生点已删除", Duration = 3 })
+    end
+})
+ImpersonateDropdown = Tabs.MainTab:Dropdown({
+    Title = "选择要伪装成的玩家",
+    Multi = false,
+    Values = {},
+    Callback = function(value) selectedImpersonateName = value end,
+})
+local refreshScheduled = false
+local function refreshAllDropdowns()
+    if refreshScheduled then return end
+    refreshScheduled = true
+    task.delay(0.5, function()
+        refreshScheduled = false
+        local names = {}
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer then table.insert(names, p.Name) end
+        end
+        if flingDropdown then flingDropdown:Refresh(names) end
+        if lockDropdown then lockDropdown:Refresh(names) end
+        if harassDropdown then harassDropdown:Refresh(names) end
+        if tpDropdown then tpDropdown:Refresh(names) end
+        if ImpersonateDropdown then ImpersonateDropdown:Refresh(names) end
+    end)
+end
+Tabs.MainTab:Button({
+    Title = "刷新玩家列表",
+    Callback = function()
+        kbPlayDing()
+        refreshAllDropdowns()
+    end,
+})
+Tabs.MainTab:Button({
+    Title = "变身成他人（栽赃）",
+    Callback = function()
+        kbPlayDing()
+        if selectedImpersonateName ~= "" then
+            startImpersonate(selectedImpersonateName)
+        else
+            WindUI:Notify({Title = "提示", Content = "请先选择一名玩家", Type = "warning"})
+        end
+    end,
+})
+Tabs.MainTab:Button({
+    Title = "取消伪装",
+    Callback = function()
+        kbPlayDing()
+        resetImpersonate()
+        WindUI:Notify({Title = "提示", Content = "已取消伪装", Type = "info"})
+    end,
+})
+refreshAllDropdowns()
+Tabs.MainTab:Toggle({
+    Title = "自动交互",
+    Value = false,
+    Callback = function(state)
+        kbAutoInteract.On = state
+        if state then kbAutoInteract:Start() else kbAutoInteract:Stop() end
+        WindUI:Notify({ Title = "自动交互", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MainTab:Slider({
+    Title = "交互范围",
+    Value = { Min = 1, Max = 100, Default = 10 },
+    Callback = function(value)
+        kbAutoInteract.Range = value
+    end
+})
+Tabs.MainTab:Input({
+    Title = "输入交互范围",
+    Placeholder = "1 - 100",
+    Callback = function(text)
+        local v = tonumber(text)
+        if v then
+            v = math.floor(v)
+            if v > 100 then v = 100 end
+            if v < 1 then v = 1 end
+            kbAutoInteract.Range = v
+        end
+    end
+})
+Tabs.MainTab:Button({
+    Title = "全图交互",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "全图交互", Content = "正在全图交互中...", Duration = 3 })
+        kbAutoInteract:FullMap()
+    end
+})
+kbInvToggles[1] = Tabs.SecondaryTab:Toggle({
+    Title = "灵魂出窍",
+    Desc = "留下本体在原地，别人看不到你虚体，别人能看到你的本体",
+    Default = false,
+    Callback = function(state)
+        kbPlayDing()
+        if state then
+            if not kbInvSetup() then
+                pcall(function() kbInvToggles[1]:Set(false) end)
+                return
+            end
+            kbSoulOn = true
+            kbInvApplyTrans(kbInvFakeChar)
+            local real = kbInvRealChar
+            if real then
+                local hrp = real:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    kbSoulOriginCF = hrp.CFrame
+                    pcall(function() hrp.Anchored = true end)
+                end
+            end
+            WindUI:Notify({Title = "灵魂出窍", Content = "已开启", Duration = 3})
+        else
+            kbSoulOn = false
+            kbInvResetTrans()
+            local real = kbInvRealChar
+            local originCF = kbSoulOriginCF
+            kbSoulOriginCF = nil
+            if real then
+                local hrp = real:FindFirstChild("HumanoidRootPart")
+                pcall(function() if hrp then hrp.Anchored = false end end)
+            end
+            kbInvCheckRestore()
+            if not kbSoulNoReturn and originCF then
+                pcall(function() if real and real.Parent then real:MoveTo(originCF.Position) end end)
+            end
+            WindUI:Notify({Title = "灵魂出窍", Content = "已关闭", Duration = 3})
+        end
+    end,
+})
+Tabs.SecondaryTab:Toggle({
+    Title = "灵魂出窍关闭时不回原点",
+    Desc = "开启后，关闭灵魂出窍时留在虚体所在位置，默认关闭",
+    Default = false,
+    Callback = function(state)
+        kbPlayDing()
+        kbSoulNoReturn = state
+        WindUI:Notify({Title = "灵魂出窍关闭时不回原点", Content = state and "已开启" or "已关闭", Duration = 3})
+    end,
+})
+Tabs.SecondaryTab:Button({
+    Title = "自动翻译",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "自动翻译", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/自动翻译"))()
+        end)
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "传送最近玩家",
+    Callback = function()
+        kbPlayDing()
+        local nearest = nil
+        local minDist = math.huge
+        local myChar = LocalPlayer.Character
+        if not myChar or not myChar:FindFirstChild("HumanoidRootPart") then
+            WindUI:Notify({ Title = "传送", Content = "你的角色未加载", Duration = 3 })
+            return
+        end
+        local myPos = myChar.HumanoidRootPart.Position
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                local dist = (p.Character.HumanoidRootPart.Position - myPos).Magnitude
+                if dist < minDist then minDist = dist; nearest = p end
+            end
+        end
+        if nearest and nearest.Character and nearest.Character:FindFirstChild("HumanoidRootPart") then
+            myChar.HumanoidRootPart.CFrame = nearest.Character.HumanoidRootPart.CFrame + Vector3.new(0, 0, 3)
+            WindUI:Notify({ Title = "传送", Content = "已传送到 " .. nearest.Name, Duration = 3 })
+        else
+            WindUI:Notify({ Title = "传送", Content = "未找到其他玩家", Duration = 3 })
+        end
+    end
+})
+local currentTpTarget = nil
+tpDropdown = Tabs.SecondaryTab:Dropdown({
+    Title = "选定传送玩家",
+    Values = {},
+    Callback = function(name)
+        if currentTpTarget and currentTpTarget.Name == name then return end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p.Name == name and p ~= LocalPlayer then
+                currentTpTarget = p
+                break
+            end
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "确定传送到此人",
+    Callback = function()
+        kbPlayDing()
+        if currentTpTarget and currentTpTarget.Parent and currentTpTarget.Character and currentTpTarget.Character:FindFirstChild("HumanoidRootPart") then
+            teleportToPlayer(currentTpTarget)
+            WindUI:Notify({ Title = "传送", Content = "已传送到 " .. currentTpTarget.Name, Duration = 3 })
+        else
+            WindUI:Notify({ Title = "传送", Content = "请先选择玩家", Duration = 3 })
+        end
+    end
+})
+local markerList = {}
+local markerCount = 0
+local selectedMarkers = {}
+local markerLoopEnabled = false
+local function getMarkerName(n) return "标点" .. tostring(n) end
+local function refreshMarkerDropdown()
+    if not markerDropdown then return end
+    local names = {}
+    for _, m in ipairs(markerList) do table.insert(names, m.name) end
+    markerDropdown:Refresh(names)
+end
+local function teleportToMarker(m)
+    local char = LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        char.HumanoidRootPart.CFrame = CFrame.new(m.pos)
+    end
+end
+Tabs.SecondaryTab:Button({
+    Title = "保存标点",
+    Callback = function()
+        kbPlayDing()
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if not hrp then
+            WindUI:Notify({ Title = "标点", Content = "你的角色未加载", Duration = 3 })
+            return
+        end
+        markerCount = markerCount + 1
+        local name = getMarkerName(markerCount)
+        local markerPart = Instance.new("Part")
+        markerPart.Name = name
+        markerPart.Anchored = true
+        markerPart.CanCollide = false
+        markerPart.CanQuery = false
+        markerPart.CanTouch = false
+        markerPart.Transparency = 1
+        markerPart.Size = Vector3.new(1, 1, 1)
+        markerPart.CFrame = CFrame.new(hrp.Position - Vector3.new(0, 2.5, 0))
+        markerPart.Parent = workspace
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "MarkerLabel"
+        billboard.Size = UDim2.new(0, 100, 0, 40)
+        billboard.StudsOffset = Vector3.new(0, 1, 0)
+        billboard.AlwaysOnTop = true
+        billboard.Parent = markerPart
+        local label = Instance.new("TextLabel")
+        label.Size = UDim2.new(1, 0, 1, 0)
+        label.BackgroundTransparency = 1
+        label.Text = name
+        label.TextColor3 = Color3.fromRGB(255, 255, 0)
+        label.TextStrokeTransparency = 0
+        label.TextSize = 18
+        label.Font = Enum.Font.SourceSansBold
+        label.Parent = billboard
+        table.insert(markerList, {name = name, pos = hrp.Position, part = markerPart})
+        refreshMarkerDropdown()
+        WindUI:Notify({ Title = "标点", Content = "已保存 " .. name, Duration = 3 })
+    end
+})
+markerDropdown = Tabs.SecondaryTab:Dropdown({
+    Title = "选定标点（可多选）",
+    Values = {},
+    Multi = true,
+    Callback = function(value)
+        selectedMarkers = {}
+        if type(value) == "table" then
+            for k, v in pairs(value) do
+                if type(k) == "number" then
+                    selectedMarkers[v] = true
+                elseif v then
+                    selectedMarkers[k] = true
+                end
+            end
+        elseif type(value) == "string" then
+            selectedMarkers[value] = true
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "传送标记点",
+    Callback = function()
+        kbPlayDing()
+        task.spawn(function()
+            local tpCount = 0
+            for _, m in ipairs(markerList) do
+                if selectedMarkers[m.name] then
+                    teleportToMarker(m)
+                    tpCount = tpCount + 1
+                    task.wait(0.5)
+                end
+            end
+            if tpCount == 0 then
+                WindUI:Notify({ Title = "标点", Content = "请先选定标点", Duration = 3 })
+            end
+        end)
+    end
+})
+Tabs.SecondaryTab:Toggle({
+    Title = "全部循环传送",
+    Value = false,
+    Callback = function(state)
+        markerLoopEnabled = state
+        if state then
+            task.spawn(function()
+                while markerLoopEnabled do
+                    local tpCount = 0
+                    for _, m in ipairs(markerList) do
+                        if not markerLoopEnabled then break end
+                        if selectedMarkers[m.name] then
+                            teleportToMarker(m)
+                            tpCount = tpCount + 1
+                            task.wait(0.5)
+                        end
+                    end
+                    if tpCount == 0 then task.wait(0.5) end
+                end
+            end)
+        end
+        WindUI:Notify({ Title = "全部循环传送", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+local currentLockTarget = nil
+lockDropdown = Tabs.SecondaryTab:Dropdown({
+    Title = "选定锁人玩家",
+    Values = {},
+    Callback = function(name)
+        if currentLockTarget and currentLockTarget.Name == name then return end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p.Name == name and p ~= LocalPlayer then
+                currentLockTarget = p
+                break
+            end
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "确定执行锁人",
+    Callback = function()
+        kbPlayDing()
+        if currentLockTarget and currentLockTarget.Parent then
+            WindUI:Notify({ Title = "锁人", Content = "已选定 " .. currentLockTarget.Name .. "，开始锁人", Duration = 3 })
+            startLock(currentLockTarget)
+        else
+            WindUI:Notify({ Title = "锁人", Content = "请先选择玩家", Duration = 3 })
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "停止锁人",
+    Callback = function()
+        kbPlayDing()
+        stopLock()
+        currentLockTarget = nil
+        if lockDropdown then pcall(function() lockDropdown:Select(nil) end) end
+    end
+})
+local lockRangeSlider = Tabs.SecondaryTab:Slider({
+    Title = "锁人距离 (当前: 1.5m)",
+    Value = { Min = 0, Max = 10, Default = 1.5, },
+    Callback = function(value)
+        KBLock.range = value
+        pendingSliderValues["lockrange"] = value
+    end
+})
+sliderReleaseActions["lockrange"] = function(v)
+    kbPlayDing()
+    WindUI:Notify({ Title = "锁人距离", Content = "已设置为：" .. v .. "m", Duration = 2 })
+end
+Tabs.SecondaryTab:Input({
+    Title = "输入锁人距离",
+    Placeholder = "0 - 10",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        kbPlayDing()
+        v = math.floor(v * 100) / 100
+        if v > 10 then v = 10 end
+        if v < 0 then v = 0 end
+        lockRangeSlider:Set(v)
+        pendingSliderValues["lockrange"] = nil
+        sliderReleaseActions["lockrange"](v)
+    end
+})
+Tabs.SecondaryTab:Toggle({
+    Title = "面朝他",
+    Value = false,
+    Callback = function(state)
+        kbPlayDing()
+        KBLock.faceTarget = state
+        WindUI:Notify({ Title = "面朝他", Content = state and "已开启" or "已关闭", Duration = 3 })
+    end
+})
+Tabs.SecondaryTab:Toggle({
+    Title = "下陷",
+    Value = false,
+    Callback = function(state)
+        kbPlayDing()
+        KBLock.sink = state
+        WindUI:Notify({ Title = "下陷", Content = state and "已开启" or "已关闭", Duration = 3 })
+    end
+})
+local lockSinkSlider = Tabs.SecondaryTab:Slider({
+    Title = "下陷深度 (当前: 0m)",
+    Value = { Min = 0, Max = 5, Default = 0, },
+    Callback = function(value)
+        KBLock.sinkDepth = value
+        pendingSliderValues["locksink"] = value
+    end
+})
+sliderReleaseActions["locksink"] = function(v)
+    kbPlayDing()
+    WindUI:Notify({ Title = "下陷深度", Content = "已设置为：" .. v .. "m", Duration = 2 })
+end
+Tabs.SecondaryTab:Input({
+    Title = "输入下陷深度",
+    Placeholder = "0 - 5",
+    Callback = function(text)
+        local v = tonumber(text)
+        if not v then return end
+        kbPlayDing()
+        v = math.floor(v * 100) / 100
+        if v > 5 then v = 5 end
+        if v < 0 then v = 0 end
+        lockSinkSlider:Set(v)
+        pendingSliderValues["locksink"] = nil
+        sliderReleaseActions["locksink"](v)
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "复制当前坐标",
+    Callback = function()
+        kbPlayDing()
+        local char = LocalPlayer.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            local pos = char.HumanoidRootPart.Position
+            local text = string.format("%.1f, %.1f, %.1f", pos.X, pos.Y, pos.Z)
+            copyToClipboard(text, "坐标")
+        else
+            WindUI:Notify({ Title = "坐标", Content = "角色未加载", Duration = 3 })
+        end
+    end
+})
+local tpCoordStr = ""
+Tabs.SecondaryTab:Input({
+    Title = "输入坐标 (X,Y,Z)",
+    Placeholder = "例如: 100, 50, 200",
+    Callback = function(v)
+        if not v or v == "" then return end
+        kbPlayDing()
+        tpCoordStr = v
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "执行坐标传送",
+    Callback = function()
+        kbPlayDing()
+        if not tpCoordStr or tpCoordStr == "" then return end
+        local parts = {}
+        for part in tpCoordStr:gmatch("[^,]+") do
+            table.insert(parts, tonumber(part:match("%S+")))
+        end
+        if #parts >= 3 and parts[1] and parts[2] and parts[3] then
+            local char = LocalPlayer.Character
+            if char and char:FindFirstChild("HumanoidRootPart") then
+                char.HumanoidRootPart.CFrame = CFrame.new(parts[1], parts[2], parts[3])
+            end
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "爬墙",
+    Callback = function()
+        kbPlayDing()
+        loadstring(game:HttpGet("https://pastebin.com/raw/zXk4Rq2r"))()
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "撸管",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "撸管", Content = "正在生成工具...", Duration = 3 })
+        task.spawn(function() loadLuGuan() end)
+    end
+})
+local currentHarassTarget = nil
+harassDropdown = Tabs.SecondaryTab:Dropdown({
+    Title = "选定操人目标",
+    Values = {},
+    Callback = function(name)
+        if currentHarassTarget and currentHarassTarget.Name == name then return end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p.Name == name and p ~= LocalPlayer then
+                currentHarassTarget = p
+                break
+            end
+        end
+    end
+})
+refreshAllDropdowns()
+Tabs.SecondaryTab:Button({
+    Title = "确定执行操人",
+    Callback = function()
+        kbPlayDing()
+        if currentHarassTarget and currentHarassTarget.Parent then
+            WindUI:Notify({ Title = "操人", Content = "已选定 " .. currentHarassTarget.Name .. "，开始操人", Duration = 3 })
+            harassTarget = currentHarassTarget
+            harassEnabled = true
+            startHarass()
+        else
+            WindUI:Notify({ Title = "操人", Content = "请先选择玩家", Duration = 3 })
+        end
+    end
+})
+Tabs.SecondaryTab:Button({
+    Title = "停止操人",
+    Callback = function()
+        kbPlayDing()
+        stopHarass()
+        currentHarassTarget = nil
+    end
+})
+Tabs.SecondaryTab:Slider({
+    Title = "操人速度 (当前: 5)",
+    Value = { Min = 1, Max = 20, Default = 5, },
+    Callback = function(value) pendingSliderValues["harassspeed"] = value end
+})
+sliderReleaseActions["harassspeed"] = function(speed)
+    kbPlayDing()
+    harassSpeed = speed
+    WindUI:Notify({ Title = "操人速度", Content = "已设置为：" .. speed .. " 次/秒", Duration = 2 })
+end
+Tabs.SecondaryTab:Button({
+    Title = "操最近的人",
+    Callback = function()
+        kbPlayDing()
+        if harassEnabled then
+            stopHarass()
+        else
+            local nearest = getNearestPlayer()
+            if nearest then
+                harassTarget = nearest
+                harassEnabled = true
+                startHarass()
+                WindUI:Notify({ Title = "操人", Content = "开始疯狂操 " .. nearest.Name .. "！", Duration = 3 })
+            else
+                WindUI:Notify({ Title = "操人", Content = "未找到其他玩家", Duration = 3 })
+            end
+        end
+    end
+})
+Tabs.SecondaryTab:Toggle({
+    Title = "原地旋转",
+    Value = false,
+    Callback = function(state)
+        SpinEnabled = state
+        if state then startSpin() else stopSpin() end
+        WindUI:Notify({ Title = "原地旋转", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.SecondaryTab:Slider({
+    Title = "旋转速度 (当前: 360)",
+    Value = { Min = 1, Max = 10000, Default = 360, },
+    Callback = function(value) pendingSliderValues["spinspeed"] = value end
+})
+sliderReleaseActions["spinspeed"] = function(speed)
+    kbPlayDing()
+    SpinSpeed = speed
+    WindUI:Notify({ Title = "旋转速度", Content = "已设置为：" .. speed .. " 度/秒", Duration = 2 })
+end
+do
+    local airWalkEnabled = false
+    local airWalkLockedY = nil
+    local airWalkPlatform = nil
+    local airWalkConn = nil
+    local airWalkLastPos = nil
+    local function destroyAirWalkPlatform()
+        if airWalkPlatform then
+            pcall(function() airWalkPlatform:Destroy() end)
+            airWalkPlatform = nil
+        end
+    end
+    local function stopAirWalk()
+        if airWalkConn then airWalkConn:Disconnect() airWalkConn = nil end
+        destroyAirWalkPlatform()
+        airWalkLockedY = nil
+        airWalkLastPos = nil
+    end
+    Tabs.SecondaryTab:Toggle({
+        Title = "踏空行走",
+        Value = false,
+        Callback = function(state)
+            airWalkEnabled = state
+            if state then
+                local char = LocalPlayer.Character
+                local root = char and char:FindFirstChild("HumanoidRootPart")
+                local hum = char and char:FindFirstChildOfClass("Humanoid")
+                if not root or not hum then
+                    WindUI:Notify({ Title = "踏空行走", Content = "未找到人物，开启失败", Duration = 3 })
+                    airWalkEnabled = false
+                    return
+                end
+                airWalkLockedY = root.Position.Y
+                local footOffset = (hum.HipHeight or 2) + root.Size.Y / 2
+                airWalkConn = RunService.Heartbeat:Connect(function()
+                    if not airWalkEnabled then return end
+                    local char2 = LocalPlayer.Character
+                    local root2 = char2 and char2:FindFirstChild("HumanoidRootPart")
+                    if not root2 then
+                        destroyAirWalkPlatform()
+                        airWalkLastPos = nil
+                        return
+                    end
+                    local pos = root2.Position
+                    if math.abs(pos.Y - airWalkLockedY) > 3 then
+                        destroyAirWalkPlatform()
+                        airWalkLastPos = nil
+                        return
+                    end
+                    if airWalkLastPos and (Vector2.new(pos.X, pos.Z) - Vector2.new(airWalkLastPos.X, airWalkLastPos.Z)).Magnitude < 0.5 then
+                        return
+                    end
+                    destroyAirWalkPlatform()
+                    local platform = Instance.new("Part")
+                    platform.Name = "AirWalkPlatform"
+                    platform.Size = Vector3.new(6, 1, 6)
+                    platform.Anchored = true
+                    platform.CanCollide = true
+                    platform.Transparency = 0.6
+                    platform.Color = Color3.fromRGB(120, 120, 255)
+                    platform.CFrame = CFrame.new(pos.X, airWalkLockedY - footOffset - 0.55, pos.Z)
+                    platform.Parent = workspace
+                    airWalkPlatform = platform
+                    airWalkLastPos = pos
+                end)
+                WindUI:Notify({ Title = "踏空行走", Content = "已开启，锁定高度：" .. string.format("%.1f", airWalkLockedY), Duration = 3 })
+                if state then kbPlayDing() end
+            else
+                stopAirWalk()
+                WindUI:Notify({ Title = "踏空行走", Content = "已关闭", Duration = 3 })
+                if state then kbPlayDing() end
+            end
+        end
+    })
+    LocalPlayer.CharacterAdded:Connect(function()
+        if airWalkEnabled then
+            stopAirWalk()
+            airWalkEnabled = false
+        end
+    end)
+end
+local musicId = ""
+local musicSound = nil
+local kbOldSky = nil
+Tabs.MiscTab:Toggle({
+    Title = "修改天空盒子（有两秒延迟）",
+    Value = false,
+    Callback = function(state)
+        local Lighting = game:GetService("Lighting")
+        if state then
+            local sky = Lighting:FindFirstChildOfClass("Sky")
+            if sky and not kbOldSky then kbOldSky = sky:Clone() end
+            if sky then sky:Destroy() end
+            local newSky = Instance.new("Sky")
+            newSky.SkyboxBk = "rbxassetid://113517588654522"
+            newSky.SkyboxDn = "rbxassetid://113517588654522"
+            newSky.SkyboxFt = "rbxassetid://113517588654522"
+            newSky.SkyboxLf = "rbxassetid://113517588654522"
+            newSky.SkyboxRt = "rbxassetid://113517588654522"
+            newSky.SkyboxUp = "rbxassetid://113517588654522"
+            newSky.Parent = Lighting
+            WindUI:Notify({ Title = "天空盒子", Content = "已修改（仅自己可见）", Duration = 3 })
+            if state then kbPlayDing() end
+        else
+            local sky = Lighting:FindFirstChildOfClass("Sky")
+            if sky then sky:Destroy() end
+            if kbOldSky then
+                kbOldSky.Parent = Lighting
+                kbOldSky = nil
+            end
+            WindUI:Notify({ Title = "天空盒子", Content = "已恢复", Duration = 3 })
+            if state then kbPlayDing() end
+        end
+    end
+})
+Tabs.MiscTab:Input({
+    Title = "输入音乐ID",
+    Placeholder = "输入音乐ID",
+    Callback = function(v)
+        if not v or v == "" then return end
+        kbPlayDing()
+        musicId = v
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "确认播放",
+    Callback = function()
+        kbPlayDing()
+        local id = tostring(musicId):gsub("%D", "")
+        if id == "" then
+            WindUI:Notify({ Title = "音乐", Content = "请先输入音乐ID", Duration = 3 })
+            return
+        end
+        if musicSound and musicSound.SoundId == "rbxassetid://" .. id and musicSound.IsPaused then
+            musicSound:Resume()
+            WindUI:Notify({ Title = "音乐", Content = "继续播放: " .. id, Duration = 3 })
+            return
+        end
+        if musicSound then
+            musicSound:Destroy()
+            musicSound = nil
+        end
+        musicSound = Instance.new("Sound")
+        musicSound.SoundId = "rbxassetid://" .. id
+        musicSound.Volume = 1
+        musicSound.Looped = true
+        musicSound.Parent = LocalPlayer:WaitForChild("PlayerGui")
+        musicSound:Play()
+        WindUI:Notify({ Title = "音乐", Content = "正在播放: " .. id, Duration = 3 })
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "取消播放",
+    Callback = function()
+        kbPlayDing()
+        if musicSound then
+            musicSound:Stop()
+            musicSound:Destroy()
+            musicSound = nil
+            WindUI:Notify({ Title = "音乐", Content = "已取消播放", Duration = 3 })
+        else
+            WindUI:Notify({ Title = "音乐", Content = "当前没有播放的音乐", Duration = 3 })
+        end
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "停止播放",
+    Callback = function()
+        kbPlayDing()
+        if musicSound then
+            musicSound:Pause()
+            WindUI:Notify({ Title = "音乐", Content = "已暂停，点确认播放继续", Duration = 3 })
+        else
+            WindUI:Notify({ Title = "音乐", Content = "当前没有播放的音乐", Duration = 3 })
+        end
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "实体动作游泳",
+    Desc = "先点击此按钮一次之后点击飞，然后再点击此按钮一次",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "实体动作游泳", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/fly.lua"))()
+        end)
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "显示时间",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "显示时间", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/0zKLyd4W"))()
+        end)
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "美化包排行榜第一",
+    Callback = function()
+        kbPlayDing()
+        beautifyStats()
+        WindUI:Notify({ Title = "美化包", Content = "数值已修改为999（若游戏支持）", Duration = 3 })
+    end
+})
+Tabs.MiscTab:Toggle({
+    Title = "准星",
+    Value = false,
+    Callback = function(state)
+        CrosshairEnabled = state
+        if state then startCrosshairLoop() else stopCrosshairLoop() end
+        WindUI:Notify({ Title = "准星", Content = state and "已显示" or "已隐藏", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MiscTab:Toggle({
+    Title = "准星旋转",
+    Value = false,
+    Callback = function(state)
+        CrosshairSpinEnabled = state
+        WindUI:Notify({ Title = "准星旋转", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MiscTab:Toggle({
+    Title = "反挂机踢出",
+    Value = false,
+    Callback = function(state)
+        antiAFKEnabled = state
+        if state then startAntiAFK() else stopAntiAFK() end
+        WindUI:Notify({ Title = "反挂机踢出", Content = state and "已开启" or "已关闭", Duration = 3 })
+        if state then kbPlayDing() end
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "复制实例ID (JobId)",
+    Callback = function()
+        kbPlayDing()
+        local id = game.JobId
+        copyToClipboard(id, "实例ID")
+    end
+})
+local jobIdTpStr = ""
+Tabs.MiscTab:Input({
+    Title = "实例ID传送",
+    Placeholder = "输入实例ID (JobId)",
+    Callback = function(v)
+        if not v or v == "" then return end
+        kbPlayDing()
+        jobIdTpStr = v
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "执行实例ID传送",
+    Callback = function()
+        kbPlayDing()
+        if not jobIdTpStr or jobIdTpStr == "" then
+            WindUI:Notify({ Title = "实例ID传送", Content = "请先输入实例ID", Duration = 3 })
+            return
+        end
+        WindUI:Notify({ Title = "实例ID传送", Content = "正在传送...", Duration = 5 })
+        pcall(function()
+            game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, jobIdTpStr, LocalPlayer)
+        end)
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "复制数字ID (PlaceId)",
+    Callback = function()
+        kbPlayDing()
+        local id = tostring(game.PlaceId)
+        copyToClipboard(id, "数字ID")
+    end
+})
+Tabs.MiscTab:Input({
+    Title = "数字ID传送",
+    Placeholder = "输入PlaceId，例如: 286090429",
+    Callback = function(v)
+        if not v or v == "" then return end
+        local placeId = tonumber(v)
+        if placeId then
+            kbPlayDing()
+            WindUI:Notify({ Title = "数字ID传送", Content = "正在传送到 PlaceId: " .. tostring(placeId) .. " ...", Duration = 5 })
+            pcall(function()
+                game:GetService("TeleportService"):Teleport(placeId, LocalPlayer)
+            end)
+        else
+            WindUI:Notify({ Title = "传送失败", Content = "请输入有效的数字ID", Duration = 3 })
+        end
+    end
+})
+Tabs.MiscTab:Divider()
+local kickContent = "你被踢出了游戏"
+local kickErrorCode = ""
+Tabs.MiscTab:Input({
+    Title = "自定义踢出内容",
+    Placeholder = "输入踢出内容",
+    Callback = function(v)
+        if v and v ~= "" then
+            kickContent = v
+            kbPlayDing()
+        end
+    end
+})
+Tabs.MiscTab:Input({
+    Title = "自定义错误代码",
+    Placeholder = "输入错误代码，例如: 267",
+    Callback = function(v)
+        if v and v ~= "" then
+            kbPlayDing()
+            kickErrorCode = v
+        end
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "执行自定义踢出",
+    Callback = function()
+        kbPlayDing()
+        local kickMsg = kickContent
+        if kickErrorCode and kickErrorCode ~= "" then
+            kickMsg = kickMsg .. "\n\n（错误代码：" .. kickErrorCode .. "）"
+        end
+        LocalPlayer:Kick(kickMsg)
+    end
+})
+Tabs.MiscTab:Divider()
+local confirmTitle, confirmContent = "确认操作", "你确定要执行此操作吗？"
+Tabs.MiscTab:Input({
+    Title = "弹窗标题",
+    Placeholder = "输入弹窗标题",
+    Callback = function(v)
+        if v and v ~= "" then
+            confirmTitle = v
+            kbPlayDing()
+        end
+    end
+})
+Tabs.MiscTab:Input({
+    Title = "弹窗内容",
+    Placeholder = "输入弹窗内容",
+    Callback = function(v)
+        if v and v ~= "" then
+            confirmContent = v
+            kbPlayDing()
+        end
+    end
+})
+Tabs.MiscTab:Button({
+    Title = "弹出确认窗口",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = confirmTitle, Content = confirmContent, Duration = 10 })
+    end
+})
+Tabs.MiscTab:Divider()
+Tabs.MiscTab:Button({
+    Title = "坐下",
+    Callback = function()
+        kbPlayDing()
+        pcall(function() game.Players.LocalPlayer.Character.Humanoid.Sit = true end)
+    end,
+})
+Tabs.GamesTab:Button({
+    Title = "复制加载器代码",
+    Callback = function()
+        kbPlayDing()
+        copyToClipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/恐脚本加载器"))()', "加载器代码")
+    end
+})
+Tabs.GamesTab:Button({
+    Title = "执行加载器",
+    Desc = "根据你所在的服务器加载对应的恐脚本支持服务器",
+    Callback = function()
+        kbPlayDing()
+        WindUI:Notify({ Title = "执行加载器", Content = "正在加载中...", Duration = 5 })
+        task.spawn(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/恐脚本加载器"))()
+        end)
+    end
+})
+Tabs.GamesTab:Divider()
+local serverListText = "加载中..."
+local serverListLabel = nil
+task.spawn(function()
+    local success, result = pcall(function()
+        return game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/支持服务器")
+    end)
+    if success and result and result ~= "" then
+        serverListText = result
+    else
+        serverListText = "加载失败，请检查链接"
+    end
+    if serverListLabel then
+        pcall(function() serverListLabel:SetDesc(serverListText) end)
+    end
+end)
+serverListLabel = Tabs.GamesTab:Paragraph({
+    Title = "恐脚本支持的服务器：",
+    Desc = serverListText,
+})
+Tabs.GamesTab:Paragraph({
+    Title = "恐脚本--通用",
+    Desc = "作者：恐拜大帝",
+    Image = "rbxassetid://113517588654522",
+    ImageSize = 60,
+    Thumbnail = "rbxassetid://113517588654522",
+    ThumbnailSize = 220,
+})
+Window:OnClose(function()
+    print("界面已关闭。")
+end)
+task.spawn(function()
+    local kbStartupSoundMuted = false
+    Tabs.SettingsTab:Toggle({
+        Title = "关闭启动音效",
+        Desc = "需要保存配置使用",
+        Value = false,
+        Callback = function(state)
+            kbStartupSoundMuted = state
+            WindUI:Notify({ Title = "关闭启动音效", Content = state and "启动音效已静音" or "启动音效已恢复", Duration = 3 })
+            if state then kbPlayDing() end
+        end
+    })
+    Tabs.SettingsTab:Toggle({
+        Title = "关闭按钮音效",
+        Desc = "需要保存配置使用",
+        Value = false,
+        Callback = function(state)
+            kbToggleSoundMuted = state
+            WindUI:Notify({ Title = "关闭按钮音效", Content = state and "按钮音效已静音" or "按钮音效已恢复", Duration = 3 })
+            if state then kbPlayDing() end
+        end
+    })
+    Tabs.SettingsTab:Toggle({
+        Title = "关闭开头弹窗音效",
+        Desc = "需要保存配置使用",
+        Value = false,
+        Callback = function(state)
+            kbPopupSoundMuted = state
+            WindUI:Notify({ Title = "关闭开头弹窗音效", Content = state and "开头弹窗音效已静音" or "开头弹窗音效已恢复", Duration = 3 })
+            if state then kbPlayDing() end
+        end
+    })
+    local kbSelectedConfig = nil
+    local kbConfigDropdown = nil
+    local kbAutoDropdown = nil
+    local kbDeleteDropdown = nil
+    local function kbRefreshAllDropdowns()
+        local kbNewList = kbListConfigs()
+        if kbConfigDropdown then
+            kbConfigDropdown.Values = kbNewList
+            pcall(function() kbConfigDropdown:Refresh(kbNewList) end)
+        end
+        if kbAutoDropdown then
+            kbAutoDropdown.Values = kbNewList
+            pcall(function() kbAutoDropdown:Refresh(kbNewList) end)
+        end
+        if kbDeleteDropdown then
+            kbDeleteDropdown.Values = kbNewList
+            pcall(function() kbDeleteDropdown:Refresh(kbNewList) end)
+        end
+    end
+    local kbCfgSaveName = ""
+    Tabs.SettingsTab:Input({
+        Title = "输入配置名字",
+        Placeholder = "配置名字",
+        Callback = function(text)
+            if not text or text == "" then return end
+            kbPlayDing()
+            kbCfgSaveName = text
+        end
+    })
+    Tabs.SettingsTab:Button({
+        Title = "保存当前配置",
+        Callback = function()
+            kbPlayDing()
+            if not kbCfgSaveName or kbCfgSaveName == "" then
+                WindUI:Notify({ Title = "保存当前配置", Content = "请先在上面输入配置名字", Duration = 3 })
+                return
+            end
+            local ok, err = pcall(function() kbSaveConfig(kbCfgSaveName) end)
+            if ok then
+                WindUI:Notify({ Title = "保存当前配置", Content = "已保存配置：" .. kbCfgSaveName, Duration = 3 })
+                kbRefreshAllDropdowns()
+            else
+                WindUI:Notify({ Title = "保存当前配置", Content = "保存失败：" .. tostring(err), Duration = 3 })
+            end
+        end
+    })
+    kbConfigDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "选择配置",
+        Values = kbListConfigs(),
+        Callback = function(v) kbSelectedConfig = v end
+    })
+    Tabs.SettingsTab:Button({
+        Title = "加载配置",
+        Callback = function()
+            kbPlayDing()
+            if not kbSelectedConfig then
+                WindUI:Notify({ Title = "加载配置", Content = "请先在上面选择一个配置", Duration = 3 })
+                return
+            end
+            local name = kbSelectedConfig
+            if kbLoadConfig(name) then
+                WindUI:Notify({ Title = "加载配置", Content = "已加载配置：" .. name, Duration = 3 })
+            else
+                WindUI:Notify({ Title = "加载配置", Content = "加载失败：" .. name, Duration = 3 })
+            end
+            kbSelectedConfig = nil
+            pcall(function() kbConfigDropdown:Select(nil) end)
+        end
+    })
+    local kbAutoLoadName = nil
+    local kbAutoPath = kbCfgFolder .. "/autoload.txt"
+    if isfile and isfile(kbAutoPath) then
+        local nm = readfile(kbAutoPath)
+        if nm and nm ~= "" then kbAutoLoadName = nm end
+    end
+    kbAutoDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "自动加载配置",
+        Values = kbListConfigs(),
+        Callback = function(v) kbAutoLoadName = v end
+    })
+    local kbAutoToggle = nil
+    kbAutoToggle = Tabs.SettingsTab:Toggle({
+        Title = "自动加载",
+        Value = kbAutoLoadName ~= nil,
+        Callback = function(state)
+            if state then
+                if not kbAutoLoadName then
+                    WindUI:Notify({ Title = "自动加载", Content = "请先在上面选择一个配置", Duration = 3 })
+                    if kbAutoToggle then
+                        pcall(function() kbAutoToggle:Set(false) end)
+                    end
+                    return
+                end
+                writefile(kbAutoPath, kbAutoLoadName)
+                WindUI:Notify({ Title = "自动加载", Content = "已设置自动加载配置：" .. kbAutoLoadName, Duration = 3 })
+                if state then kbPlayDing() end
+            else
+                pcall(function() if isfile(kbAutoPath) then delfile(kbAutoPath) end end)
+                WindUI:Notify({ Title = "自动加载", Content = "已关闭自动加载", Duration = 3 })
+                if state then kbPlayDing() end
+            end
+        end
+    })
+    local kbDeleteSelected = {}
+    kbDeleteDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "删除配置",
+        Values = kbListConfigs(),
+        Multi = true,
+        Callback = function(v) kbDeleteSelected = v end
+    })
+    Tabs.SettingsTab:Button({
+        Title = "删除此配置",
+        Callback = function()
+            kbPlayDing()
+            local names = {}
+            if type(kbDeleteSelected) == "table" then
+                for _, n in pairs(kbDeleteSelected) do
+                    if type(n) == "table" and n.Title then
+                        table.insert(names, n.Title)
+                    elseif type(n) == "string" then
+                        table.insert(names, n)
+                    end
+                end
+            elseif type(kbDeleteSelected) == "string" then
+                table.insert(names, kbDeleteSelected)
+            end
+            if #names == 0 then
+                WindUI:Notify({ Title = "删除此配置", Content = "请先在上面选择一个或多个配置", Duration = 3 })
+                return
+            end
+            local deleted = 0
+            for _, n in ipairs(names) do
+                local p = kbCfgFolder .. "/" .. n .. ".json"
+                pcall(function()
+                    if isfile(p) then
+                        delfile(p)
+                        deleted = deleted + 1
+                    end
+                end)
+                if kbAutoLoadName == n then
+                    kbAutoLoadName = nil
+                    pcall(function() if isfile(kbAutoPath) then delfile(kbAutoPath) end end)
+                    pcall(function() kbAutoToggle:Set(false) end)
+                end
+            end
+            WindUI:Notify({ Title = "删除此配置", Content = "已删除 " .. deleted .. " 个配置", Duration = 3 })
+            kbDeleteSelected = {}
+            pcall(function() kbDeleteDropdown:Select(nil) end)
+            kbRefreshAllDropdowns()
+        end
+    })
+    kbCurrentBg = nil
+    kbApplyBackground = function(name)
+        if name == "默认背景图" then
+            local ok, err = pcall(function()
+                local bg = Window.UIElements.Main.Background
+                local img = bg:FindFirstChild("KbBgImage")
+                if img then img:Destroy() end
+            end)
+            if ok then
+                kbCurrentBg = name
+                WindUI:Notify({ Title = "切换背景图", Content = "已切换为：" .. name, Duration = 3 })
+            else
+                WindUI:Notify({ Title = "切换背景图", Content = "切换失败", Duration = 3 })
+            end
+            return
+        end
+        local kbBgUrls = {
+            ["eva背景图"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785339712342_469.jpg",
+            ["银花背景图1"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785339143310_475.jpg",
+            ["银花背景图2"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785339141889_101.jpg",
+            ["银花背景图3"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785339140644_893.jpg",
+            ["白子背景图"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785395257153_996.jpg",
+            ["东京喰种背景图"] = "https://raw.githubusercontent.com/kongbaNB/TB/refs/heads/main/Image_1785866305554_326.jpg",
+        }
+        local kbSetBgImage = function(asset)
+            local bg = Window.UIElements.Main.Background
+            local img = bg:FindFirstChild("KbBgImage")
+            if not img then
+                img = Instance.new("ImageLabel")
+                img.Name = "KbBgImage"
+                img.BackgroundTransparency = 1
+                img.Size = UDim2.new(1, 0, 1, 0)
+                img.ScaleType = Enum.ScaleType.Crop
+                img.ImageTransparency = 0
+                img.ZIndex = 1
+                local corner = Instance.new("UICorner")
+                corner.CornerRadius = UDim.new(0, Window.UICorner or 16)
+                corner.Parent = img
+                img.Parent = bg
+            end
+            img.Image = asset
+            img.Visible = true
+            pcall(function() Window:SetBackgroundImage(asset) end)
+        end
+        if name == "恐脚本背景图" then
+            local ok, err = pcall(function() kbSetBgImage("rbxassetid://113517588654522") end)
+            if ok then
+                kbCurrentBg = name
+                WindUI:Notify({ Title = "切换背景图", Content = "已切换为：" .. name, Duration = 3 })
+            else
+                WindUI:Notify({ Title = "切换背景图", Content = "切换失败", Duration = 3 })
+            end
+            return
+        end
+        if kbBgUrls[name] then
+            local ok, err = pcall(function()
+                local fileName = "恐脚本/bg_" .. name .. ".jpg"
+                if makefolder and not isfolder("恐脚本") then makefolder("恐脚本") end
+                if not (isfile and isfile(fileName)) then
+                    local data = game:HttpGet(kbBgUrls[name])
+                    writefile(fileName, data)
+                end
+                local asset = getcustomasset(fileName)
+                kbSetBgImage(asset)
+            end)
+            if ok then
+                kbCurrentBg = name
+                WindUI:Notify({ Title = "切换背景图", Content = "已切换为：" .. name, Duration = 3 })
+            else
+                WindUI:Notify({ Title = "切换背景图", Content = "切换失败", Duration = 3 })
+            end
+        end
+    end
+    local kbBgSelected = nil
+    local kbBgDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "切换背景图",
+        Values = {"默认背景图", "恐脚本背景图", "eva背景图", "东京喰种背景图"},
+        Callback = function(v) kbBgSelected = v end
+    })
+    Tabs.SettingsTab:Button({
+        Title = "切换此背景图",
+        Callback = function()
+            kbPlayDing()
+            if not kbBgSelected then
+                WindUI:Notify({ Title = "切换此背景图", Content = "请先在上面选择一个背景图", Duration = 3 })
+                return
+            end
+            kbApplyBackground(kbBgSelected)
+            kbBgSelected = nil
+            pcall(function() kbBgDropdown:Select(nil) end)
+        end
+    })
+    local kbFanBgSelected = nil
+    local kbFanBgDropdown = Tabs.SettingsTab:Dropdown({
+        Title = "粉丝定制背景图",
+        Desc = "想要定制的进我的群找：空白大帝",
+        Values = {"银花背景图1", "银花背景图2", "银花背景图3", "白子背景图"},
+        Callback = function(v) kbFanBgSelected = v end
+    })
+    Tabs.SettingsTab:Button({
+        Title = "切换此定制背景图",
+        Callback = function()
+            kbPlayDing()
+            if not kbFanBgSelected then
+                WindUI:Notify({ Title = "切换此定制背景图", Content = "请先在上面选择一个背景图", Duration = 3 })
+                return
+            end
+            kbApplyBackground(kbFanBgSelected)
+            kbFanBgSelected = nil
+            pcall(function() kbFanBgDropdown:Select(nil) end)
+        end
+    })
+    task.spawn(function()
+        task.wait(0.5)
+        if isfile and isfile(kbAutoPath) then
+            local nm = readfile(kbAutoPath)
+            if nm and nm ~= "" then
+                local ok = kbLoadConfig(nm)
+                if ok then
+                    WindUI:Notify({ Title = "配置", Content = "已自动加载配置：" .. nm, Duration = 3 })
+                end
+            end
+        end
+        task.wait(0.2)
+        if not kbStartupSoundMuted and kbTadaAsset then
+            pcall(function()
+                local kbSound = Instance.new("Sound")
+                kbSound.SoundId = kbTadaAsset
+                kbSound.Volume = 2
+                kbSound.Parent = CoreGui
+                kbSound:Play()
+                kbSound.Ended:Connect(function() kbSound:Destroy() end)
+            end)
+        end
+    end)
+end)

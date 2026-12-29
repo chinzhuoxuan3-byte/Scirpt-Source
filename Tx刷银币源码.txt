@@ -1,0 +1,1930 @@
+--刷银币。新源。破解moonveli211. Yeskid。
+repeat
+	task.wait()
+until game:IsLoaded()
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local v5
+
+if getcustomasset then
+	pcall(function()
+		if not isfile("autowin_bg.png") then
+			writefile(
+				"autowin_bg.png",
+				game:HttpGet(
+					"https://raw.githubusercontent.com/JsYb666/TUIXUI_qun-809771141/refs/heads/TUIXUI/%E7%8C%AB%E7%BE%BD%E9%9B%AB.png"
+				)
+			)
+		end
+		v5 = getcustomasset("autowin_bg.png")
+	end)
+end
+
+local autoSilver = Instance.new("ScreenGui")
+autoSilver.Name = "AutoSilver"
+autoSilver.ResetOnSpawn = false
+autoSilver.IgnoreGuiInset = true
+autoSilver.DisplayOrder = 100
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.9, 0, 0, 156)
+frame.Position = UDim2.new(0.5, 0, 0, 16)
+frame.AnchorPoint = Vector2.new(0.5, 0)
+frame.SizeConstraint = Enum.SizeConstraint.RelativeXX
+local uiSizeConstraint = Instance.new("UISizeConstraint")
+uiSizeConstraint.MaxSize = Vector2.new(420, 156)
+uiSizeConstraint.MinSize = Vector2.new(280, 156)
+uiSizeConstraint.Parent = frame
+frame.BackgroundColor3 = Color3.new()
+frame.BackgroundTransparency = 1
+frame.ClipsDescendants = true
+frame.Parent = autoSilver
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 12)
+uiCorner.Parent = frame
+local imageLabel = Instance.new("ImageLabel")
+imageLabel.Size = UDim2.fromScale(1, 1)
+imageLabel.BackgroundTransparency = 1
+imageLabel.Image = v5 or ""
+imageLabel.ScaleType = Enum.ScaleType.Crop
+imageLabel.ImageTransparency = 0.3
+imageLabel.Parent = frame
+local uiGradient = Instance.new("UIGradient")
+uiGradient.Rotation = 90
+uiGradient.Transparency = NumberSequence.new(
+	{
+		NumberSequenceKeypoint.new(0, 0),
+		NumberSequenceKeypoint.new(0.55, 0.25),
+		NumberSequenceKeypoint.new(1, 0.85)
+	}
+)
+uiGradient.Parent = imageLabel
+local frame1 = Instance.new("Frame")
+frame1.Size = UDim2.fromScale(1, 1)
+frame1.BackgroundColor3 = Color3.new(0.04, 0.04, 0.04)
+frame1.BackgroundTransparency = 0.28
+frame1.BorderSizePixel = 0
+frame1.Parent = frame
+local uiGradient1 = Instance.new("UIGradient")
+uiGradient1.Rotation = 115
+uiGradient1.Transparency = NumberSequence.new(
+	{
+		NumberSequenceKeypoint.new(0, 0.55),
+		NumberSequenceKeypoint.new(0.5, 0.95),
+		NumberSequenceKeypoint.new(1, 1)
+	}
+)
+uiGradient1.Parent = frame1
+local uiStroke = Instance.new("UIStroke")
+uiStroke.Thickness = 1
+uiStroke.Color = Color3.new(1, 1, 1)
+uiStroke.Transparency = 0.78
+uiStroke.Parent = frame
+local frame2 = Instance.new("Frame")
+frame2.Size = UDim2.fromScale(1, 1)
+frame2.BackgroundTransparency = 1
+frame2.Parent = frame
+local uiPadding = Instance.new("UIPadding")
+uiPadding.PaddingTop = UDim.new(0, 20)
+uiPadding.PaddingBottom = UDim.new(0, 20)
+uiPadding.PaddingLeft = UDim.new(0, 22)
+uiPadding.PaddingRight = UDim.new(0, 22)
+uiPadding.Parent = frame2
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.Padding = UDim.new(0, 8)
+uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+uiListLayout.Parent = frame2
+
+local function func(layoutOrder, arg2, textSize, text)
+	local textLabel = Instance.new("TextLabel")
+	textLabel.LayoutOrder = layoutOrder
+	textLabel.Size = UDim2.new(1, 0, 0, arg2)
+	textLabel.BackgroundTransparency = 1
+	textLabel.Font = Enum.Font.Gotham
+	textLabel.TextSize = textSize
+	textLabel.TextColor3 = Color3.new(1, 1, 1)
+	textLabel.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel.TextStrokeColor3 = Color3.new()
+	textLabel.TextStrokeTransparency = 0.65
+	textLabel.Text = text
+	textLabel.Parent = frame2
+	return textLabel
+end
+
+func(1, 30, 22, "TX-死铁轨自动银币")
+local frame3 = Instance.new("Frame")
+frame3.LayoutOrder = 2
+frame3.Size = UDim2.new(1, 0, 0, 1)
+frame3.BackgroundColor3 = Color3.new(1, 1, 1)
+frame3.BackgroundTransparency = 0.72
+frame3.BorderSizePixel = 0
+frame3.Parent = frame2
+local v1 = func(3, 26, 18, "进度: 0/10")
+v1.TextColor3 = Color3.new(0.85, 0.85, 0.85)
+local v2 = func(4, 30, 20, "本局拾取  0")
+v2.TextColor3 = Color3.new(0.85, 0.85, 0.85)
+autoSilver.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+if queue_on_teleport then
+	queue_on_teleport(
+		'loadstring(game:HttpGet("https://raw.githubusercontent.com/JsYb666/Item/refs/heads/main/Auto-Grave-Silver"))()'
+	)
+end
+
+local function func1(arg1, arg2)
+	local Workspace = game:GetService("Workspace")
+	local LocalPlayer = game:GetService("Players").LocalPlayer
+	local RunService = game:GetService("RunService")
+	local vector3 = Vector3.new(57, 3, 29830)
+	local tbl = {"horse", "unicorn"}
+	local tbl1 = {}
+
+	for i = 1, 8 do
+		tbl1[#tbl1 + 1] = {key = "town_" .. i, name = "小镇 " .. i, townIndex = i}
+	end
+
+	tbl1[#tbl1
+		+ 1] = {
+		key = "fixed_outpost",
+		name = "固定地点 1",
+		cframe = CFrame.new(-137, 3, -47766),
+		direct = true
+	}
+
+	tbl1[#tbl1
+		+ 1] = {
+		key = "fixed_highland",
+		name = "固定地点 2",
+		cframe = CFrame.new(354, 59, -8303),
+		direct = true
+	}
+
+	local tbl2 = {bond = "collect_bond", grave_silver = "collect_grave_silver"}
+	local flag = false
+	local num = 0
+	local v1
+	local v2
+	local tbl5
+	local v3
+	local tbl3 = {}
+	local tbl4 = {}
+	local num1 = 0
+	local v4
+	local flag1 = false
+
+	local function func()
+		local Character = LocalPlayer.Character
+
+		if not (Character and Character.Parent) then
+			return nil
+		end
+
+		local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+		local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+		if not (Humanoid and HumanoidRootPart) then
+			return nil
+		end
+
+		return Character, Humanoid, HumanoidRootPart
+	end
+
+	local function func1()
+		local ok, result = pcall(function()
+			return Workspace:QueryDescendants("Model")
+		end)
+
+		if ok and type(result) == "table" then
+			return result
+		end
+
+		return Workspace:GetDescendants()
+	end
+
+	local function func2(arg1)
+		if not (arg1 and arg1:IsA("Model")) then
+			return nil
+		end
+
+		local v1 = arg1.Name:lower()
+		local flag = false
+
+		for _, v2 in ipairs(tbl) do
+			if v1:find(v2, 1, true) then
+				flag = true
+				break
+			end
+		end
+
+		if not flag then
+			return nil
+		end
+
+		local v3 = arg1:FindFirstChildWhichIsA("VehicleSeat") or arg1:FindFirstChildWhichIsA("Seat")
+
+		if not v3 or v3.Disabled then
+			return nil
+		end
+
+		local Humanoid = arg1:FindFirstChildOfClass("Humanoid")
+
+		if not Humanoid or Humanoid.Health <= 0 then
+			return nil
+		end
+
+		return v3
+	end
+
+	local function func3()
+		local _, v1, v2 = func()
+
+		if not v2 then
+			return nil
+		end
+
+		local Position = v2.Position
+		local v3 = v1 and v1.SeatPart
+		local magnitude
+		local v7
+		local v6
+
+		for _, v4 in ipairs(func1()) do
+			if v4:IsA("Model") then
+				local v5 = func2(v4)
+				if v5 and (v5.Occupant == nil or v5 == v3) then
+					local Magnitude = (v5.Position - Position).Magnitude
+					if not magnitude or Magnitude < magnitude then
+						magnitude = Magnitude
+						v6 = v4
+						v7 = v5
+					end
+				end
+			end
+		end
+
+		return v6, v7, magnitude
+	end
+
+	local function func4()
+		if not (_G.TXHorseHas and _G.TXHorseSit) then
+			return false
+		end
+
+		local ok, result = pcall(_G.TXHorseHas)
+		return ok and result == true
+	end
+
+	local function func5(arg1, arg2)
+		local v1 = arg1.X - arg2.X
+		local v2 = arg1.Z - arg2.Z
+		return math.sqrt(v1 * v1 + v2 * v2)
+	end
+
+	local function func6(arg1, arg2)
+		while arg2 > 0 do
+			if not (flag and arg1 == num) then
+				return false
+			end
+
+			local v1 = math.min(0.1, arg2)
+			task.wait(v1)
+			arg2 = arg2 - v1
+		end
+		return flag and arg1 == num
+	end
+
+	local function func7(arg1)
+		if not v1 then
+			return
+		end
+
+		if arg1 ~= nil and v2 ~= arg1 then
+			return
+		end
+
+		local v3 = v1
+		v1 = nil
+
+		local function func1()
+			v3:Disconnect()
+		end
+
+		v2 = nil
+		pcall(func1)
+		local _, v4 = func()
+
+		if v4 then
+			pcall(function()
+				v4:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+			end)
+		end
+	end
+
+	local function func8(arg1)
+		if v1 then
+			func7(v2)
+		end
+
+		v2 = arg1
+		v1 = RunService.RenderStepped:Connect(function()
+			if v2 ~= arg1 or not (flag and arg1 == num) then
+				func7(arg1)
+				return
+			end
+
+			local _, v1 = func()
+
+			if not v1 then
+				return
+			end
+
+			pcall(function()
+				v1:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+			end)
+
+			if v1.SeatPart and not v1.Sit then
+				pcall(function()
+					v1.Sit = true
+				end)
+			end
+		end)
+	end
+
+	local function func9(arg1, arg2)
+		local num1 = 0
+
+		while num1 < 1 do
+			if not (flag and arg1 == num) then
+				return false
+			end
+
+			local _, v1 = func()
+
+			if not (v1 and v1.Sit and v1.SeatPart) then
+				return false
+			end
+
+			if arg2 and v1.SeatPart ~= arg2 then
+				return false
+			end
+
+			task.wait(0.1)
+			num1 = num1 + 0.1
+		end
+
+		return flag and arg1 == num
+	end
+
+	local function func10(arg1, arg2)
+		local _, v1, v2 = func()
+
+		if not (v1 and v2 and arg2 and arg2.Parent) then
+			return false
+		end
+
+		if v1.Sit and v1.SeatPart == arg2 then
+			return (func9(arg1, arg2))
+		end
+
+		v2.CFrame = arg2.CFrame * CFrame.new(0, 2, 0)
+
+		if not func6(arg1, 0.25) then
+			return false
+		end
+
+		pcall(function()
+			arg2:Sit(v1)
+		end)
+		return (func9(arg1, arg2))
+	end
+
+	local function func11(arg1)
+		if not func4() then
+			return false
+		end
+
+		local ok, result = pcall(_G.TXHorseSit)
+
+		if not ok or result == false then
+			return false
+		end
+
+		return (func9(arg1, nil))
+	end
+
+	local function func12(arg1)
+		local _, v1, v2 = func()
+
+		if not (v1 and v2) then
+			return false
+		end
+
+		local Position = v2.Position
+		local Magnitude = (vector3 - Position).Magnitude
+
+		if func5(Position, vector3) <= 2 then
+			return true
+		end
+
+		local v3 = math.max(1, math.ceil(Magnitude / 8))
+		local num1 = 1
+
+		if v3 == v3 then
+			if not (1 > v3) then
+				while flag and arg1 == num do
+					local v4 = Position:Lerp(vector3, num1 / v3)
+					pcall(function()
+						v2.CFrame = CFrame.new(v4)
+					end)
+
+					if v1.SeatPart then
+						pcall(function()
+							v1.Sit = true
+						end)
+					end
+
+					if num1 < v3 then
+						local num2 = 0.0024
+						local flag1
+
+						while true do
+							if num2 > 0 then
+								if flag and arg1 == num then
+									local v5 = math.min(0.1, num2)
+									task.wait(v5)
+									num2 = num2 - v5
+									continue
+								else
+									flag1 = false
+								end
+							else
+								flag1 = flag and arg1 == num
+							end
+							break
+						end
+
+						if not flag1 then
+							return false
+						end
+					end
+
+					num1 = num1 + 1
+
+					if num1 > v3 then
+						if not func6(arg1, 0.6) then
+							return false
+						end
+						return func5(v2.Position, vector3) <= 2
+					end
+				end
+				return false
+			end
+		end
+
+		if not func6(arg1, 0.6) then
+			return false
+		end
+
+		return func5(v2.Position, vector3) <= 2
+	end
+
+	local function func13(arg1)
+		if not (flag and arg1 == num) then
+			return false
+		end
+
+		local num1 = 1
+
+		while flag and arg1 == num do
+			if func12(arg1) then
+				return true
+			end
+
+			if not (flag and arg1 == num) then
+				return false
+			end
+
+			local num2 = 0.3
+			local flag1
+
+			while true do
+				if num2 > 0 then
+					if flag and arg1 == num then
+						local v1 = math.min(0.1, num2)
+						task.wait(v1)
+						num2 = num2 - v1
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return false
+			end
+
+			num1 = num1 + 1
+
+			if num1 > 2 then
+				return false
+			end
+		end
+
+		return false
+	end
+
+	local function func14(arg1)
+		local _, v1 = func()
+
+		if v1 and v1.Health <= 0 then
+			return "dead"
+		end
+
+		local v5
+		local v4
+
+		while flag and arg1 == num do
+			local v2, v3 = func3()
+			v4 = v2
+			v5 = v3
+			local v6
+
+			if _G.TXHorseHas and _G.TXHorseSit then
+				local ok, result = pcall(_G.TXHorseHas)
+				v6 = ok and result == true
+			else
+				v6 = false
+			end
+
+			if v2 or v6 then
+				break
+			end
+
+			local _, v7 = func()
+
+			if v7 and v7.Health <= 0 then
+				return "dead"
+			end
+
+			local num1 = 0.5
+			local flag1
+
+			while true do
+				if num1 > 0 then
+					if flag and arg1 == num then
+						local v8 = math.min(0.1, num1)
+						task.wait(v8)
+						num1 = num1 - v8
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return "cancel"
+			end
+		end
+
+		if not (flag and arg1 == num) then
+			return "cancel"
+		end
+
+		local str
+
+		if v4 and v5 then
+			if func10(arg1, v5) then
+				str = "马"
+			end
+		end
+
+		if not str and func4() then
+			if func11(arg1) then
+				str = "绕过椅子"
+			end
+		end
+
+		if not (flag and arg1 == num) then
+			return "cancel"
+		end
+
+		if not str then
+			if not func6(arg1, 0.5) then
+				return "cancel"
+			end
+			return "retry"
+		end
+
+		if func13(arg1) then
+			if not (flag and arg1 == num) then
+				return "cancel"
+			end
+			return "arrived"
+		end
+
+		if not (flag and arg1 == num) then
+			return "cancel"
+		end
+
+		if not func6(arg1, 0.5) then
+			return "cancel"
+		end
+
+		return "retry"
+	end
+
+	local function func15()
+		if tbl5 then
+			return tbl5
+		end
+
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		local ok, result = pcall(require, ReplicatedStorage.Shared.Universe.ECS.world)
+		local ok1, result1 = pcall(require, ReplicatedStorage.Shared.Universe.ECS.components)
+		local ok2, result2 = pcall(
+			require,
+			ReplicatedStorage.Client.Universe.Replication.clientReplicator
+		)
+
+		if not (ok and ok1 and ok2) then
+			return nil
+		end
+
+		tbl5 = {world = result, comps = result1, replicator = result2}
+		return tbl5
+	end
+
+	local function func16()
+		if v3 and v3.Parent then
+			return v3
+		end
+
+		v3 = nil
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		pcall(function()
+			local Actionable = ReplicatedStorage.Shared.Universe.Network.RemoteEvent:FindFirstChild(
+				"Actionable"
+			)
+			if Actionable then
+				v3 = Actionable
+			end
+		end)
+		return v3
+	end
+
+	local function func17()
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		local ok, result = pcall(function()
+			return
+				require(
+					ReplicatedStorage.Client.Universe.PlayerDataController
+				).getReplica().Data.currentClass
+		end)
+
+		if not ok or result == nil then
+			return nil
+		end
+
+		return result == "Cowboy"
+	end
+
+	local function func18(arg1)
+		local childRef
+		local v5
+		local num = 30
+		local childRef1
+		local num1 = 30
+		local huge = math.huge
+		local ObjectModels = Workspace:FindFirstChild("ObjectModels")
+
+		if ObjectModels then
+			for _, child in ipairs(ObjectModels:GetChildren()) do
+				if child:IsA("Model") and (child.Name == "crate" or child.Name == "saddle") then
+					local Magnitude = (child:GetPivot().Position - arg1).Magnitude
+					if child.Name == "crate" and Magnitude <= num then
+						childRef = child
+						num = Magnitude
+					elseif child.Name == "saddle" and Magnitude <= num1 then
+						num1 = Magnitude
+						childRef1 = child
+					end
+				end
+			end
+		end
+
+		for _, v1 in ipairs(func1()) do
+			if v1:IsA("Model") then
+				local v2 = v1.Name:lower()
+				if v2:find("horse", 1, true) or v2:find("unicorn", 1, true) then
+					local Humanoid = v1:FindFirstChildOfClass("Humanoid")
+					local v3 =
+						v1:FindFirstChildWhichIsA("VehicleSeat", true)
+							or v1:FindFirstChildWhichIsA("Seat", true)
+
+					if Humanoid and Humanoid.Health > 0 and v3 and v3.Disabled then
+						local v4 = childRef1 and childRef1:GetPivot().Position
+						local Magnitude1 = (v3.Position - (v4 or arg1)).Magnitude
+
+						if Magnitude1 <= huge then
+							huge = Magnitude1
+							v5 = v1
+						end
+					end
+				end
+			end
+		end
+
+		return childRef, childRef1, v5
+	end
+
+	local function func19(arg1, arg2)
+		local v1 = arg1:GetAttribute("clientEntity") or arg1:GetAttribute("entity_client")
+
+		if type(v1) ~= "number" then
+			return nil, nil
+		end
+
+		local v2 = arg1:GetAttribute("serverEntity") or arg1:GetAttribute("entity_server")
+
+		if type(v2) ~= "number" then
+			local ok, result = pcall(function()
+				return arg2.replicator:get_server_entity(v1)
+			end)
+			if ok then
+				v2 = result
+			end
+		end
+
+		if type(v2) ~= "number" or v2 <= 0 then
+			return nil, nil
+		end
+
+		return v1, v2
+	end
+
+	local function func20(arg1)
+		local v1 = func15()
+		local v2 = func16()
+
+		if not (v1 and v2) then
+			return false
+		end
+
+		local v3, v4 = func19(arg1, v1)
+
+		if not (v3 and v1.world:has(v3, v1.comps.Actionable)) then
+			return false
+		end
+
+		local v5 = v1.world:get(v3, v1.comps.Actionable)
+
+		if type(v5) ~= "table" or v5.callback ~= "open_crate" then
+			return false
+		end
+
+		return
+			pcall(function()
+				v2:FireServer(v4)
+			end)
+	end
+
+	local function func21(arg1, arg2, arg3)
+		local v1 = func15()
+
+		if not v1 then
+			return false
+		end
+
+		local v2, v3 = func19(arg2, v1)
+
+		if not (v2 and v1.world:has(v2, v1.comps.Draggable)) then
+			return false
+		end
+
+		local v4 =
+			arg3:FindFirstChildWhichIsA("VehicleSeat", true)
+				or arg3:FindFirstChildWhichIsA("Seat", true)
+
+		if not (v4 and v4.Disabled) then
+			return v4 ~= nil
+		end
+
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		local ok, result, result1 = pcall(function()
+			return
+				require(ReplicatedStorage.Shared.Universe.Remotes),
+				require(ReplicatedStorage.Shared.Universe.Camera):GetSingleton()
+		end)
+
+		if not (ok and result and result1) then
+			return false
+		end
+
+		local v5 = v1.world:get_resource(v1.comps.DraggingStateResource)
+
+		if not v5 or v5.draggingEntity then
+			return false
+		end
+
+		local targetDragDistance = v5.targetDragDistance
+		local MouseLook = result1.Rotations.MouseLook
+		_G.TXAutoHorseDrag = true
+
+		if
+			not pcall(function()
+				result.StartDrag:FireServer(v3)
+			end)
+		then
+			_G.TXAutoHorseDrag = false
+			return false
+		end
+
+		local flag1 = false
+		local flag2 = false
+		local v6 = pcall(function()
+			local v3 = os.clock() + 4
+			while flag and arg1 == num and os.clock() < v3 do
+				if arg3.Parent and arg2.Parent and v4.Parent then
+					if v4.Disabled then
+						local v5 = v1.world:get_resource(v1.comps.DraggingStateResource)
+
+						if v5 and v5.draggingEntity == v2 then
+							flag1 = true
+							local Saddle = arg3:FindFirstChild("Saddle")
+							local v6 =
+								(Saddle and Saddle:IsA("BasePart") and Saddle.Position
+									or v4.Position)
+									- result1:GetLookCFrame().Position
+							local Magnitude = v6.Magnitude
+
+							if Magnitude > 0.01 then
+								result1.Rotations.MouseLook = Vector3.new(
+									math.deg(math.asin(math.clamp(v6.Y / Magnitude, -1, 1))),
+									math.deg(math.atan2(-v6.X, -v6.Z)),
+									0
+								)
+								local v7 = table.clone(v5)
+								v7.targetDragDistance = Magnitude
+								v1.world:insert_resource(v1.comps.DraggingStateResource, v7)
+							end
+						elseif flag1 or v5 and v5.draggingEntity then
+							break
+						end
+
+						local num1 = 0.05
+						local flag3
+
+						while true do
+							if num1 > 0 then
+								if flag and arg1 == num then
+									local v8 = math.min(0.1, num1)
+									task.wait(v8)
+									num1 = num1 - v8
+									continue
+								else
+									flag3 = false
+								end
+							else
+								flag3 = flag and arg1 == num
+							end
+							break
+						end
+
+						if flag3 then
+							continue
+						end
+					else
+						flag2 = true
+					end
+				end
+				break
+			end
+		end)
+		pcall(function()
+			local v4 = v1.world:get_resource(v1.comps.DraggingStateResource)
+
+			if not v4 or not v4.draggingEntity or v4.draggingEntity == v2 then
+				result.StopDrag:FireServer(v3)
+			end
+
+			local v5 = os.clock() + 0.5
+
+			while os.clock() < v5 do
+				local v6 = v1.world:get_resource(v1.comps.DraggingStateResource)
+
+				if not v6 or v6.draggingEntity ~= v2 then
+					break
+				end
+
+				task.wait(0.05)
+			end
+
+			local v7 = v1.world:get_resource(v1.comps.DraggingStateResource)
+
+			if v7 and (v7.draggingEntity == nil or v7.draggingEntity == v2) then
+				local v8 = table.clone(v7)
+				v8.targetDragDistance = targetDragDistance
+				v1.world:insert_resource(v1.comps.DraggingStateResource, v8)
+			end
+		end)
+		pcall(function()
+			result1.Rotations.MouseLook = MouseLook
+		end)
+		_G.TXAutoHorseDrag = false
+		return v6 and (flag2 or v4.Parent ~= nil and not v4.Disabled)
+	end
+
+	local function func22(arg1)
+		local num1 = 0
+		local num2 = 0
+
+		while flag and arg1 == num do
+			local _, v1, v2 = func()
+
+			if v1 and v2 then
+				if v1.Health <= 0 then
+					return false, "dead"
+				end
+
+				local v3 = func17()
+
+				if v3 == false then
+					return false, "not_cowboy"
+				end
+
+				if v3 then
+					if func3() then
+						return true
+					end
+
+-- https://leakd.fr
+					local v4, v5, v6 = func18(v2.Position)
+					local v7 = os.clock()
+
+					if v5 and v6 and v7 >= num2 then
+						if func21(arg1, v5, v6) then
+							return true
+						end
+						num2 = os.clock() + 0.5
+					elseif not v5 and v4 and v7 >= num1 then
+						func20(v4)
+						num1 = os.clock() + 1
+					end
+				end
+			end
+
+			local num3 = 0.5
+			local flag1
+
+			while true do
+				if num3 > 0 then
+					if flag and arg1 == num then
+						local v8 = math.min(0.1, num3)
+						task.wait(v8)
+						num3 = num3 - v8
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return false, "cancel"
+			end
+		end
+
+		return false, "cancel"
+	end
+
+	local function func23()
+		local JobId = game.JobId
+		if v4 ~= JobId then
+			v4 = JobId
+			tbl3 = {}
+			tbl4 = {}
+			num1 = 0
+		end
+	end
+
+	local function func24(arg1)
+		local _, v1 = func()
+
+		if v1 and v1.Sit and v1.SeatPart then
+			return true
+		end
+
+		local _, v2 = func3()
+
+		if v2 and func10(arg1, v2) then
+			return true
+		end
+
+		if func4() and func11(arg1) then
+			return true
+		end
+
+		return false
+	end
+
+	local function func25(arg1, cFrame, arg3)
+		local v1 = os.clock() + arg3
+
+		while flag and arg1 == num and os.clock() < v1 do
+			local _, v2, v3 = func()
+
+			if not (v2 and v3) then
+				return false
+			end
+
+			if v2.Health <= 0 then
+				return false
+			end
+
+			local SeatPart = v2.SeatPart
+			pcall(function()
+				v3.CFrame = cFrame
+				v3.AssemblyLinearVelocity = Vector3.zero
+				v3.AssemblyAngularVelocity = Vector3.zero
+			end)
+
+			if SeatPart then
+				pcall(function()
+					SeatPart.CFrame = cFrame
+					SeatPart.AssemblyLinearVelocity = Vector3.zero
+					SeatPart.AssemblyAngularVelocity = Vector3.zero
+				end)
+			end
+
+			local v4 = v1 - os.clock()
+
+			if v4 <= 0 then
+				break
+			end
+
+			local v5 = math.min(0.01, v4)
+			local flag1
+
+			while true do
+				if v5 > 0 then
+					if flag and arg1 == num then
+						local v6 = math.min(0.1, v5)
+						task.wait(v6)
+						v5 = v5 - v6
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return false
+			end
+		end
+
+		return flag and arg1 == num
+	end
+
+	local function func26(arg1)
+		local _, v1 = func()
+
+		if v1 and v1.Sit and v1.SeatPart then
+			return true
+		end
+
+		local num1 = 1
+
+		while flag and arg1 == num do
+			if func24(arg1) then
+				return true
+			end
+
+			local num2 = 0.25
+			local flag1
+
+			while true do
+				if num2 > 0 then
+					if flag and arg1 == num then
+						local v2 = math.min(0.1, num2)
+						task.wait(v2)
+						num2 = num2 - v2
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return false
+			end
+
+			num1 = num1 + 1
+
+			if num1 > 3 then
+				return false
+			end
+		end
+
+		return false
+	end
+
+	local function func27(arg1, arg2, arg3)
+		local v1 = func15()
+
+		if not v1 then
+			return nil
+		end
+
+		local replicator = v1.replicator
+		local comps = v1.comps
+		local world = v1.world
+		local _, v2, v3 = func()
+
+		if not (v2 and v3) then
+			return nil
+		end
+
+		local Position = v3.Position
+		local v4 = os.clock()
+		func23()
+		local tbl = {}
+		local tbl1 = {}
+
+		local function func1(arg11, arg21, pos, arg4)
+			if type(arg21) ~= "number" or arg21 <= 0 then
+				return
+			end
+
+			if arg2 and arg2[arg21] then
+				return
+			end
+
+			if tbl3[arg21] then
+				return
+			end
+
+			local v1 = tbl4[arg21]
+
+			if v1 and v4 < v1 then
+				return
+			end
+
+			local Magnitude = (pos - arg1).Magnitude
+
+			if Magnitude > 600 then
+				return
+			end
+
+			local v2 = tbl1[arg21]
+
+			if v2 then
+				if arg4 then
+					return
+				end
+
+				v2.pos = pos
+				v2.dist = (pos - Position).Magnitude
+				v2.radiusDist = Magnitude
+				return
+			end
+
+			tbl1[arg21] = {
+				id = arg11,
+				sr = arg21,
+				pos = pos,
+				dist = (pos - Position).Magnitude,
+				radiusDist = Magnitude
+			}
+
+			tbl[#tbl + 1] = arg21
+		end
+
+		local function func2(arg1)
+			if type(arg1) ~= "number" then
+				return
+			end
+
+			if not world:has(arg1, comps.Transform) or not world:has(arg1, comps.ObjectId) then
+				return
+			end
+
+			if world:get(arg1, comps.ObjectId) ~= (arg3 or "bond") then
+				return
+			end
+
+			local v1 = world:get(arg1, comps.Transform)
+			local v2 = v1 and v1.Position
+
+			if not v2 or v2.Magnitude <= 0.001 then
+				return
+			end
+
+			local ok, result = pcall(function()
+				return replicator:get_server_entity(arg1)
+			end)
+
+			if not ok then
+				return
+			end
+
+			func1(arg1, result, v2, false)
+		end
+
+		pcall(function()
+			for k in world:each(comps.Storable) do
+				func2(k)
+			end
+		end)
+		pcall(function()
+			for k in world:each(comps.Pickupable) do
+				func2(k)
+			end
+		end)
+		local ok, result = pcall(function()
+			return Workspace:FindFirstChild("ObjectModels")
+		end)
+
+		if ok and result then
+			local ok1, result1 = pcall(function()
+				return result:GetChildren()
+			end)
+			if ok1 then
+				for _, v5 in ipairs(result1) do
+					local v6 = v5.Name == (arg3 or "bond") and tbl2[arg3 or "bond"] or nil
+					if v6 then
+						local v7 =
+							v5:GetAttribute("clientEntity") or v5:GetAttribute("entity_client")
+						if type(v7) == "number" then
+							local ok2, result2 = pcall(function()
+								if
+									not (world:has(v7, comps.Actionable)
+										and world:has(v7, comps.Transform))
+								then
+									return false
+								end
+
+								local v1 = world:get(v7, comps.Actionable)
+								return type(v1) == "table" and v1.callback == v6
+							end)
+							if ok2 and result2 then
+								local Position1
+								pcall(function()
+									Position1 = v5:GetPivot().Position
+								end)
+
+								if Position1 then
+									local v8 =
+										v5:GetAttribute("serverEntity")
+											or v5:GetAttribute("entity_server")
+											or v5:GetAttribute("ServerEntityId")
+
+									if type(v8) ~= "number" then
+										local ok3, result3 = pcall(function()
+											return replicator:get_server_entity(v7)
+										end)
+										if ok3 then
+											v8 = result3
+										end
+									end
+
+									func1(v7, v8, Position1, true)
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+
+		table.sort(
+			tbl,
+			function(a, b)
+				return tbl1[a].dist < tbl1[b].dist
+			end
+		)
+		local tbl5 = {}
+
+		for _, v9 in ipairs(tbl) do
+			tbl5[#tbl5 + 1] = tbl1[v9]
+		end
+
+		return tbl5
+	end
+
+	local function func28(arg1, cFrame, name)
+		local v1 = os.clock() + 2
+
+		while flag and arg1 == num and os.clock() < v1 do
+			local _, v2, v3 = func()
+
+			if not (v2 and v3) then
+				return nil, "lost"
+			end
+
+			if v2.Health <= 0 then
+				return nil, "dead"
+			end
+
+			local SeatPart = v2.SeatPart
+			pcall(function()
+				v3.CFrame = cFrame
+				v3.AssemblyLinearVelocity = Vector3.zero
+				v3.AssemblyAngularVelocity = Vector3.zero
+			end)
+
+			if SeatPart then
+				pcall(function()
+					SeatPart.CFrame = cFrame
+					SeatPart.AssemblyLinearVelocity = Vector3.zero
+					SeatPart.AssemblyAngularVelocity = Vector3.zero
+				end)
+			end
+
+			local Towns = Workspace:FindFirstChild("Towns")
+			local v4 = Towns and Towns:FindFirstChild(name)
+
+			if v4 and v4:IsA("Model") then
+				local Buildings = v4:FindFirstChild("Buildings")
+				if Buildings then
+					for _, child in ipairs(Buildings:GetChildren()) do
+						if child:IsA("Model") and child.Name:lower():find("bank", 1, true) then
+							local ok, result = pcall(function()
+								return child:GetPivot()
+							end)
+							if ok and typeof(result) == "CFrame" then
+								return result, "found"
+							end
+						end
+					end
+				end
+			end
+
+			local v5 = v1 - os.clock()
+
+			if v5 <= 0 then
+				break
+			end
+
+			local v6 = math.min(0.1, v5)
+			local flag1
+
+			while true do
+				if v6 > 0 then
+					if flag and arg1 == num then
+						local v7 = math.min(0.1, v6)
+						task.wait(v7)
+						v6 = v6 - v7
+						continue
+					else
+						flag1 = false
+					end
+				else
+					flag1 = flag and arg1 == num
+				end
+				break
+			end
+
+			if not flag1 then
+				return nil, "cancel"
+			end
+		end
+
+		return nil, "timeout"
+	end
+
+	local function func29(arg11, arg21, arg3, arg4, _, arg6, arg7)
+		local tbl = {}
+		local num2 = 0
+		local tbl1 = {}
+		local tbl2 = {}
+		local v1 = os.clock()
+		local v2 = v1
+
+		while flag and arg11 == num do
+			local _, v4, v5 = func()
+
+			if not (v4 and v5) then
+				return num2, "lost"
+			end
+
+			if v4.Health <= 0 then
+				return num2, "dead"
+			end
+
+			if os.clock() >= arg6 then
+				return num2, "deadline"
+			end
+
+			local v6 = func27(arg21, tbl2, arg7)
+
+			if v6 == nil then
+				v6 = {}
+			end
+
+			local v9
+			local v7 = os.clock()
+
+			for _, v8 in ipairs(v6) do
+				if not tbl[v8.sr] or tbl[v8.sr] <= v7 then
+					v9 = v8
+					break
+				end
+			end
+
+			if v9 then
+				if not tbl1[v9.sr] then
+					v2 = v7
+				end
+
+				local v10
+
+				if v3 and v3.Parent then
+					v10 = v3
+				else
+					v3 = nil
+					local ReplicatedStorage = game:GetService("ReplicatedStorage")
+					pcall(function()
+						local Actionable = ReplicatedStorage.Shared.Universe.Network.RemoteEvent:FindFirstChild(
+							"Actionable"
+						)
+						if Actionable then
+							v3 = Actionable
+						end
+					end)
+					v10 = v3
+				end
+
+				local v11 = v10
+				arg1.Text = string.format("刷银币 %d/%d", arg3, arg4)
+				local cFrame = CFrame.new(v9.pos + Vector3.new(0, 5, 0))
+				local _, _, v12 = func()
+
+				if v12 then
+					pcall(function()
+						v12.CFrame = cFrame
+					end)
+				end
+
+				local flag1 = false
+
+				if v11 then
+					flag1 = pcall(function()
+						v11:FireServer(v9.sr)
+					end)
+				end
+
+				local flag2 = false
+				local v13 = math.min(arg6, os.clock() + 0.3)
+
+				while flag1 and (flag and arg11 == num) and os.clock() < v13 do
+					pcall(function()
+						local v1 = func15()
+						flag2 = v1 and not v1.world:has(v9.id, v1.comps.Transform) or false
+					end)
+
+					if not flag2 then
+						local v14 = v13 - os.clock()
+						if not (v14 <= 0) then
+							local v15 = math.min(0.05, v14)
+							local flag3
+
+							while true do
+								if v15 > 0 then
+									if flag and arg11 == num then
+										local v16 = math.min(0.1, v15)
+										task.wait(v16)
+										v15 = v15 - v16
+										continue
+									else
+										flag3 = false
+									end
+								else
+									flag3 = flag and arg11 == num
+								end
+								break
+							end
+
+							if not flag3 then
+								return num2, "cancel"
+							end
+
+							continue
+						end
+					end
+
+					break
+				end
+
+				if flag1 and flag2 then
+					num2 = num2 + 1
+					local v17 = num1 + 1
+					num1 = v17
+					arg2.Text = string.format("本局拾取  %d", num1)
+					tbl3[v9.sr] = true
+					tbl[v9.sr] = nil
+					tbl1[v9.sr] = nil
+					v2 = os.clock()
+					arg1.Text = string.format("刷银币 %d/%d", arg3, arg4)
+				else
+					local v18 = (tbl1[v9.sr] or 0) + 1
+					tbl1[v9.sr] = v18
+
+					if v18 >= 3 then
+						tbl2[v9.sr] = true
+						tbl[v9.sr] = nil
+					else
+						tbl[v9.sr] = os.clock() + 0.1
+					end
+				end
+			else
+				local cFrame1 = CFrame.new(arg21)
+				local SeatPart = v4.SeatPart
+				pcall(function()
+					v5.CFrame = cFrame1
+					v5.AssemblyLinearVelocity = Vector3.zero
+					v5.AssemblyAngularVelocity = Vector3.zero
+				end)
+
+				if SeatPart then
+					pcall(function()
+						SeatPart.CFrame = cFrame1
+						SeatPart.AssemblyLinearVelocity = Vector3.zero
+						SeatPart.AssemblyAngularVelocity = Vector3.zero
+					end)
+				end
+
+				if v7 - v1 >= 3 and v7 - v2 >= 0.6 then
+					return num2, "ok"
+				end
+
+				local v19 = arg6 - os.clock()
+
+				if v19 <= 0 then
+					return num2, "deadline"
+				end
+
+				local v20 = math.min(0.1, v19)
+				local flag4
+
+				while true do
+					if v20 > 0 then
+						if flag and arg11 == num then
+							local v21 = math.min(0.1, v20)
+							task.wait(v21)
+							v20 = v20 - v21
+							continue
+						else
+							flag4 = false
+						end
+					else
+						flag4 = flag and arg11 == num
+					end
+					break
+				end
+
+				if not flag4 then
+					return num2, "cancel"
+				end
+			end
+		end
+
+		return num2, "cancel"
+	end
+
+	local function func30(arg1)
+		local cFrame = CFrame.new(vector3)
+		local num = 1
+
+		while func25(arg1, cFrame, 0.25) do
+			local _, _, v1 = func()
+			local v2 = v1
+
+			if v1 then
+				local Position = v1.Position
+				local Z = vector3.Z
+				local v3 = Position.X - vector3.X
+				local v4 = Position.Z - Z
+				local sqrt = math.sqrt
+				local v5 = v4 * v4
+				v2 = sqrt(v3 * v3 + v5) <= 2
+			end
+
+			if v2 then
+				return true
+			end
+
+			num = num + 1
+
+			if num > 2 then
+				return false
+			end
+		end
+
+		return false
+	end
+
+	local function func31(arg1)
+		local num = tonumber(arg1:match("^town_(%d+)$"))
+
+		if not num then
+			return nil
+		end
+
+		return CFrame.new(Vector3.new(-350, 3, 22009 - (num - 1) * 7938))
+	end
+
+	flag = true
+
+	local function func32(arg11, arg2)
+		local tbl = {}
+		local v1 = #tbl1
+		local flag2 = false
+		local num1 = 0
+
+		for i, v2 in ipairs(tbl1) do
+			if not (flag and arg11 == num) then
+				return "cancel"
+			end
+
+			local _, v3 = func()
+
+			if v3 then
+				if v3.Health <= 0 then
+					if not flag1 then
+						flag1 = true
+						num = num + 1
+						flag = false
+						func7(nil)
+					end
+					return "cancel"
+				end
+
+				local v4 = v2.cframe or func31(v2.key)
+
+				if v4 then
+					if not func26(arg11) then
+						flag2 = true
+						break
+					end
+
+					local v5 = v4
+
+					if v2.townIndex then
+						arg1.Text = string.format("刷银币 %d/%d", i, v1)
+						local cFrame = CFrame.new(v4.Position + Vector3.new(0, 40, 0))
+						local v6, v7 = func28(arg11, cFrame, v2.key)
+
+						if v7 == "cancel" then
+							return "cancel"
+						end
+
+						if v7 == "dead" then
+							if not flag1 then
+								flag1 = true
+								num = num + 1
+								flag = false
+								func7(nil)
+							end
+							return "cancel"
+						end
+
+						if v7 == "lost" then
+							flag2 = true
+							break
+						end
+
+						if not v6 then
+							local v8 = #tbl
+							local name = v2.name
+							tbl[v8 + 1] = {name = name, picked = 0, skipped = true}
+							continue
+						end
+
+						v5 = v6
+					end
+
+					local v9 = v2.direct and v5 or CFrame.new(v5.Position + Vector3.new(0, 40, 0))
+					arg1.Text = string.format("刷银币 %d/%d", i, v1)
+
+					if not func25(arg11, v9, 0.35) then
+						if not (flag and arg11 == num) then
+							return "cancel"
+						end
+
+						flag2 = true
+						break
+					end
+
+					local v10 = os.clock()
+					local Position = v9.Position
+					local v11 = v10 + 12
+					local v12, v13 = func29(arg11, Position, i, v1, v2.name, v11, arg2)
+					num1 = num1 + v12
+					tbl[#tbl + 1] = {name = v2.name, picked = v12}
+
+					if v13 == "cancel" then
+						return "cancel"
+					end
+
+					if v13 == "dead" then
+						if not flag1 then
+							flag1 = true
+							num = num + 1
+							flag = false
+							func7(nil)
+						end
+						return "cancel"
+					end
+
+					if v13 == "lost" then
+						flag2 = true
+						break
+					end
+				else
+					local v14 = #tbl
+					local name1 = v2.name
+					tbl[v14 + 1] = {name = name1, picked = 0, skipped = true}
+				end
+
+				continue
+			else
+				flag2 = true
+			end
+
+			break
+		end
+
+		if not (flag and arg11 == num) then
+			return "cancel"
+		end
+
+		if flag2 then
+			return "lost"
+		end
+
+		if not func30(arg11) then
+			return flag and arg11 == num and "lost" or "cancel"
+		end
+
+		if not (flag and arg11 == num) then
+			return "cancel"
+		end
+
+		flag = false
+		func7(nil)
+		arg1.Text = string.format("刷银币 %d/%d", #tbl, #tbl1)
+		return "done", num1
+	end
+
+	local ok, result, result1 = pcall(function()
+		local v1 = num
+		func8(v1)
+		local v2, v3 = func22(v1)
+
+		if not v2 then
+			return v3
+		end
+
+		arg1.Text = "准备传送"
+
+		while flag and num == num do
+			local ok, result = pcall(func14, num)
+			if ok then
+				if result == "arrived" then
+					break
+				end
+				if result == "dead" or result == "cancel" then
+					return result
+				end
+			else
+				local num1 = 0.5
+				local v4 = num
+				local flag1
+
+				while true do
+					if num1 > 0 then
+						if flag and v4 == num then
+							local v5 = math.min(0.1, num1)
+							task.wait(v5)
+							num1 = num1 - v5
+							continue
+						else
+							flag1 = false
+						end
+					else
+						flag1 = flag and v4 == num
+					end
+					break
+				end
+
+				if not flag1 then
+					break
+				end
+			end
+		end
+
+		if not (flag and num == num) then
+			return "cancel"
+		end
+
+		arg1.Text = "开始"
+		return func32(num, "grave_silver")
+	end)
+	func7(nil)
+	flag = false
+	_G.TXAutoHorseDrag = false
+
+	if not ok then
+		return "error", result
+	end
+
+	return result, result1
+end
+
+local function func2()
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	v1.Text = "正在尝试创建房间"
+	task.wait(1.8)
+	local Remotes = require(ReplicatedStorage.Shared.Universe.Remotes)
+	local PartyCreationState = require(ReplicatedStorage.Client.Lobby.Party.PartyCreationState)
+	local PartyZones = workspace:WaitForChild("PartyZones")
+
+	for _ = 1, 40 do
+		for _, child in ipairs(PartyZones:GetChildren()) do
+			if not child.Name:find("Endless") then
+				local BillboardGui = child:FindFirstChild("BillboardGui")
+				local v2 = BillboardGui and BillboardGui:FindFirstChild("PlayerCount")
+
+				if v2 and tonumber(v2.Text:match("^(%d+)/")) == 0 then
+					local v3 =
+						LocalPlayer.Character
+							and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+					local Hitbox = child:FindFirstChild("Hitbox")
+
+					if v3 and Hitbox then
+						v3.CFrame = Hitbox.CFrame + Vector3.new(0, 3, 0)
+					end
+
+					task.wait(0.5)
+					local v4 = PartyCreationState.isOpen() and PartyCreationState.partySettings()
+
+					if v4 then
+						local v5 = table.clone(v4)
+						v5.maxMembers = 1
+						v5.isPrivate = false
+						PartyCreationState.partySettings(v5)
+						Remotes.CreateParty:FireServer(v5)
+						v1.Text = "创建房间成功"
+						return
+					end
+
+					break
+				end
+			end
+		end
+		task.wait(0.5)
+	end
+
+	v1.Text = "创建失败"
+end
+
+if game.PlaceId == 70876832253163 then
+	local v3, v4 = func1(v1, v2)
+	if v3 == "done" then
+		v1.Text = "本轮完成"
+		if
+			not pcall(function()
+				game:GetService("TeleportService"):Teleport(116495829188952, LocalPlayer)
+			end)
+		then
+			v1.Text = "传送失败"
+		end
+	else
+		v1.Text = v3 == "not_cowboy" and "请装备牛仔职业使用" or "自动银币已停止"
+		if v4 then
+			warn(v4)
+		end
+	end
+elseif game.PlaceId == 116495829188952 then
+	pcall(func2)
+end
+
+-- https://leakd.fr

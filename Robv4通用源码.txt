@@ -1,0 +1,4488 @@
+--没钱就去讨这一块。网络乞丐。骗来的钱拿去充token了吗我的弟弟。Yeskid.
+loadstring(game:HttpGet("https://raw.githubusercontent.com/idrobsc/rob_script/refs/heads/main/ROB.\230\180\187\229\138\168"))()
+
+if table.find({"man", "man"}, game:GetService("Players").LocalPlayer.Name) then
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "\233\187\145\229\144\141\229\141\149",
+        Text = "\228\189\160\229\183\178\232\162\171\229\138\160\229\133\165\233\187\145\229\144\141\229\141\149\239\188\140\230\151\160\230\179\149\228\189\191\231\148\168\230\173\164\232\132\154\230\156\172",
+        Duration = 10,
+    })
+else
+    local locals = {}
+    game.StarterGui:SetCore("SendNotification", {Title = "\233\170\140\232\175\129\230\136\144\229\138\159", Text = "\230\172\162\232\191\142\228\189\191\231\148\168\232\132\154\230\156\172", Duration = 3})
+    local localPlayer = game.Players.LocalPlayer
+    local v1 = false
+
+    local function fn1()
+        local RunService = game:GetService("RunService")
+        local v2 = 0.1
+
+        while v1 do
+            RunService.Heartbeat:Wait()
+            local character = localPlayer.Character
+            if not character then
+                continue
+            end
+
+            local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+            if not humanoidRootPart then
+                continue
+            end
+
+            local velocity = humanoidRootPart.Velocity
+            local _ = Vector3.new
+
+            humanoidRootPart.Velocity = velocity * 10000 + Vector3.new(0, 10000, 0)
+            RunService.RenderStepped:Wait()
+            humanoidRootPart.Velocity = velocity
+            RunService.Stepped:Wait()
+            humanoidRootPart.Velocity = velocity + Vector3.new(0, v2, 0)
+            v2 = -v2
+        end
+    end
+
+    if not game:GetService("ReplicatedStorage"):FindFirstChild("juisdfj0i32i0eidsuf0iok") then
+        local juisdfj0i32i0eidsuf0iok = Instance.new("Decal")
+        juisdfj0i32i0eidsuf0iok.Name = "juisdfj0i32i0eidsuf0iok"
+        juisdfj0i32i0eidsuf0iok.Parent = game:GetService("ReplicatedStorage")
+    end
+
+    repeat
+        task.wait()
+    until game:IsLoaded()
+
+    local localPlayer2 = game.Players.LocalPlayer
+
+    local v3 = {
+        dropdown = {},
+        playernamedied = "",
+    }
+
+    local function fn2()
+        v3.dropdown = {}
+
+        for _, player in pairs(game.Players:GetPlayers()) do
+            if player ~= localPlayer2 then
+                table.insert(v3.dropdown, player.Name)
+            end
+        end
+    end
+
+    fn2()
+    local v4 = loadstring(game:HttpGet("https://pastefy.app/HnbB1oE2/raw"))()
+    local UserInputService = game:GetService("UserInputService")
+    local TweenService = game:GetService("TweenService")
+
+    game:GetService("Players")
+    local CoreGui = game:GetService("CoreGui")
+    local clickDiamondEffectGui = Instance.new("ScreenGui")
+
+    clickDiamondEffectGui.Name = "ClickDiamondEffectGui"
+    clickDiamondEffectGui.IgnoreGuiInset = true
+    clickDiamondEffectGui.ResetOnSpawn = false
+    clickDiamondEffectGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+    clickDiamondEffectGui.DisplayOrder = 999999
+    clickDiamondEffectGui.Parent = CoreGui
+
+    local function fn3(x, y)
+        local clickDiamondEffectGuiLabel = Instance.new("TextLabel")
+        clickDiamondEffectGuiLabel.Text = "\226\153\162"
+        clickDiamondEffectGuiLabel.Font = Enum.Font.SourceSansBold
+        clickDiamondEffectGuiLabel.TextSize = 40
+        clickDiamondEffectGuiLabel.TextColor3 = Color3.fromRGB(128, 0, 128)
+        clickDiamondEffectGuiLabel.Size = UDim2.new(0, 40, 0, 40)
+        clickDiamondEffectGuiLabel.Position = UDim2.new(0, x, 0, y)
+        local _ = Vector2.new
+        clickDiamondEffectGuiLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+        clickDiamondEffectGuiLabel.BackgroundTransparency = 1
+        clickDiamondEffectGuiLabel.ZIndex = 999999
+        clickDiamondEffectGuiLabel.Parent = clickDiamondEffectGui
+
+        local tween = TweenService:Create(clickDiamondEffectGuiLabel, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            TextTransparency = 1,
+            TextSize = 60,
+            TextColor3 = Color3.fromRGB(204, 153, 255),
+        })
+
+        tween:Play()
+        tween.Completed:Wait()
+        clickDiamondEffectGuiLabel:Destroy()
+    end
+
+    UserInputService.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            task.wait()
+            local mouseLocation = UserInputService:GetMouseLocation()
+            fn3(mouseLocation.X, mouseLocation.Y)
+        end
+    end)
+
+    local v5 = v4:new("ROB\232\132\154\230\156\172V4")
+    local sound = Instance.new("Sound")
+
+    sound.SoundId = "rbxassetid://9126125807"
+    sound.Parent = game.Workspace
+    sound:Play()
+
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "ROB\232\132\154\230\156\172",
+        Text = "\230\172\162\232\191\142\228\189\191\231\148\168ROB\232\132\154\230\156\172",
+        Icon = "rbxassetid://114909926486671",
+        Duration = 1,
+        Callback = bindable,
+        Button1 = "\232\132\154\230\156\172\229\138\159\232\131\189\229\164\154\229\164\154",
+        Button2 = "\230\132\159\232\176\162\230\130\168\231\154\132\228\189\191\231\148\168",
+    })
+
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "ROB\232\132\154\230\156\172",
+        Text = "ROB\229\133\141\232\180\185\232\132\154\230\156\172\230\176\184\232\191\156\228\184\186\230\130\168\230\156\141\229\138\161",
+        Icon = "rbxassetid://114909926486671",
+        Duration = 1,
+        Callback = bindable,
+        Button1 = "\230\173\164\232\132\154\230\156\172\230\152\175\230\176\184\228\185\133\229\133\141\232\180\185\231\154\132",
+        Button2 = "\232\175\183\229\139\191\229\128\146\229\141\150",
+    })
+
+    local v6 = v5:Tab("\227\128\142\228\191\161\230\129\175\227\128\143", "75604298955050")
+    local v7 = v6:section("\231\142\169\229\174\182\228\191\161\230\129\175", true)
+
+    v7:Label("  \228\189\160\231\154\132\230\179\168\229\133\165\229\153\168:" .. identifyexecutor())
+    v7:Label("\228\189\160\231\154\132\232\180\166\229\143\183\229\185\180\233\190\132:" .. game.Players.LocalPlayer.AccountAge .. "\229\164\169")
+    v7:Label("  \230\130\168\231\154\132\231\148\168\230\136\183ID:" .. game.Players.LocalPlayer.UserId)
+    v7:Label("  \230\130\168\231\154\132\231\148\168\230\136\183\229\144\141:" .. game.Players.LocalPlayer.Character.Name)
+    v7:Label("\230\130\168\229\189\147\229\137\141\230\156\141\229\138\161\229\153\168\231\154\132ID:" .. game.GameId)
+    v7:Label("\230\130\168\231\154\132\229\174\162\230\136\183\231\171\175ID:" .. game:GetService("RbxAnalyticsService"):GetClientId())
+    v7:Label("\230\155\180\230\150\176\230\151\165\229\191\151\239\188\1542026\229\185\1808\230\156\13623\230\151\16521\231\130\185")
+    v7:Label("\230\155\180\230\150\176\229\134\133\229\174\185\239\188\1541.\230\155\180\230\150\176\229\185\182\231\187\180\230\138\164\228\186\134\229\135\160\228\184\170\233\128\154\231\148\168\229\138\159\232\131\189 2.\228\184\164\228\184\170\230\156\141\229\138\161\229\153\168\232\132\154\230\156\172 \230\179\168\239\188\154\231\148\177\228\186\142\230\156\128\232\191\145\228\189\156\232\128\133\231\185\129\229\191\153\230\155\180\230\150\176\229\134\133\229\174\185\230\175\148\232\190\131\229\176\145\232\175\183\232\167\129\232\176\133")
+    v7:Label("ROB\228\189\156\232\128\133\229\191\171\230\137\139\239\188\154856849907")
+    v7:Label("\230\132\159\232\176\162\232\129\148\233\130\166\230\143\144\228\190\155\231\154\132\232\132\154\230\156\172\230\183\183\230\183\134")
+
+    v7:Toggle("\230\152\190\231\164\186\231\148\168\230\136\183\228\191\161\230\129\175", "IJ", false, function(arg1)
+        loadstring(game:HttpGet("https://pastefy.app/05JLksJH/raw"))()
+    end)
+
+    v7:Toggle("\231\142\169\229\174\182\232\191\155\229\135\186\230\156\141\229\138\161\229\153\168\233\128\154\231\159\165", "IJ", false, function(arg1)
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/boyscp/scriscriptsc/main/bbn.lua"))()
+    end)
+
+    v7:Button("\230\152\190\231\164\186\229\189\147\229\137\141FPS(\229\184\167\231\142\135)", function()
+        loadstring(game:HttpGet("https://pastefy.app/pVMzmNuG/raw"))()
+    end)
+
+    v7:Toggle("\233\152\178\230\140\130\230\156\18620\229\136\134\233\146\159\232\162\171\232\184\162", {Default = true}, function(arg1)
+        if arg1 then
+            local VirtualUser = game:GetService("VirtualUser")
+
+            game:GetService("Players").LocalPlayer.Idled:Connect(function()
+                VirtualUser:CaptureController()
+                VirtualUser:ClickButton2(Vector2.new())
+            end)
+        end
+    end)
+
+    local v8 = v6:section("\229\133\172\229\145\138", true)
+    v8:Label("ROB\232\132\154\230\156\172\230\172\162\232\191\142\230\130\168\231\154\132\228\189\191\231\148\168")
+    v8:Label("ROB\232\132\154\230\156\172\228\189\156\232\128\133\230\142\165\229\174\154\229\136\182\230\156\141\229\138\161\229\153\168\232\132\154\230\156\172(\230\156\137\230\132\143\232\128\133\232\129\148\231\179\187QQ)\226\153\165")
+    v8:Label("ROB\232\132\154\230\156\172QQ \229\164\167 \231\190\164:1082929646")
+    v8:Label("ROB\232\132\154\230\156\172QQ \228\184\187 \231\190\164:1055433495")
+    v8:Label("ROB\232\132\154\230\156\172QQ 2 \231\190\164:1058871131")
+    v8:Label("ROB\232\132\154\230\156\172QQ 3 \231\190\164:1064203596")
+    v8:Label("ROB\232\132\154\230\156\172QQ 4 \231\190\164:1055925832")
+    v8:Label("ROB\232\132\154\230\156\172QQ 5 \231\190\164:915251292")
+    local v9 = v5:Tab("\227\128\142\233\128\154\231\148\168\227\128\143", "109164386794326")
+    local v10 = v9:section("\230\156\172\229\156\176\231\142\169\229\174\182", true)
+    local v11 = 0
+
+    v10:Slider("\230\151\139\232\189\172\233\128\159\229\186\166(\229\189\146\233\155\182\229\129\156\230\173\162)", "RotateSpeed", v11, 0, 50, false, function(arg1)
+        spawn(function()
+            while task.wait() do
+                v11 = arg1
+            end
+        end)
+    end)
+
+    local localPlayer3 = game:GetService("Players").LocalPlayer
+    local character = localPlayer3.Character or localPlayer3.CharacterAdded:Wait()
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    local RunService = game:GetService("RunService")
+    local humanoidRootPart2 = humanoidRootPart
+
+    local function connectRenderStepped()
+        RunService.RenderStepped:Connect(function(deltaTime)
+            humanoidRootPart2.CFrame *= CFrame.Angles(0, math.rad(v11 * deltaTime * 60), 0)
+        end)
+    end
+
+    local characterAdded = localPlayer3.CharacterAdded
+    local character2 = character
+
+    characterAdded:Connect(function(arg1)
+        character2 = arg1
+        humanoidRootPart2 = character2:WaitForChild("HumanoidRootPart")
+        connectRenderStepped()
+    end)
+
+    connectRenderStepped()
+
+    v10:Slider("\230\173\165\232\161\140\233\128\159\229\186\166", "WalkSpeed", game.Players.LocalPlayer.Character.Humanoid.WalkSpeed, 16, 400, false, function(walkSpeed)
+        spawn(function()
+            while task.wait() do
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = walkSpeed
+            end
+        end)
+    end)
+
+    v10:Slider("\232\183\179\232\183\131\233\171\152\229\186\166", "JumpPower", game.Players.LocalPlayer.Character.Humanoid.JumpPower, 50, 400, false, function(jumpPower)
+        spawn(function()
+            while task.wait() do
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = jumpPower
+            end
+        end)
+    end)
+
+    v10:Slider("\229\185\191\232\167\146 FOV", "WideFOV", 70, 70, 140, false, function(fieldOfView)
+        if workspace.CurrentCamera then
+            workspace.CurrentCamera.FieldOfView = fieldOfView
+        end
+    end)
+
+    getgenv().ROB_PlayerESP_Enabled = false
+
+    v10:Toggle("\229\156\136\230\161\134\233\128\143\232\167\134(\229\140\133\230\139\172\232\161\128\233\135\143\230\157\161)(\229\183\178\229\162\158\229\138\160\233\152\159\228\188\141\230\163\128\230\181\139)", "ROB", false, function(roB_PlayerESP_Enabled)
+        getgenv().ROB_PlayerESP_Enabled = roB_PlayerESP_Enabled
+    end)
+
+    assert(Drawing, "missing dependency: 'Drawing'")
+    local Players = game:GetService("Players")
+    local RunService2 = game:GetService("RunService")
+    local localPlayer4 = Players.LocalPlayer
+    local v12 = {}
+    local currentCamera = workspace.CurrentCamera
+    local color = Color3.new(0, 0, 0)
+    local color2 = Color3.new(1, 0, 0)
+    local color3 = Color3.new(1, 0, 0)
+    local color32 = Color3.new(0, 1, 0)
+    local color4 = Color3.new(0, 0, 0)
+    local color33 = Color3.new(0, 1, 0)
+    local color34 = Color3.new(1, 0, 0)
+    local _ = Vector2.new
+    local vector2 = Vector2.new(4, 6)
+
+    local function getDrawing(arg1, arg2)
+        local drawing = Drawing.new(arg1)
+
+        for key, value in pairs(arg2) do
+            drawing[key] = value
+        end
+
+        return drawing
+    end
+
+    local function getVector2(arg1)
+        return Vector2.new(math.floor(arg1.X), math.floor(arg1.Y))
+    end
+
+    local function onPlayerAdded(player)
+        if not (player == localPlayer4 or v12[player]) then
+            v12[player] = {
+                boxOutline = getDrawing("Square", {Color = color, Thickness = 3, Filled = false, Visible = false}),
+                box = getDrawing("Square", {Color = color2, Thickness = 1, Filled = false, Visible = false}),
+                name = getDrawing("Text", {
+                    Font = if syn and not RectDynamic then 2 else 1,
+                    Outline = true,
+                    Center = true,
+                    Size = 13,
+                    Visible = false,
+                }),
+                healthOutline = getDrawing("Line", {Thickness = 3, Color = color4, Visible = false}),
+                health = getDrawing("Line", {Thickness = 1, Visible = false}),
+            }
+        end
+    end
+
+    local currentCamera2 = currentCamera
+    Players.PlayerAdded:Connect(onPlayerAdded)
+
+    Players.PlayerRemoving:Connect(function(player)
+        local v13 = v12[player]
+        if v13 then
+            for _, value in pairs(v13) do
+                value:Remove()
+            end
+
+            v12[player] = nil
+        end
+    end)
+
+    RunService2.RenderStepped:Connect(function()
+        currentCamera2 = currentCamera2 or workspace.CurrentCamera
+
+        if getgenv().ROB_PlayerESP_Enabled then
+            for key, value in pairs(v12) do
+                local character3 = key.Character
+                if character3 then
+                    local v14 = not key.Team or key.Team ~= localPlayer4.Team
+                    local pivot = character3:GetPivot()
+                    local v15, v16 = currentCamera2:WorldToViewportPoint(pivot.Position)
+
+                    if v16 then
+                        local v17 = math.tan(math.rad(currentCamera2.FieldOfView * 0.5)) * 2 * v15.Z
+                        local vector22 = currentCamera2.ViewportSize.Y / v17 * vector2
+                        local vector23 = Vector2.new(v15.X, v15.Y)
+
+                        value.boxOutline.Size = getVector2(vector22)
+                        value.boxOutline.Position = getVector2(vector23 - vector22 * 0.5)
+                        value.box.Size = value.boxOutline.Size
+                        value.box.Position = value.boxOutline.Position
+                        value.name.Text = string.lower(key.Name)
+                        value.name.Position = getVector2(vector23 - Vector2.yAxis * (vector22.Y * 0.5 + value.name.TextBounds.Y + 2))
+                        value.name.Color = v14 and color3 or color32
+                        local humanoid = character3:FindFirstChildOfClass("Humanoid")
+                        local v18 = (humanoid and humanoid.Health or 100) / 100
+
+                        value.healthOutline.From = getVector2(vector23 - vector22 * 0.5) - Vector2.xAxis * 5
+                        local _ = Vector2.new
+                        value.healthOutline.To = getVector2(vector23 - vector22 * Vector2.new(0.5, -0.5)) - Vector2.xAxis * 5
+                        value.health.From = value.healthOutline.To
+                        value.health.To = getVector2(value.healthOutline.To:Lerp(value.healthOutline.From, v18))
+                        value.health.Color = color34:Lerp(color33, v18)
+                        value.healthOutline.From -= Vector2.yAxis
+                        value.healthOutline.To += Vector2.yAxis
+
+                        for _, value2 in pairs(value) do
+                            value2.Visible = true
+                        end
+                    else
+                        for _, value2 in pairs(value) do
+                            value2.Visible = false
+                        end
+                    end
+                else
+                    for _, value2 in pairs(value) do
+                        value2.Visible = false
+                    end
+                end
+            end
+        else
+            for _, value in pairs(v12) do
+                for _, value2 in pairs(value) do
+                    value2.Visible = false
+                end
+            end
+        end
+    end)
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        onPlayerAdded(player)
+    end
+
+    getgenv().ESP_EnemyHealth = false
+    local connections = {}
+    local healthUIs = {}
+
+    local function fn4()
+        for _, connection in pairs(connections) do
+            pcall(function()
+                connection:Disconnect()
+            end)
+        end
+
+        connections = {}
+
+        for _, healthUI in pairs(healthUIs) do
+            pcall(function()
+                healthUI:Destroy()
+            end)
+        end
+
+        healthUIs = {}
+    end
+
+    v10:Toggle("\230\152\190\231\164\186\230\149\140\228\186\186\232\161\128\233\135\143\228\187\165\229\143\138\232\161\128\233\135\143\230\157\161(\229\183\178\228\191\174\229\164\141\229\141\161\233\161\191\233\151\174\233\162\152)", "ESP_EnemyHealth", false, function(esP_EnemyHealth)
+        getgenv().ESP_EnemyHealth = esP_EnemyHealth
+        local Players2 = game:GetService("Players")
+        local RunService3 = game:GetService("RunService")
+        local localPlayer5 = Players2.LocalPlayer
+
+        fn4()
+
+        if not esP_EnemyHealth then
+            return
+        end
+
+        local function onCharacterAdded(character3)
+            task.wait(0.1)
+
+            if character3 and getgenv().ESP_EnemyHealth then
+                local humanoid = character3:FindFirstChildOfClass("Humanoid")
+                if not humanoid or humanoid.Health <= 0 then
+                    return
+                end
+
+                local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+                local humanoidRootPart4 = humanoidRootPart3
+                if not humanoidRootPart4 then
+                    humanoidRootPart3 = character3:FindFirstChild("Head")
+                    humanoidRootPart4 = humanoidRootPart3
+                end
+
+                if not humanoidRootPart4 then
+                    return
+                end
+
+                local healthUI = character3:FindFirstChild("HealthUI")
+                if healthUI then
+                    healthUI:Destroy()
+                end
+
+                local healthUI2 = Instance.new("BillboardGui")
+                healthUI2.Name = "HealthUI"
+                healthUI2.Adornee = humanoidRootPart3
+                healthUI2.Size = UDim2.new(0, 160, 0, 70)
+                local _ = Vector3.new
+                healthUI2.StudsOffset = Vector3.new(0, 2.5, 0)
+                healthUI2.AlwaysOnTop = true
+                healthUI2.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+                healthUI2.Parent = character3
+                table.insert(healthUIs, healthUI2)
+                local healthUILabel = Instance.new("TextLabel")
+                healthUILabel.Size = UDim2.new(1, 0, 0.5, 0)
+                healthUILabel.Position = UDim2.new(0, 0, 0, 0)
+                healthUILabel.BackgroundTransparency = 1
+                healthUILabel.TextScaled = true
+                healthUILabel.Font = Enum.Font.FredokaOne
+                healthUILabel.TextColor3 = Color3.new(1, 1, 1)
+                healthUILabel.TextTransparency = 0.5
+                healthUILabel.TextStrokeTransparency = 0.5
+                healthUILabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+                healthUILabel.Parent = healthUI2
+                local healthUIFrame = Instance.new("Frame")
+                healthUIFrame.Size = UDim2.new(1, 0, 0.18, 0)
+                healthUIFrame.Position = UDim2.new(0, 0, 0.6, 0)
+                healthUIFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+                healthUIFrame.BackgroundTransparency = 0.5
+                healthUIFrame.BorderSizePixel = 0
+                healthUIFrame.Parent = healthUI2
+                local list = {}
+
+                for i = 1, 10 do
+                    local healthUIFrameFrame = Instance.new("Frame")
+                    healthUIFrameFrame.Size = UDim2.new(0.085, 0, 0.8, 0)
+                    healthUIFrameFrame.Position = UDim2.new((i - 1) / 10 + 0.0075, 0, 0.1, 0)
+                    healthUIFrameFrame.BorderSizePixel = 0
+                    healthUIFrameFrame.Parent = healthUIFrame
+                    list[i] = healthUIFrameFrame
+                end
+
+                local function fn5()
+                    if not (getgenv().ESP_EnemyHealth and humanoid) or humanoid.Health <= 0 then
+                        return false
+                    end
+
+                    healthUILabel.Text = math.floor(humanoid.Health) .. " / " .. math.floor(humanoid.MaxHealth)
+                    local v19 = math.ceil(math.clamp(humanoid.Health / humanoid.MaxHealth, 0, 1) * 10)
+
+                    for i = 1, 10 do
+                        if i <= v19 then
+                            list[i].BackgroundColor3 = Color3.new(1, 0, 0)
+                            list[i].BackgroundTransparency = 0.5
+                        else
+                            list[i].BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+                            list[i].BackgroundTransparency = 0.7
+                        end
+                    end
+
+                    return true
+                end
+
+                if fn5() then
+                    local connection = RunService3.Heartbeat:Connect(function()
+                        if not fn5() then
+                            con:Disconnect()
+                            healthUI2:Destroy()
+                        end
+                    end)
+
+                    table.insert(connections, connection)
+                else
+                    healthUI2:Destroy()
+                end
+            end
+        end
+
+        local function onPlayerAdded2(player)
+            if player ~= localPlayer5 then
+                local connection = player.CharacterAdded:Connect(onCharacterAdded)
+                table.insert(connections, connection)
+
+                if player.Character then
+                    onCharacterAdded(player.Character)
+                end
+            end
+        end
+
+        for _, player in pairs(Players2:GetPlayers()) do
+            onPlayerAdded2(player)
+        end
+
+        local connection = Players2.PlayerAdded:Connect(onPlayerAdded2)
+        table.insert(connections, connection)
+    end)
+
+    v10:Button("\228\186\174\229\133\137\233\128\143\232\167\134", function()
+        loadstring(game:HttpGet("https://pastefy.app/LE2hzECZ/raw"))()
+    end)
+
+    v10:Button("ROB\233\163\158\232\161\140\239\188\136\230\151\167\231\137\136\239\188\137", function()
+        loadstring(game:HttpGet("https://pastefy.app/hXt2L9kY/raw"))()
+    end)
+
+    v10:Button("ROB\233\163\158\232\161\140(\230\181\139\232\175\149\231\137\136)(\229\133\188\229\174\185\230\155\180\229\164\154\230\156\141\229\138\161\229\153\168)", function()
+        loadstring(game:HttpGet("https://pastefy.app/FA3q5ROD/raw"))()
+    end)
+
+    v10:Button("\232\184\143\231\169\186\232\161\140\232\181\176", function()
+        loadstring(game:HttpGet("https://pastefy.app/qtazgrP6/raw"))()
+    end)
+
+    v10:Button("\231\148\169\233\163\158\230\137\128\230\156\137\228\186\186", function()
+        local v20 = {"All"}
+        local Players2 = game:GetService("Players")
+        local localPlayer5 = Players2.LocalPlayer
+        local v21 = false
+
+        local function fn6(value)
+            local text = value:lower()
+            if text == "all" or text == "others" then
+                v21 = true
+                return
+            end
+
+            if text == "random" then
+                local players = Players2:GetPlayers()
+                if table.find(players, localPlayer5) then
+                    table.remove(players, table.find(players, localPlayer5))
+                end
+
+                return players[math.random(#players)]
+            end
+
+            if text ~= "all" and text ~= "others" then
+                local players, v22 = Players2:GetPlayers()
+                for _, value2 in next, players, v22 do
+                    if value2 ~= localPlayer5 and (value2.Name:lower():match("^" .. text) or value2.DisplayName:lower():match("^" .. text)) then
+                        return value2
+                    end
+                end
+            end
+        end
+
+        local function setCoreStarterGui(title, text, duration)
+            game:GetService("StarterGui"):SetCore("SendNotification", {Title = title, Text = text, Duration = duration})
+        end
+
+        local function fn7(arg1)
+            local character3 = localPlayer5.Character
+            local v23 = false
+            local humanoid, rootPart, humanoid2
+
+            if character3 then
+                humanoid = character3:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    rootPart = humanoid.RootPart
+                    humanoid2 = humanoid
+                else
+                    v23 = true
+                end
+            else
+                humanoid = character3
+                v23 = true
+            end
+
+            if v23 then
+                rootPart = humanoid
+                humanoid2 = humanoid
+            end
+
+            local character4 = arg1.Character
+            local humanoid3, humanoid4
+
+            if character4:FindFirstChildOfClass("Humanoid") then
+                humanoid3 = character4:FindFirstChildOfClass("Humanoid")
+                if humanoid3 then
+                    humanoid3, humanoid4 = humanoid3.RootPart, humanoid3
+                else
+                    humanoid4 = humanoid3
+                end
+            else
+                humanoid3 = nil
+                humanoid4 = humanoid3
+            end
+
+            local v24 = if humanoid3 then humanoid4.RootPart else nil
+            local cameraSubject = if character4:FindFirstChild("Head") then character4.Head else nil
+            local accessory, accessory2
+
+            if character4:FindFirstChildOfClass("Accessory") then
+                accessory = character4:FindFirstChildOfClass("Accessory")
+                if accessory then
+                    accessory, accessory2 = accessory:FindFirstChild("Handle"), accessory
+                else
+                    accessory2 = accessory
+                end
+            else
+                accessory = nil
+                accessory2 = accessory
+            end
+
+            local cameraSubject2 = if accessory then accessory2.Handle else nil
+
+            if not (character3 and humanoid2 and rootPart) then
+                return setCoreStarterGui("Error Occurred", "Random error", 5)
+            end
+
+            if rootPart.Velocity.Magnitude < 50 then
+                getgenv().OldPos = rootPart.CFrame
+            end
+
+            if humanoid4 and humanoid4.Sit and not v21 then
+                return setCoreStarterGui("Error Occurred", "Targeting is sitting", 5)
+            end
+
+            if cameraSubject then
+                workspace.CurrentCamera.CameraSubject = cameraSubject
+            elseif cameraSubject2 then
+                workspace.CurrentCamera.CameraSubject = cameraSubject2
+            elseif humanoid4 and v24 then
+                workspace.CurrentCamera.CameraSubject = humanoid4
+            end
+
+            if not character4:FindFirstChildWhichIsA("BasePart") then
+                return
+            end
+
+            local function fn8(arg2, arg3, cFrame)
+                rootPart.CFrame = CFrame.new(arg2.Position) * arg3 * cFrame
+                character3:SetPrimaryPartCFrame(CFrame.new(arg2.Position) * arg3 * cFrame)
+                local _ = Vector3.new
+                rootPart.Velocity = Vector3.new(90000000, 900000000, 90000000)
+                local _ = Vector3.new
+                rootPart.RotVelocity = Vector3.new(900000000, 900000000, 900000000)
+            end
+
+            local function fn9(arg2)
+                local now = tick()
+                local total = 0
+
+                while humanoid4 do
+                    if arg2.Velocity.Magnitude < 50 then
+                        total += 100
+                        fn8(arg2, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(2.25, 1.5, -2.25) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(-2.25, -1.5, 2.25) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                    else
+                        fn8(arg2, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, -humanoid4.WalkSpeed), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, 1.5, v24.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, -v24.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, 1.5, v24.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(-1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn8(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                    end
+
+                    task.wait()
+
+                    if arg2.Velocity.Magnitude > 500 or arg2.Parent ~= arg1.Character or arg1.Parent ~= Players2 or not arg1.Character == character4 or humanoid4.Sit or humanoid2.Health <= 0 or tick() > now + 2 then
+                        break
+                    end
+                end
+            end
+
+            workspace.FallenPartsDestroyHeight = 0 / 0
+            local epixVel = Instance.new("BodyVelocity")
+            epixVel.Name = "EpixVel"
+            epixVel.Parent = rootPart
+            local _ = Vector3.new
+            epixVel.Velocity = Vector3.new(900000000, 900000000, 900000000)
+            local _ = Vector3.new
+            epixVel.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+            humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+
+            if v24 and cameraSubject then
+                if (v24.CFrame.p - cameraSubject.CFrame.p).Magnitude > 5 then
+                    fn9(cameraSubject)
+                else
+                    fn9(v24)
+                end
+            elseif v24 and not cameraSubject then
+                fn9(v24)
+            elseif v24 or not cameraSubject then
+                if v24 or cameraSubject or not accessory2 or not cameraSubject2 then
+                    return setCoreStarterGui("Error Occurred", "Target is missing everything", 5)
+                end
+
+                fn9(cameraSubject2)
+            else
+                fn9(cameraSubject)
+            end
+
+            epixVel:Destroy()
+            humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+            workspace.CurrentCamera.CameraSubject = humanoid2
+
+            repeat
+                rootPart.CFrame = getgenv().OldPos * CFrame.new(0, 0.5, 0)
+                character3:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, 0.5, 0))
+                humanoid2:ChangeState("GettingUp")
+
+                table.foreach(character3:GetChildren(), function(arg2, arg3)
+                    if arg3:IsA("BasePart") then
+                        local vector3 = Vector3.new()
+                        local vector32 = Vector3.new()
+
+                        arg3.Velocity = vector3
+                        arg3.RotVelocity = vector32
+                    end
+                end)
+
+                task.wait()
+            until (rootPart.Position - getgenv().OldPos.p).Magnitude < 25
+
+            workspace.FallenPartsDestroyHeight = getgenv().FPDH
+        end
+
+        if not Welcome then
+            setCoreStarterGui("Script by AnthonyIsntHere", "Enjoy!", 5)
+        end
+
+        getgenv().Welcome = true
+
+        if not v20[1] then
+            return
+        end
+
+        for _, value in next, v20 do
+            fn6(value)
+        end
+
+        if v21 then
+            local players, v25 = Players2:GetPlayers()
+            for _, value in next, players, v25 do
+                fn7(value)
+            end
+        end
+
+        for _, value in next, v20 do
+            if fn6(value) and fn6(value) ~= localPlayer5 then
+                if fn6(value).UserId == 1414978355 then
+                    setCoreStarterGui("Error Occurred", "This user is whitelisted! (Owner)", 5)
+                else
+                    local v26 = fn6(value)
+                    if v26 then
+                        fn7(v26)
+                    end
+                end
+            elseif not (fn6(value) or v21) then
+                setCoreStarterGui("Error Occurred", "Username Invalid", 5)
+            end
+        end
+    end)
+
+    v10:Button("\230\151\139\232\189\172\231\148\169\233\163\158(\232\174\169\232\135\170\232\186\171\230\151\139\232\189\172\230\142\165\232\167\166\230\149\140\228\186\186\231\148\169\233\163\158)", function()
+        loadstring(game:HttpGet("https://pastefy.app/rWlRjOJJ/raw"))()
+    end)
+
+    v10:Button("\231\130\185\229\135\187\228\188\160\233\128\129\233\129\147\229\133\183", function()
+        loadstring(game:HttpGet("https://pastefy.app/Jf2QXOwa/raw"))()
+    end)
+
+    v10:Button("\233\148\129\229\164\180\239\188\136\232\135\170\231\158\132\239\188\137", function()
+        loadstring(game:HttpGet("https://pastefy.app/jeYSxlOI/raw"))()
+    end)
+
+    v10:Button("\229\157\144\228\184\139", function()
+        game.Players.LocalPlayer.Character.Humanoid.Sit = true
+    end)
+
+    v10:Button("\232\142\183\229\143\150\231\160\180\229\157\143\229\183\165\229\133\183(\229\136\160\233\153\164\230\156\172\229\156\176\229\174\162\230\136\183\231\171\175\229\140\186\229\157\151)", function()
+        local Players2 = game:GetService("Players")
+        local StarterGui = game:GetService("StarterGui")
+        local localPlayer5 = Players2.LocalPlayer
+
+        StarterGui:SetCore("SendNotification", {
+            Title = "ROB\231\160\180\229\157\143\229\183\165\229\133\183\229\183\178\229\144\175\229\138\168\239\188\129",
+            Text = "\229\143\170\232\131\189\229\136\160\233\153\164\230\156\172\229\156\176\229\174\162\230\136\183\231\171\175\229\140\186\229\157\151",
+            Icon = "rbxthumb://type=Asset&id=140316773523189&w=150&h=150",
+            Duration = 5,
+        })
+
+        local mouse = localPlayer5:GetMouse()
+        local tool = Instance.new("Tool")
+
+        tool.RequiresHandle = false
+        tool.Name = "\231\160\180\229\157\143\229\183\165\229\133\183"
+        tool.TextureId = "rbxassetid://140316773523189"
+        tool.Parent = localPlayer5.Backpack
+
+        tool.Activated:Connect(function()
+            local target = mouse.Target
+            if target then
+                target:Destroy()
+
+                StarterGui:SetCore("SendNotification", {
+                    Title = "\229\140\186\229\157\151\229\136\160\233\153\164\230\136\144\229\138\159\239\188\129",
+                    Text = "\226\151\135\231\148\177ROB\229\136\155\228\189\156\239\188\140\229\143\175\229\136\160\233\153\164\230\156\172\229\156\176\229\174\162\230\136\183\231\171\175\228\187\187\228\189\149\229\140\186\229\157\151\226\151\135",
+                    Icon = "rbxthumb://type=Asset&id=140316773523189&w=150&h=150",
+                    Duration = 5,
+                })
+            end
+        end)
+    end)
+
+    v10:Button("\232\191\189\232\184\170\233\155\183\232\190\190", function()
+        loadstring(game:HttpGet("https://pastefy.app/bJiEXfNS/raw"))()
+    end)
+
+    v10:Button("ROB\233\163\158\232\189\166(\229\190\161\232\189\166\233\163\158\232\161\140)", function()
+        loadstring(game:HttpGet("https://pastefy.app/ofNbfRgP/raw"))()
+    end)
+
+    v10:Button("\229\143\172\229\148\164\231\148\181\232\132\145\233\148\174\231\155\152", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt", true))()
+    end)
+
+    v10:Button("\229\129\135\229\187\182\232\191\159(\229\188\177\231\189\145)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/JOzhe510/JOjiaoben/main/Desync(1).lua"))()
+    end)
+
+    v10:Button("\233\135\141\230\150\176\229\138\160\229\133\165\230\156\141\229\138\161\229\153\168(\228\188\154\232\135\170\229\138\168\233\128\128\229\135\186\232\135\170\229\138\168\229\138\160\229\133\165)", function()
+        local TeleportService = game:GetService("TeleportService")
+        local localPlayer5 = game:GetService("Players").LocalPlayer
+        local placeId = game.PlaceId
+
+        ;(function()
+            if placeId <= 0 then
+                warn("PlaceID invalid")
+            else
+                TeleportService:Teleport(placeId, localPlayer5)
+            end
+        end)()
+    end)
+
+    v10:Button("\231\148\159\230\136\144\230\138\164\231\155\190(\229\155\155\229\144\136\228\184\128\230\138\128\232\131\189,\230\151\160\233\153\144\232\183\179,\233\152\178\231\148\169\233\163\158,\229\142\159\229\156\176\229\164\141\230\180\187,\233\152\178\230\145\148\228\188\164(\233\128\154\231\148\168))", function()
+        loadstring(game:HttpGet("https://pastefy.app/cK40q6OD/raw"))()
+    end)
+
+    v10:Button("\231\148\159\230\136\144\230\150\185\229\157\151\229\183\165\229\133\183(\229\143\175\228\187\165\229\156\168\230\156\172\229\156\176\230\148\190\231\189\174\230\150\185\229\157\151\239\188\140\229\143\175\228\187\165\231\142\169\231\142\187\231\146\131\230\161\165\233\170\151\232\128\129\229\164\150)", function()
+        loadstring(game:HttpGet("https://pastefy.app/lSeYivO4/raw"))()
+    end)
+
+    v10:Button("\231\148\159\230\136\144\229\133\139\233\154\134\228\186\186\229\183\165\229\133\183(\229\143\175\228\187\165\228\184\186\228\189\160\230\142\162\232\183\175,\231\155\184\229\189\147\228\186\142\231\129\181\233\173\130\229\135\186\231\170\141,\230\156\137\230\163\128\230\181\139\231\154\132\230\156\141\229\138\161\229\153\168\229\143\175\228\187\165\228\187\187\230\132\143\231\167\187\229\138\168\228\184\148\228\184\141\228\188\154\232\162\171\229\176\129\231\166\129)", function()
+        loadstring(game:HttpGet("https://pastefy.app/yocGjfMJ/raw"))()
+    end)
+
+    v10:Button("\233\148\129\229\174\154\232\167\134\232\167\146(\229\143\175\230\139\150\229\138\168 \231\148\168\228\186\142\233\148\129\229\174\154\228\186\186\231\137\169\232\186\171\228\189\147\230\156\157\229\144\145)", function()
+        loadstring(game:HttpGet("https://pastefy.app/bvdCOSqH/raw"))()
+    end)
+
+    v10:Button("\233\154\144\232\186\171(\229\142\159\231\144\134\230\166\130\230\139\172\239\188\154\228\186\186\231\137\169\232\191\156\233\129\129\229\141\131\233\135\140\228\185\139\229\164\150)", function()
+        loadstring(game:HttpGet("https://pastefy.app/znrrwyod/raw"))()
+    end)
+
+    v10:Button("\231\136\172\229\162\153(\229\140\150\232\186\171\232\156\152\232\155\155\228\190\160)", function()
+        loadstring(game:HttpGet("https://pastefy.app/bGF2KAU7/raw"))()
+    end)
+
+    v10:Button("\230\151\160\230\149\140\229\176\145\228\190\160\233\163\158\232\161\140(\232\135\170\229\184\166\233\152\178\230\145\148\228\188\164)", function()
+        loadstring(game:HttpGet("https://pastefy.app/tw6QU6Uk/raw"))()
+    end)
+
+    v10:Button("\232\135\170\229\138\168\232\183\179\232\183\131\231\179\187\231\187\159(\232\176\131\232\138\130\232\143\156\229\141\149,\233\128\130\231\148\168\228\186\142\228\184\170\229\136\171\230\156\141\229\138\161\229\153\168\230\140\130\230\156\186)", function()
+        loadstring(game:HttpGet("https://pastefy.app/Bxzm0tZk/raw"))()
+    end)
+
+    v10:Button("\231\165\150\229\155\189\228\186\186\233\163\158\232\161\140(\233\128\130\229\144\136\232\135\170\231\132\182\231\129\190\229\174\179\231\173\137\230\184\184\230\136\143)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/giobolqv1/homelander-by-GioBolqv1-/main/homelander.lua"))()
+    end)
+
+    v10:Button("\233\163\158\232\184\162\231\148\169\233\163\158(\229\136\171\228\186\186\232\131\189\231\156\139\229\136\176\233\163\158\232\184\162\229\138\168\228\189\156\231\132\182\229\144\142\231\148\169\233\163\158\228\187\150)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/-/refs/heads/main/\233\163\158\232\184\162\232\132\154\230\156\172\230\177\137\229\140\150"))()
+    end)
+
+    v10:Button("\232\135\170\229\138\168\231\191\187\232\175\145(\229\189\147\228\189\160\230\137\167\232\161\140\232\128\129\229\164\150\232\132\154\230\156\172\230\151\182\229\143\175\228\187\165\228\189\191\231\148\168\232\175\165\232\135\170\229\138\168\231\191\187\232\175\145\230\157\165\232\174\169\232\139\177\230\150\135\229\143\152\230\136\144\228\184\173\230\150\135)", function()
+        loadstring(game:HttpGet("https://pastefy.app/IbrQeCIh/raw"))()
+    end)
+
+    v10:Button("\228\188\170\232\163\133\230\172\186\233\170\151(\232\190\147\229\133\165\229\175\185\230\150\185\231\142\169\229\174\182\229\144\141\229\173\151\229\176\177\229\143\175\228\187\165\229\143\152\230\136\144\228\187\150 \229\174\162\230\136\183\231\171\175\229\138\159\232\131\189\229\143\175\231\148\168\228\186\142\230\140\130DC)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/idrobsc/rob_script/refs/heads/main/weizhuang.robv4"))()
+    end)
+
+    getgenv().TP = {active = false, minDist = 8, saved = nil}
+
+    function _TP_save()
+        local localPlayer5 = game.Players.LocalPlayer
+
+        if not getgenv().TP.saved then
+            getgenv().TP.saved = {min = localPlayer5.CameraMinZoomDistance, max = localPlayer5.CameraMaxZoomDistance, mode = localPlayer5.CameraMode}
+        end
+    end
+
+    function _TP_enforce()
+        pcall(function()
+            local localPlayer5 = game.Players.LocalPlayer
+            localPlayer5.CameraMode = Enum.CameraMode.Classic
+            localPlayer5.CameraMaxZoomDistance = 500
+            localPlayer5.CameraMinZoomDistance = getgenv().TP.minDist
+
+            if localPlayer5.Character and localPlayer5.Character:FindFirstChild("Humanoid") then
+                localPlayer5.CameraMinZoomDistance = getgenv().TP.minDist
+            end
+        end)
+    end
+
+    function _TP_restore()
+        pcall(function()
+            local localPlayer5 = game.Players.LocalPlayer
+            local saved = getgenv().TP.saved
+            if saved then
+                localPlayer5.CameraMinZoomDistance = saved.min
+                localPlayer5.CameraMaxZoomDistance = saved.max
+                localPlayer5.CameraMode = saved.mode
+            end
+        end)
+    end
+
+    function _TP_enable()
+        if getgenv().TP.active then
+            return
+        end
+
+        _TP_save()
+        getgenv().TP.active = true
+        _TP_enforce()
+        local localPlayer5 = game.Players.LocalPlayer
+
+        if localPlayer5.Character then
+            _TP_enforce()
+        end
+
+        getgenv().TP.connChar = localPlayer5.CharacterAdded:Connect(function()
+            task.wait(0.1)
+            _TP_enforce()
+        end)
+
+        getgenv().TP.connRender = game:GetService("RunService"):BindToRenderStep("TPLock", 100, function()
+            if getgenv().TP.active then
+                local localPlayer6 = game.Players.LocalPlayer
+                if localPlayer6.CameraMode ~= Enum.CameraMode.Classic or localPlayer6.CameraMinZoomDistance < getgenv().TP.minDist then
+                    _TP_enforce()
+                end
+            end
+        end)
+    end
+
+    function _TP_disable()
+        if not getgenv().TP.active then
+            return
+        end
+
+        getgenv().TP.active = false
+
+        if getgenv().TP.connRender then
+            getgenv().TP.connRender:Disconnect()
+        end
+
+        if getgenv().TP.connChar then
+            getgenv().TP.connChar:Disconnect()
+        end
+
+        _TP_restore()
+    end
+
+    v10:Toggle("\229\136\135\230\141\162\231\172\172\228\184\137\228\186\186\231\167\176(\233\128\130\229\144\136\229\156\168\231\172\172\228\184\128\228\186\186\231\167\176\230\184\184\230\136\143\228\189\191\231\148\168)", "ThirdPersonFix", false, function(arg1)
+        (if arg1 then _TP_enable else _TP_disable)()
+    end)
+
+    v10:Toggle("\233\157\160\232\191\145\232\135\170\229\138\168\230\148\187\229\135\187(\233\156\128\232\166\129\230\139\191\232\181\183\232\191\145\230\136\152\230\173\166\229\153\168)", "Toggle", false, function(arg1)
+        local Players2 = game:GetService("Players")
+        local RunService3 = game:GetService("RunService")
+
+        if arg1 then
+            local disable = Instance.new("BindableEvent")
+            local v27 = getgenv()
+
+            local configs = {
+                connections = {},
+                Disable = disable,
+            }
+
+            local _ = Vector3.new
+            configs.Size = Vector3.new(10, 10, 10)
+            configs.DeathCheck = true
+            v27.configs = configs
+            local overlapParams = OverlapParams.new()
+            overlapParams.FilterType = Enum.RaycastFilterType.Include
+
+            local function getCharacter(localPlayer5)
+                localPlayer5 = localPlayer5 or Players2.LocalPlayer
+                return localPlayer5.Character
+            end
+
+            local function getHumanoid(arg2)
+                if arg2 and arg2:IsA("Model") then
+                    return arg2:FindFirstChildWhichIsA("Humanoid")
+                end
+
+                return nil
+            end
+
+            local function fn10(humanoid)
+                return humanoid and humanoid.Health > 0
+            end
+
+            local function getTouchTransmitter(tool)
+                return tool and tool:FindFirstChildWhichIsA("TouchTransmitter", true)
+            end
+
+            local function getCharacters(character3)
+                local characters = {}
+
+                for _, player in pairs(Players2:GetPlayers()) do
+                    local character4 = getCharacter(player)
+                    if character4 and character4 ~= character3 then
+                        table.insert(characters, character4)
+                    end
+                end
+
+                return characters
+            end
+
+            local function fn11(tool, parent, value)
+                if tool:IsDescendantOf(workspace) then
+                    tool:Activate()
+                    firetouchinterest(parent, value, 1)
+                    firetouchinterest(parent, value, 0)
+                end
+            end
+
+            local insert = table.insert
+            local connections2 = getgenv().configs.connections
+            local event = disable.Event
+            local v28 = true
+
+            insert(connections2, event:Connect(function()
+                v28 = false
+            end))
+
+            while v28 do
+                local character3 = getCharacter()
+                local humanoid = getHumanoid(character3)
+                if character3 and fn10(humanoid) then
+                    local tool = character3:FindFirstChildWhichIsA("Tool")
+                    if tool then
+                        local touchTransmitter = getTouchTransmitter(tool)
+                        if touchTransmitter then
+                            local parent = touchTransmitter.Parent
+                            local characters = getCharacters(character3)
+
+                            overlapParams.FilterDescendantsInstances = characters
+
+                            for _, value in pairs(workspace:GetPartBoundsInBox(parent.CFrame, parent.Size + getgenv().configs.Size, overlapParams)) do
+                                local model = value:FindFirstAncestorWhichIsA("Model")
+                                if table.find(characters, model) then
+                                    local humanoid2 = getHumanoid(model)
+                                    if not getgenv().configs.DeathCheck or fn10(humanoid2) then
+                                        fn11(tool, parent, value)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+
+                RunService3.Heartbeat:Wait()
+            end
+        else
+            local configs = getgenv().configs
+            if configs and configs.Disable then
+                configs.Disable:Fire()
+                configs.Disable:Destroy()
+            end
+
+            if configs and configs.connections then
+                for _, connection in pairs(configs.connections) do
+                    connection:Disconnect()
+                end
+
+                table.clear(configs.connections)
+            end
+
+            table.clear(getgenv().configs)
+        end
+    end)
+
+    v10:Toggle("\230\151\160\233\153\144\232\183\179", "Toggle", false, function(arg1)
+        Jump = arg1
+
+        game.UserInputService.JumpRequest:Connect(function()
+            if Jump then
+                game.Players.LocalPlayer.Character.Humanoid:ChangeState("Jumping")
+            end
+        end)
+    end)
+
+    v10:Toggle("\231\169\191\229\162\153", "NoClip", false, function(noClipEnabled)
+        game:GetService("Workspace")
+        local localPlayer5 = game:GetService("Players").LocalPlayer
+        if not localPlayer5 then
+            return
+        end
+
+        _G.NoClipEnabled = noClipEnabled
+
+        if noClipEnabled then
+            local stepped = game:GetService("RunService").Stepped
+            local connection
+
+            connection = stepped:Connect(function()
+                if _G.NoClipEnabled then
+                    local character3 = localPlayer5.Character
+                    if character3 then
+                        for _, child in pairs(character3:GetChildren()) do
+                            if child:IsA("BasePart") then
+                                child.CanCollide = false
+                            end
+                        end
+                    end
+                else
+                    connection:Disconnect()
+                end
+            end)
+        else
+            local character3 = localPlayer5.Character
+            if character3 then
+                for _, child in pairs(character3:GetChildren()) do
+                    if child:IsA("BasePart") then
+                        child.CanCollide = true
+                    end
+                end
+            end
+
+            _G.NoClipEnabled = false
+        end
+    end)
+
+    v10:Toggle("\233\152\178\231\148\169\233\163\158(\233\152\178\230\173\162\232\162\171\229\136\171\228\186\186\231\148\169\233\163\158)", "IJ", false, function(arg1)
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Linux6699/DaHubRevival/main/AntiFling.lua"))()
+    end)
+
+    v10:Button("\229\191\171\233\128\159\228\186\146\229\138\168", function()
+        game.ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt)
+            prompt.HoldDuration = 0
+        end)
+    end)
+
+    v10:Toggle("\232\135\170\229\138\168\228\186\146\229\138\168\239\188\136\229\133\168\229\155\190 \228\184\142\229\191\171\233\128\159\228\186\146\229\138\168\228\184\128\232\181\183\228\189\191\231\148\168\239\188\137", "AutoInteract", false, function(arg1)
+        if arg1 then
+            autoInteract = true
+
+            while autoInteract do
+                for _, descendant in pairs(workspace:GetDescendants()) do
+                    if descendant:IsA("ProximityPrompt") then
+                        fireproximityprompt(descendant)
+                    end
+                end
+
+                task.wait(0.25)
+            end
+        else
+            autoInteract = false
+        end
+    end)
+
+    getgenv().WOW_InstantRespawn_Enabled = false
+
+    v10:Toggle("\229\142\159\229\156\176\229\164\141\230\180\187(\230\173\187\228\186\161\229\144\142\229\156\168\229\142\159\229\156\176\229\164\141\230\180\187)", "IJ", false, function(woW_InstantRespawn_Enabled)
+        getgenv().WOW_InstantRespawn_Enabled = woW_InstantRespawn_Enabled
+    end)
+
+    local localPlayer5 = game:GetService("Players").LocalPlayer
+    local cFrame
+    local v29 = false
+
+    ;(function()
+        localPlayer5.CharacterAdded:Connect(function(character3)
+            if getgenv().WOW_InstantRespawn_Enabled and cFrame then
+                task.wait(0.05)
+                v29 = true
+                local humanoidRootPart3 = character3:WaitForChild("HumanoidRootPart", 1)
+
+                if humanoidRootPart3 then
+                    humanoidRootPart3.CFrame = cFrame
+                end
+
+                v29 = false
+            end
+        end)
+
+        task.spawn(function()
+            while true do
+                task.wait(0.1)
+
+                if not getgenv().WOW_InstantRespawn_Enabled then
+                    continue
+                end
+
+                local character3 = localPlayer5.Character
+                if not character3 or v29 then
+                    continue
+                end
+
+                local humanoid = character3:FindFirstChildOfClass("Humanoid")
+                if humanoid and humanoid.Health <= 0 then
+                    local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart3 then
+                        cFrame = humanoidRootPart3.CFrame
+                    end
+                end
+            end
+        end)
+    end)()
+
+    local thread
+
+    v10:Toggle("\232\167\166\231\162\176\231\148\169\233\163\158(\230\156\137\231\130\185\229\176\143bug\229\166\130\230\158\156\230\178\161\231\148\168\232\175\183\233\135\141\230\150\176\232\191\155\229\133\165\230\184\184\230\136\143)", "FlingToggle", false, function(arg1)
+        v1 = arg1
+        if v1 then
+            thread = coroutine.create(fn1)
+            coroutine.resume(thread)
+        else
+            v1 = false
+        end
+    end)
+
+    v10:Toggle("\229\164\156\232\167\134(\232\167\137\229\190\151\229\133\137\229\189\177\230\175\148\232\190\131\230\154\151\231\154\132\230\151\182\229\128\153\229\143\175\228\187\165\231\148\168)", "Toggle", false, function(arg1)
+        local lighting, color35
+
+        if arg1 then
+            lighting = game.Lighting
+            color35 = Color3.new(1, 1, 1)
+        else
+            lighting = game.Lighting
+            color35 = Color3.new(0, 0, 0)
+        end
+
+        lighting.Ambient = color35
+    end)
+
+    v10:Toggle("\228\186\186\231\137\169\229\174\154\230\160\188(\230\151\160\230\179\149\229\138\168\229\188\185)", "Fake flag", false, function(arg1)
+        local localPlayer6 = game.Players.LocalPlayer
+        local character3 = localPlayer6.Character or localPlayer6.CharacterAdded:Wait()
+
+        if arg1 then
+            for _, child in pairs(character3:GetChildren()) do
+                if child:IsA("BasePart") then
+                    child.Anchored = true
+                end
+            end
+        else
+            for _, child in pairs(character3:GetChildren()) do
+                if child:IsA("BasePart") then
+                    child.Anchored = false
+                end
+            end
+        end
+    end)
+
+    v10:Button("\231\165\157\229\144\132\228\189\141\233\169\172\229\185\180\229\164\167\229\144\137\239\188\129(\229\189\169\232\155\139\229\147\166)", function()
+        local Players2 = game:GetService("Players")
+        local Workspace = game:GetService("Workspace")
+        local RunService3 = game:GetService("RunService")
+        local playerGui = Players2.LocalPlayer.PlayerGui
+        local text = string.char(82, 79, 66)
+        local screenGui = Instance.new("ScreenGui")
+
+        screenGui.Parent = playerGui
+        screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        screenGui.ResetOnSpawn = false
+        local screenGuiLabel = Instance.new("TextLabel")
+        screenGuiLabel.Size = UDim2.new(0, 220, 0, 40)
+        screenGuiLabel.Position = UDim2.new(0, 10, 0, 10)
+        screenGuiLabel.BackgroundTransparency = 0.7
+        screenGuiLabel.BackgroundColor3 = Color3.new(0, 0, 0)
+        screenGuiLabel.TextColor3 = Color3.new(1, 1, 1)
+        screenGuiLabel.TextSize = 16
+        screenGuiLabel.Parent = screenGui
+        local textButton = Instance.new("TextButton")
+        textButton.Size = UDim2.new(0, 220, 0, 30)
+        textButton.Position = UDim2.new(0, 10, 0, 50)
+        textButton.BackgroundTransparency = 0.7
+        textButton.BackgroundColor3 = Color3.new(0, 0, 0)
+        textButton.TextColor3 = Color3.new(1, 1, 1)
+        textButton.TextSize = 16
+        textButton.Text = "\229\133\179\233\151\173\229\138\159\232\131\189"
+        textButton.Parent = screenGui
+        print("\n[" .. text .. "] \232\132\154\230\156\172\228\189\156\232\128\133: QQ 207261795\n")
+        local v30 = true
+        local v31 = {}
+        local selectionBoxes = {}
+
+        local function fn12(descendant)
+            if not v30 or (v31[descendant] or not descendant:FindFirstChildOfClass("Humanoid")) then
+                return
+            end
+
+            v31[descendant] = {}
+
+            for _, descendant2 in descendant:GetDescendants() do
+                if not descendant2:IsA("BasePart") then
+                    continue
+                end
+
+                v31[descendant][descendant2] = descendant2.Size
+                descendant2.Size *= 8
+                descendant2.CanCollide = true
+                descendant2.CanTouch = true
+                descendant2.CanQuery = true
+                local selectionBox = Instance.new("SelectionBox")
+                selectionBox.Adornee = descendant2
+                selectionBox.Color3 = Color3.new(1, 0, 0)
+                selectionBox.LineThickness = 0.1
+                selectionBox.Parent = descendant2
+                table.insert(selectionBoxes, selectionBox)
+            end
+        end
+
+        local function fn13()
+            for _, value in pairs(v31) do
+                for key, size in pairs(value) do
+                    if key then
+                        key.Size = size
+                    end
+                end
+            end
+
+            for _, selectionBox in pairs(selectionBoxes) do
+                if selectionBox then
+                    selectionBox:Destroy()
+                end
+            end
+
+            v31 = {}
+            selectionBoxes = {}
+        end
+
+        textButton.MouseButton1Click:Connect(function()
+            v30 = not v30
+            if v30 then
+                textButton.Text = "\229\133\179\233\151\173\229\138\159\232\131\189"
+            else
+                textButton.Text = "\229\188\128\229\144\175\229\138\159\232\131\189"
+                fn13()
+            end
+        end)
+
+        RunService3.Heartbeat:Connect(function()
+            local count = 0
+
+            for _, descendant in Workspace:GetDescendants() do
+                if descendant:IsA("Model") then
+                    fn12(descendant)
+
+                    if v31[descendant] then
+                        count += 1
+                    end
+                end
+            end
+
+            screenGuiLabel.Text = "\229\183\178\230\148\190\229\164\167\231\148\159\229\145\189\228\189\147: " .. count .. " \228\184\170\n\231\162\176\230\146\158\195\1518 (\231\186\162\232\137\178=\231\162\176\230\146\158)"
+        end)
+    end)
+
+    local v32 = v9:section("\232\135\170\229\136\182\231\187\143\229\133\184\229\176\143\230\184\184\230\136\143", true)
+
+    v32:Button("\228\186\148\229\173\144\230\163\139(\229\144\132\231\167\141\233\154\190\229\186\166ai\229\175\185\229\134\179)", function()
+        loadstring(game:HttpGet("https://pastefy.app/YiG9QQae/raw"))()
+    end)
+
+    v32:Button("\228\191\132\231\189\151\230\150\175\230\150\185\229\157\151(\231\156\139\231\156\139\228\189\160\231\154\132\230\137\139\230\179\149)", function()
+        loadstring(game:HttpGet("https://files.catbox.moe/4g6uay.txt"))()
+    end)
+
+    v32:Button("\232\180\170\229\144\131\232\155\135(\232\182\133\230\156\137\232\182\163 \230\156\128\230\142\168\232\141\144 \233\157\158\229\184\184\228\184\138\231\152\190)", function()
+        loadstring(game:HttpGet("https://pastefy.app/6TWyR3SJ/raw"))()
+    end)
+
+    v32:Button("\230\137\171\233\155\183(\232\128\131\233\170\140\230\153\186\229\149\134\231\154\132\230\151\182\229\128\153\229\136\176\228\186\134)", function()
+        loadstring(game:HttpGet("https://pastefy.app/TN9CoOPt/raw"))()
+    end)
+
+    local v33 = v5:Tab("\227\128\142\232\140\131\229\155\180\227\128\143", "98816106928970"):section("\230\156\172\229\156\176\231\142\169\229\174\182", true)
+    _G.RangeConn = nil
+
+    local function fn14(headSize)
+        if _G.RangeConn then
+            _G.RangeConn:Disconnect()
+            _G.RangeConn = nil
+        end
+
+        _G.HeadSize = headSize
+        _G.Disabled = true
+
+        _G.RangeConn = game:GetService("RunService").RenderStepped:Connect(function()
+            if _G.Disabled then
+                local players, v34 = game:GetService("Players"):GetPlayers()
+                for _, value in next, players, v34 do
+                    if value.Name ~= game:GetService("Players").LocalPlayer.Name then
+                        pcall(function()
+                            value.Character.HumanoidRootPart.Size = Vector3.new(_G.HeadSize, _G.HeadSize, _G.HeadSize)
+                            value.Character.HumanoidRootPart.Transparency = 0.7
+                            value.Character.HumanoidRootPart.BrickColor = BrickColor.new("Really blue")
+                            value.Character.HumanoidRootPart.Material = "Neon"
+                            value.Character.HumanoidRootPart.CanCollide = false
+                        end)
+                    end
+                end
+            end
+        end)
+    end
+
+    v33:Button("\230\184\133\231\169\186\232\140\131\229\155\180\230\149\136\230\158\156  \230\179\168\239\188\154\232\140\131\229\155\180\229\138\159\232\131\189\228\187\133\233\131\168\229\136\134\230\156\141\229\138\161\229\153\168\229\143\175\231\148\168", function()
+        fn14(0)
+    end)
+
+    v33:Button("\232\140\131\229\155\18010", function()
+        fn14(10)
+    end)
+
+    v33:Button("\232\140\131\229\155\18020", function()
+        fn14(20)
+    end)
+
+    v33:Button("\232\140\131\229\155\18030", function()
+        fn14(30)
+    end)
+
+    v33:Button("\232\140\131\229\155\18050", function()
+        fn14(50)
+    end)
+
+    v33:Button("\232\140\131\229\155\18070", function()
+        fn14(70)
+    end)
+
+    v33:Button("\232\140\131\229\155\180120", function()
+        fn14(120)
+    end)
+
+    v33:Button("\232\140\131\229\155\180300", function()
+        fn14(300)
+    end)
+
+    v33:Button("\232\140\131\229\155\180500", function()
+        fn14(500)
+    end)
+
+    v33:Button("\232\140\131\229\155\180999", function()
+        fn14(999)
+    end)
+
+    v33:Button("\232\140\131\229\155\180999999999", function()
+        fn14(999999999)
+    end)
+
+    local v35 = v5:Tab("\227\128\142\228\188\160\233\128\129\228\184\142\231\148\169\233\163\158\227\128\143", "75604298955050")
+    local v36 = v35:section("\233\128\137\228\184\173\231\142\169\229\174\182\228\188\160\233\128\129\231\148\169\233\163\158", true)
+
+    fn2()
+
+    game.Players.PlayerAdded:Connect(function()
+        fn2()
+        Players:SetOptions(v3.dropdown)
+    end)
+
+    game.Players.PlayerRemoving:Connect(function()
+        fn2()
+        Players:SetOptions(v3.dropdown)
+    end)
+
+    local v37 = v36:Dropdown("\233\128\137\230\139\169\231\142\169\229\174\182\229\144\141\229\173\151\229\183\178\229\188\128\229\167\139\228\184\139\233\157\162\231\154\132\229\138\159\232\131\189\226\134\146\226\134\146\226\134\146", "Dropdown", v3.dropdown, function(playernamedied)
+        v3.playernamedied = playernamedied
+    end)
+
+    v36:Button("\233\135\141\231\189\174\231\142\169\229\174\182\229\144\141\229\173\151\239\188\136\229\136\183\230\150\176\230\156\128\230\150\176\232\191\155\229\133\165\230\156\141\229\138\161\229\153\168\231\154\132\228\184\128\230\137\185\231\142\169\229\174\182 \229\166\130\230\178\161\230\156\137\232\166\129\230\137\190\231\154\132\231\142\169\229\174\182 \232\175\183\231\130\185\229\135\187\239\188\137", function()
+        fn2()
+        v37:SetOptions(v3.dropdown)
+    end)
+
+    v36:Button("\228\188\160\233\128\129\229\136\176\231\142\169\229\174\182\230\151\129\232\190\185", function()
+        local humanoidRootPart3 = localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart")
+        local v38 = game.Players:FindFirstChild(v3.playernamedied)
+        if v38 and v38.Character and v38.Character:FindFirstChild("HumanoidRootPart") then
+            local _ = Vector3.new
+            humanoidRootPart3.CFrame = v38.Character.HumanoidRootPart.CFrame + Vector3.new(0, 3, 0)
+        end
+    end)
+
+    v36:Toggle("\229\190\170\231\142\175\228\188\160\233\128\129\230\140\135\229\174\154\231\142\169\229\174\182(\229\190\170\231\142\175\228\188\160\233\128\129\229\164\180\233\161\182)", "TP1", false, function(enableTP1)
+        getgenv().EnableTP1 = enableTP1
+
+        if enableTP1 then
+            spawn(function()
+                while getgenv().EnableTP1 do
+                    task.wait(0.01)
+                    local humanoidRootPart3 = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    local v39 = game.Players:FindFirstChild(v3.playernamedied)
+
+                    if humanoidRootPart3 and v39 and v39.Character and v39.Character:FindFirstChild("HumanoidRootPart") then
+                        local _ = Vector3.new
+                        humanoidRootPart3.CFrame = v39.Character.HumanoidRootPart.CFrame + Vector3.new(0, 3, 0)
+                    end
+                end
+            end)
+        end
+    end)
+
+    v36:Toggle("\229\190\170\231\142\175\228\188\160\233\128\129\230\140\135\229\174\154\231\142\169\229\174\182(\229\190\170\231\142\175\228\188\160\233\128\129\232\186\171\229\144\142)", "TP2", false, function(enableTP2)
+        getgenv().EnableTP2 = enableTP2
+
+        if enableTP2 then
+            spawn(function()
+                while getgenv().EnableTP2 do
+                    task.wait(0.01)
+                    local humanoidRootPart3 = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    local v40 = game.Players:FindFirstChild(v3.playernamedied)
+
+                    if humanoidRootPart3 and v40 and v40.Character and v40.Character:FindFirstChild("HumanoidRootPart") then
+                        local humanoidRootPart4 = v40.Character.HumanoidRootPart
+                        humanoidRootPart3.CFrame = humanoidRootPart4.CFrame + humanoidRootPart4.CFrame.LookVector * -2
+                    end
+                end
+            end)
+        end
+    end)
+
+    v36:Toggle("\229\190\170\231\142\175\231\148\169\233\163\158\230\140\135\229\174\154\231\142\169\229\174\182\227\128\138\229\144\175\229\138\168\228\185\139\229\144\142\233\156\128\232\166\129\233\162\132\231\131\173\239\188\140\230\175\148\228\188\160\231\187\159\231\148\169\233\163\158\232\166\129\229\188\186\227\128\139", "TPFlingJump", false, function(enableFling)
+        getgenv().EnableFling = enableFling
+        getgenv().FPDH = workspace.FallenPartsDestroyHeight
+        getgenv().Welcome = true
+        local v41 = false
+
+        local function fn15(playernamedied)
+            local text = playernamedied:lower()
+            if text == "all" or text == "others" then
+                v41 = true
+                return
+            end
+
+            if text == "random" then
+                local players = game.Players:GetPlayers()
+                if table.find(players, game.Players.LocalPlayer) then
+                    table.remove(players, table.find(players, game.Players.LocalPlayer))
+                end
+
+                return players[math.random(#players)]
+            end
+
+            if text ~= "all" and text ~= "others" then
+                local players, v42 = game.Players:GetPlayers()
+                for _, value in next, players, v42 do
+                    if value ~= game.Players.LocalPlayer and (value.Name:lower():match("^" .. text) or value.DisplayName:lower():match("^" .. text)) then
+                        return value
+                    end
+                end
+            end
+        end
+
+        local function fn16(title, text, duration)
+            pcall(function()
+                game:GetService("StarterGui"):SetCore("SendNotification", {Title = title, Text = text, Duration = duration})
+            end)
+        end
+
+        local function fn17(arg1)
+            local character3 = game.Players.LocalPlayer.Character
+            local v43 = false
+            local humanoid, rootPart, humanoid2
+
+            if character3 then
+                humanoid = character3:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    rootPart = humanoid.RootPart
+                    humanoid2 = humanoid
+                else
+                    v43 = true
+                end
+            else
+                humanoid = character3
+                v43 = true
+            end
+
+            if v43 then
+                rootPart = humanoid
+                humanoid2 = humanoid
+            end
+
+            local character4 = arg1.Character
+            local v44 = false
+            local humanoid3, rootPart2, humanoid4
+
+            if character4:FindFirstChildOfClass("Humanoid") then
+                humanoid3 = character4:FindFirstChildOfClass("Humanoid")
+                if humanoid3 then
+                    rootPart2 = humanoid3.RootPart
+                    humanoid4 = humanoid3
+                else
+                    v44 = true
+                end
+            else
+                humanoid3 = nil
+                v44 = true
+            end
+
+            if v44 then
+                rootPart2 = humanoid3
+                humanoid4 = humanoid3
+            end
+
+            local v45 = if rootPart2 then humanoid4.RootPart else nil
+            local cameraSubject = if character4:FindFirstChild("Head") then character4.Head else nil
+            local accessory, accessory2
+
+            if character4:FindFirstChildOfClass("Accessory") then
+                accessory = character4:FindFirstChildOfClass("Accessory")
+                if accessory then
+                    accessory, accessory2 = accessory:FindFirstChild("Handle"), accessory
+                else
+                    accessory2 = accessory
+                end
+            else
+                accessory = nil
+                accessory2 = accessory
+            end
+
+            local cameraSubject2 = if accessory then accessory2.Handle else nil
+
+            if not (character3 and humanoid2 and rootPart) then
+                return fn16("Error Occurred", "Random error", 5)
+            end
+
+            if rootPart.Velocity.Magnitude < 50 then
+                getgenv().OldPos = rootPart.CFrame
+            end
+
+            if humanoid4 and humanoid4.Sit and not v41 then
+                return fn16("Error Occurred", "Targeting is sitting", 5)
+            end
+
+            if cameraSubject then
+                workspace.CurrentCamera.CameraSubject = cameraSubject
+            elseif cameraSubject2 then
+                workspace.CurrentCamera.CameraSubject = cameraSubject2
+            elseif humanoid4 and v45 then
+                workspace.CurrentCamera.CameraSubject = humanoid4
+            end
+
+            if not character4:FindFirstChildWhichIsA("BasePart") then
+                return
+            end
+
+            local function fn18(arg2, arg3, cFrame2)
+                rootPart.CFrame = CFrame.new(arg2.Position) * arg3 * cFrame2
+                character3:SetPrimaryPartCFrame(CFrame.new(arg2.Position) * arg3 * cFrame2)
+                local _ = Vector3.new
+                rootPart.Velocity = Vector3.new(90000000, 900000000, 90000000)
+                local _ = Vector3.new
+                rootPart.RotVelocity = Vector3.new(900000000, 900000000, 900000000)
+            end
+
+            local function fn19(arg2)
+                local now = tick()
+                local total = 0
+
+                while humanoid4 do
+                    if arg2.Velocity.Magnitude < 50 then
+                        total += 100
+                        fn18(arg2, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(2.25, 1.5, -2.25) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(-2.25, -1.5, 2.25) + humanoid4.MoveDirection * arg2.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                    else
+                        fn18(arg2, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, -humanoid4.WalkSpeed), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, 1.5, v45.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, -v45.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, 1.5, v45.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(-1.5707963267948966, 0, 0))
+                        task.wait()
+                        fn18(arg2, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                    end
+
+                    task.wait()
+
+                    if arg2.Velocity.Magnitude > 500 or arg2.Parent ~= arg1.Character or arg1.Parent ~= game.Players or not arg1.Character == character4 or humanoid4.Sit or humanoid2.Health <= 0 or tick() > now + 2 then
+                        break
+                    end
+                end
+            end
+
+            workspace.FallenPartsDestroyHeight = 0 / 0
+            local epixVel = Instance.new("BodyVelocity")
+            epixVel.Name = "EpixVel"
+            epixVel.Parent = rootPart
+            local _ = Vector3.new
+            epixVel.Velocity = Vector3.new(900000000, 900000000, 900000000)
+            local _ = Vector3.new
+            epixVel.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+            humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+
+            if v45 and cameraSubject then
+                if (v45.CFrame.p - cameraSubject.CFrame.p).Magnitude > 5 then
+                    fn19(cameraSubject)
+                else
+                    fn19(v45)
+                end
+            elseif v45 and not cameraSubject then
+                fn19(v45)
+            elseif v45 or not cameraSubject then
+                local v46 = not v45
+
+                if v45 then
+                    accessory2 = v46
+                else
+                    v46 = not cameraSubject
+
+                    if cameraSubject then
+                        accessory2 = v46
+                    end
+                end
+
+                if not (accessory2 and cameraSubject2) then
+                    return fn16("Error Occurred", "Target is missing everything", 5)
+                end
+
+                fn19(cameraSubject2)
+            else
+                fn19(cameraSubject)
+            end
+
+            epixVel:Destroy()
+            humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+            workspace.CurrentCamera.CameraSubject = humanoid2
+
+            repeat
+                rootPart.CFrame = getgenv().OldPos * CFrame.new(0, 0.5, 0)
+                character3:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, 0.5, 0))
+                humanoid2:ChangeState("GettingUp")
+
+                table.foreach(character3:GetChildren(), function(arg2, arg3)
+                    if arg3:IsA("BasePart") then
+                        local vector3 = Vector3.new()
+                        local vector32 = Vector3.new()
+
+                        arg3.Velocity = vector3
+                        arg3.RotVelocity = vector32
+                    end
+                end)
+
+                task.wait()
+            until (rootPart.Position - getgenv().OldPos.p).Magnitude < 25
+
+            workspace.FallenPartsDestroyHeight = getgenv().FPDH
+        end
+
+        if enableFling then
+            spawn(function()
+                while getgenv().EnableFling do
+                    task.wait(0.1)
+                    local playernamedied = v3.playernamedied
+                    if playernamedied and playernamedied ~= "" then
+                        local v47 = fn15(playernamedied)
+                        if v47 and v47 ~= game.Players.LocalPlayer then
+                            fn17(v47)
+                        end
+                    end
+                end
+            end)
+        elseif game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+            workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character.Humanoid
+        end
+    end)
+
+    v36:Toggle("\230\159\165\231\156\139\231\142\169\229\174\182\239\188\136\229\176\177\230\152\175\232\167\134\232\167\146\232\189\172\231\167\187\239\188\137", "Toggleflag", false, function(arg1)
+        if arg1 then
+            local v48 = game:GetService("Players"):FindFirstChild(v3.playernamedied)
+            if v48 and v48.Character and v48.Character:FindFirstChild("Humanoid") then
+                local currentCamera3 = game:GetService("Workspace").CurrentCamera
+                local character3 = v48.Character
+
+                currentCamera3.CameraSubject = character3.Humanoid
+            end
+        elseif localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid") then
+            local currentCamera3 = game:GetService("Workspace").CurrentCamera
+            local character3 = localPlayer.Character
+
+            currentCamera3.CameraSubject = character3.Humanoid
+        end
+    end)
+
+    local v49 = v35:section("\228\188\160\233\128\129\231\148\169\233\163\158\230\137\128\230\156\137\228\186\186", true)
+
+    v49:Toggle("\229\190\170\231\142\175\228\188\160\233\128\129\229\136\176\230\137\128\230\156\137\231\142\169\229\174\182\230\151\129\232\190\185", "wow", false, function(wow)
+        getgenv().wow = wow
+
+        if wow then
+            spawn(function()
+                local localPlayer6 = game.Players.LocalPlayer
+
+                while getgenv().wow do
+                    for _, player in pairs(game:GetService("Players"):GetPlayers()) do
+                        if not getgenv().wow then
+                            break
+                        end
+
+                        if player ~= localPlayer6 and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                            local humanoidRootPart3 = player.Character.HumanoidRootPart
+                            local humanoidRootPart4 = localPlayer6.Character.HumanoidRootPart
+
+                            for _ = 1, 3 do
+                                if not getgenv().wow then
+                                    break
+                                end
+
+                                humanoidRootPart4.CFrame = humanoidRootPart3.CFrame * CFrame.new(0, 0, -1.5)
+                                task.wait(0.05)
+                                local _ = Vector3.new
+                                humanoidRootPart4.CFrame = humanoidRootPart3.CFrame + Vector3.new(0, 0, 1.5)
+                                task.wait(0.05)
+                            end
+
+                            task.wait(0.2)
+                        end
+                    end
+
+                    task.wait(0.1)
+                end
+            end)
+        end
+    end)
+
+    getgenv().IsFlingAllEnabled = false
+    getgenv().FlingAllThread = nil
+
+    v49:Toggle("\229\190\170\231\142\175\231\148\169\233\163\158\230\137\128\230\156\137\228\186\186(\228\184\141\232\166\129\229\164\154\230\172\161\230\140\137\229\138\168\229\188\128\229\133\179\239\188\140\229\129\156\230\173\162\230\137\167\232\161\140\233\156\128\231\173\137\230\137\167\232\161\140\228\184\128\232\189\174\229\174\140\230\175\149)", "IJ", false, function(isFlingAllEnabled)
+        getgenv().IsFlingAllEnabled = isFlingAllEnabled
+
+        if getgenv().FlingAllThread then
+            task.cancel(getgenv().FlingAllThread)
+            getgenv().FlingAllThread = nil
+        end
+
+        if isFlingAllEnabled then
+            getgenv().FlingAllThread = spawn(function()
+                local localPlayer6 = game.Players.LocalPlayer
+                getgenv().FPDH = workspace.FallenPartsDestroyHeight
+
+                local function fn20(title, text, duration)
+                    pcall(function()
+                        game:GetService("StarterGui"):SetCore("SendNotification", {Title = title, Text = text, Duration = duration})
+                    end)
+                end
+
+                local function fn21(player)
+                    local character3 = localPlayer6.Character
+                    local v50 = false
+                    local humanoid, rootPart, humanoid2
+
+                    if character3 then
+                        humanoid = character3:FindFirstChildOfClass("Humanoid")
+                        if humanoid then
+                            rootPart = humanoid.RootPart
+                            humanoid2 = humanoid
+                        else
+                            v50 = true
+                        end
+                    else
+                        humanoid = character3
+                        v50 = true
+                    end
+
+                    if v50 then
+                        rootPart = humanoid
+                        humanoid2 = humanoid
+                    end
+
+                    local character4 = player.Character
+                    local humanoid3, humanoid4
+
+                    if character4:FindFirstChildOfClass("Humanoid") then
+                        humanoid3 = character4:FindFirstChildOfClass("Humanoid")
+                        if humanoid3 then
+                            humanoid3, humanoid4 = humanoid3.RootPart, humanoid3
+                        else
+                            humanoid4 = humanoid3
+                        end
+                    else
+                        humanoid3 = nil
+                        humanoid4 = humanoid3
+                    end
+
+                    local v51 = if humanoid3 then humanoid4.RootPart else nil
+                    local cameraSubject = if character4:FindFirstChild("Head") then character4.Head else nil
+                    local accessory, accessory2
+
+                    if character4:FindFirstChildOfClass("Accessory") then
+                        accessory = character4:FindFirstChildOfClass("Accessory")
+                        if accessory then
+                            accessory, accessory2 = accessory:FindFirstChild("Handle"), accessory
+                        else
+                            accessory2 = accessory
+                        end
+                    else
+                        accessory = nil
+                        accessory2 = accessory
+                    end
+
+                    local cameraSubject2 = if accessory then accessory2.Handle else nil
+
+                    if not (character3 and humanoid2 and rootPart) then
+                        return fn20("Error Occurred", "Random error", 5)
+                    end
+
+                    if rootPart.Velocity.Magnitude < 50 then
+                        getgenv().OldPos = rootPart.CFrame
+                    end
+
+                    if cameraSubject then
+                        workspace.CurrentCamera.CameraSubject = cameraSubject
+                    elseif cameraSubject2 then
+                        workspace.CurrentCamera.CameraSubject = cameraSubject2
+                    elseif humanoid4 and v51 then
+                        workspace.CurrentCamera.CameraSubject = humanoid4
+                    end
+
+                    if not character4:FindFirstChildWhichIsA("BasePart") then
+                        return
+                    end
+
+                    local function fn22(arg1, arg2, cFrame2)
+                        rootPart.CFrame = CFrame.new(arg1.Position) * arg2 * cFrame2
+                        character3:SetPrimaryPartCFrame(CFrame.new(arg1.Position) * arg2 * cFrame2)
+                        local _ = Vector3.new
+                        rootPart.Velocity = Vector3.new(90000000, 900000000, 90000000)
+                        local _ = Vector3.new
+                        rootPart.RotVelocity = Vector3.new(900000000, 900000000, 900000000)
+                    end
+
+                    local function fn23(arg1)
+                        local now = tick()
+                        local total = 0
+
+                        while humanoid4 do
+                            if arg1.Velocity.Magnitude < 50 then
+                                total += 100
+                                fn22(arg1, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection * arg1.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection * arg1.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(2.25, 1.5, -2.25) + humanoid4.MoveDirection * arg1.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(-2.25, -1.5, 2.25) + humanoid4.MoveDirection * arg1.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(total), 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, 1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0) + humanoid4.MoveDirection, CFrame.Angles(math.rad(total), 0, 0))
+                            else
+                                fn22(arg1, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, -humanoid4.WalkSpeed), CFrame.Angles(0, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, 1.5, humanoid4.WalkSpeed), CFrame.Angles(1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, 1.5, v51.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, -v51.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, 1.5, v51.Velocity.Magnitude / 1.25), CFrame.Angles(1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0), CFrame.Angles(1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0), CFrame.Angles(-1.5707963267948966, 0, 0))
+                                task.wait()
+                                fn22(arg1, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+                            end
+
+                            task.wait()
+
+                            if arg1.Velocity.Magnitude > 500 or arg1.Parent ~= player.Character or player.Parent ~= game.Players or not player.Character == character4 or humanoid4.Sit or humanoid2.Health <= 0 or tick() > now + 2 then
+                                break
+                            end
+                        end
+                    end
+
+                    workspace.FallenPartsDestroyHeight = 0 / 0
+                    local epixVel = Instance.new("BodyVelocity")
+                    epixVel.Name = "EpixVel"
+                    epixVel.Parent = rootPart
+                    local _ = Vector3.new
+                    epixVel.Velocity = Vector3.new(900000000, 900000000, 900000000)
+                    local _ = Vector3.new
+                    epixVel.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+                    humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+
+                    if v51 and cameraSubject then
+                        if (v51.CFrame.p - cameraSubject.CFrame.p).Magnitude > 5 then
+                            fn23(cameraSubject)
+                        else
+                            fn23(v51)
+                        end
+                    elseif v51 and not cameraSubject then
+                        fn23(v51)
+                    elseif v51 or not cameraSubject then
+                        if v51 or cameraSubject or not accessory2 or not cameraSubject2 then
+                            return fn20("Error Occurred", "Target is missing everything", 5)
+                        end
+
+                        fn23(cameraSubject2)
+                    else
+                        fn23(cameraSubject)
+                    end
+
+                    epixVel:Destroy()
+                    humanoid2:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+                    workspace.CurrentCamera.CameraSubject = humanoid2
+
+                    repeat
+                        rootPart.CFrame = getgenv().OldPos * CFrame.new(0, 0.5, 0)
+                        character3:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, 0.5, 0))
+                        humanoid2:ChangeState("GettingUp")
+
+                        table.foreach(character3:GetChildren(), function(arg1, arg2)
+                            if arg2:IsA("BasePart") then
+                                local vector3 = Vector3.new()
+                                local vector32 = Vector3.new()
+
+                                arg2.Velocity = vector3
+                                arg2.RotVelocity = vector32
+                            end
+                        end)
+
+                        task.wait()
+                    until (rootPart.Position - getgenv().OldPos.p).Magnitude < 25
+
+                    workspace.FallenPartsDestroyHeight = getgenv().FPDH
+                end
+
+                while getgenv().IsFlingAllEnabled do
+                    task.wait(0.5)
+
+                    for _, player in pairs(game.Players:GetPlayers()) do
+                        if not getgenv().IsFlingAllEnabled then
+                            break
+                        end
+
+                        if player ~= localPlayer6 and player.Character and player.Character:FindFirstChildOfClass("Humanoid") then
+                            fn21(player)
+                            task.wait(0.1)
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+
+    local v52 = v5:Tab("\227\128\142\230\160\135\231\130\185\228\188\160\233\128\129\227\128\143", "109164386794326"):section("\230\160\135\231\130\185\228\188\160\233\128\129\229\138\159\232\131\189", true)
+    local Players2 = game:GetService("Players")
+    local TweenService2 = game:GetService("TweenService")
+    local RunService3 = game:GetService("RunService")
+    local localPlayer6 = Players2.LocalPlayer
+    local list = {}
+    local list2 = {}
+
+    function wowCreateMarker(cFrame2, text)
+        local billboardGui = Instance.new("BillboardGui")
+        billboardGui.Name = "PositionMarker_" .. text
+        billboardGui.AlwaysOnTop = true
+        billboardGui.Size = UDim2.new(0, 100, 0, 30)
+        local _ = Vector3.new
+        billboardGui.StudsOffset = Vector3.new(0, 3, 0)
+        local part = Instance.new("Part")
+        part.Name = "MarkerPart_" .. text
+        part.Anchored = true
+        part.CanCollide = false
+        part.Transparency = 1
+        local _ = Vector3.new
+        part.Size = Vector3.new(1, 1, 1)
+        part.CFrame = cFrame2
+        part.Parent = workspace
+        billboardGui.Adornee = part
+        local billboardGuiLabel = Instance.new("TextLabel")
+        billboardGuiLabel.Size = UDim2.new(1, 0, 1, 0)
+        billboardGuiLabel.BackgroundTransparency = 1
+        billboardGuiLabel.Text = "\230\160\135\232\174\176\231\130\185 " .. text
+        billboardGuiLabel.TextColor3 = Color3.new(1, 1, 0)
+        billboardGuiLabel.Font = Enum.Font.GothamBold
+        billboardGuiLabel.TextSize = 14
+        billboardGuiLabel.Parent = billboardGui
+        billboardGui.Parent = localPlayer6.PlayerGui
+
+        return billboardGui
+    end
+
+    function wowShowTip(text)
+        local playerGui = localPlayer6:WaitForChild("PlayerGui")
+        local rainbowTip = playerGui:FindFirstChild("RainbowTip")
+        if rainbowTip then
+            rainbowTip:Destroy()
+        end
+
+        local rainbowTip2 = Instance.new("ScreenGui")
+        rainbowTip2.Name = "RainbowTip"
+        rainbowTip2.ResetOnSpawn = false
+        rainbowTip2.Parent = playerGui
+        local frame = Instance.new("Frame", rainbowTip2)
+        frame.Size = UDim2.new(0, 220, 0, 50)
+        frame.Position = UDim2.new(1, -20, 1, 10)
+        local _ = Vector2.new
+        frame.AnchorPoint = Vector2.new(1, 1)
+        frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+        frame.BorderSizePixel = 0
+        Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+        local uiStroke = Instance.new("UIStroke", frame)
+        uiStroke.Thickness = 2
+        local textLabel = Instance.new("TextLabel", frame)
+        textLabel.Size = UDim2.new(1, -10, 1, -10)
+        textLabel.Position = UDim2.new(0, 5, 0, 5)
+        textLabel.BackgroundTransparency = 1
+        textLabel.Text = text
+        textLabel.TextColor3 = Color3.new(1, 1, 1)
+        textLabel.Font = Enum.Font.GothamBold
+        textLabel.TextSize = 16
+
+        TweenService2:Create(frame, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = UDim2.new(1, -20, 1, -80),
+        }):Play()
+
+        local renderStepped = RunService3.RenderStepped
+        local v53 = 0
+
+        local connection = renderStepped:Connect(function(arg1)
+            v53 = (v53 + arg1 * 0.3) % 1
+            uiStroke.Color = Color3.fromHSV(v53, 1, 1)
+        end)
+
+        task.delay(1.2, function()
+            if connection then
+                connection:Disconnect()
+            end
+
+            TweenService2:Create(frame, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Position = UDim2.new(1, -20, 1, 10),
+            }):Play()
+
+            task.wait(0.3)
+            rainbowTip2:Destroy()
+        end)
+    end
+
+    local count = 1
+
+    function wowClearAll()
+        for _, item in ipairs(list2) do
+            if item.Adornee then
+                item.Adornee:Destroy()
+            end
+
+            item:Destroy()
+        end
+
+        for v54 in pairs(list) do
+            list[v54] = nil
+        end
+
+        for i = #list2, 1, -1 do
+            table.remove(list2, i)
+        end
+
+        count = 1
+    end
+
+    v52:Button("\229\174\154\228\189\141\229\157\144\230\160\135", function()
+        local character3 = localPlayer6.Character
+        if not character3 then
+            return
+        end
+
+        local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart3 then
+            return
+        end
+
+        list[count] = humanoidRootPart3.CFrame
+        local count2 = count
+        table.insert(list2, (wowCreateMarker(humanoidRootPart3.CFrame, count2)))
+
+        v52:Button("\228\188\160\233\128\129\232\135\179\230\160\135\232\174\176\231\130\185 " .. count2, function()
+            if list[count2] then
+                local character4 = localPlayer6.Character
+                if character4 then
+                    local humanoidRootPart4 = character4:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart4 then
+                        humanoidRootPart4.CFrame = list[count2]
+                        wowShowTip("\229\183\178\228\188\160\233\128\129\232\135\179\230\160\135\232\174\176\231\130\185 " .. count2)
+                    end
+                end
+            else
+                wowShowTip("\232\175\165\229\157\144\230\160\135\229\183\178\232\162\171\230\184\133\233\153\164")
+            end
+        end)
+
+        count += 1
+        wowShowTip("\229\174\154\228\189\141\229\157\144\230\160\135")
+    end)
+
+    local v55 = false
+    local v56 = false
+
+    v52:Button("\230\184\133\233\153\164\230\137\128\230\156\137\229\157\144\230\160\135", function()
+        v55 = false
+        v56 = false
+        wowClearAll()
+        wowShowTip("\230\184\133\233\153\164\230\137\128\230\156\137\229\157\144\230\160\135")
+    end)
+
+    v52:Button("\228\188\160\233\128\129\229\136\176\230\160\135\231\130\185\228\189\141\231\189\174", function()
+        local character3 = localPlayer6.Character
+        if not character3 then
+            return
+        end
+
+        local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+        if humanoidRootPart3 then
+            for _, item in pairs(list) do
+                humanoidRootPart3.CFrame = item
+                task.wait(0.4)
+            end
+        end
+    end)
+
+    local v57 = 0.2
+
+    v52:Toggle("\229\190\170\231\142\175\232\189\174\230\181\129\228\188\160\233\128\129\230\160\135\231\130\185", "LoopTPFlag", false, function(arg1)
+        v55 = arg1
+
+        if arg1 then
+            task.spawn(function()
+                while v55 do
+                    local v58, v59, v60 = pairs(list)
+                    if v58(v59, v60) == nil then
+                        task.wait(0.5)
+                    else
+                        local character3 = localPlayer6.Character
+                        if character3 then
+                            local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+                            if humanoidRootPart3 then
+                                for _, item in pairs(list) do
+                                    if not v55 then
+                                        break
+                                    end
+
+                                    humanoidRootPart3.CFrame = item
+                                    task.wait(v57)
+                                end
+                            end
+                        end
+
+                        task.wait(0.1)
+                    end
+                end
+            end)
+        end
+    end)
+
+    v52:Slider("\229\190\170\231\142\175\228\188\160\233\128\129\233\128\159\229\186\166\232\176\131\232\138\130", "TPIntervalSlider", 10, 1, 20, false, function(arg1)
+        local v61 = if arg1 <= 10 then 2 - (arg1 - 1) * 0.2 else 0.2 - (arg1 - 10) * 0.019
+        if v61 < 0.01 then
+            v61 = 0.01
+        end
+
+        if v61 > 2 then
+            v61 = 2
+        end
+
+        v57 = v61
+    end)
+
+    v52:Toggle("\229\190\170\231\142\175\232\181\176\229\136\176\230\160\135\231\130\185\229\164\132(\228\187\142\230\160\135\231\130\1851\229\188\128\229\167\139\232\181\176 \232\181\176\229\136\176\230\156\128\229\144\142\228\184\128\228\184\170\230\160\135\231\130\185\229\164\132 \232\191\148\229\155\158\230\160\135\231\130\1851)", "LoopWalkFlag", false, function(arg1)
+        v56 = arg1
+
+        if arg1 then
+            task.spawn(function()
+                while v56 do
+                    local list3 = {}
+
+                    for v62 in pairs(list) do
+                        table.insert(list3, v62)
+                    end
+
+                    table.sort(list3)
+
+                    if #list3 == 0 then
+                        task.wait(0.5)
+                    else
+                        local character3 = localPlayer6.Character
+                        if character3 then
+                            local humanoid = character3:FindFirstChildOfClass("Humanoid")
+                            if humanoid then
+                                for i = 1, #list3 do
+                                    if not v56 then
+                                        break
+                                    end
+
+                                    local position = list[list3[i]].Position
+                                    humanoid:MoveTo(position)
+                                    local moveToFinished = humanoid.MoveToFinished
+                                    local v63 = false
+
+                                    local connection = moveToFinished:Connect(function()
+                                        v63 = true
+                                    end)
+
+                                    while not v63 and v56 do
+                                        task.wait(0.1)
+
+                                        if not character3:FindFirstChild("HumanoidRootPart") or (character3.HumanoidRootPart.Position - position).Magnitude < 3 then
+                                            v63 = true
+                                        end
+                                    end
+
+                                    if connection then
+                                        connection:Disconnect()
+                                    end
+
+                                    task.wait(0.2)
+                                end
+                            end
+                        end
+
+                        task.wait(0.3)
+                    end
+                end
+            end)
+        end
+    end)
+
+    local v64 = v5:Tab("\227\128\142\232\140\131\229\155\180\230\139\190\229\143\150\228\186\164\228\186\146\227\128\143", "98816106928970")
+    local v65 = v64:section("\232\140\131\229\155\180\232\167\166\231\162\176", true)
+    local localPlayer7 = game:GetService("Players").LocalPlayer
+
+    v65:Button("\228\184\128\233\148\174\232\142\183\229\143\150\230\137\128\230\156\137\229\143\175\232\167\166\231\162\176\231\137\169\229\147\129", function()
+        local character3 = localPlayer7.Character
+        if not character3 then
+            return
+        end
+
+        local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart3 then
+            return
+        end
+
+        local runtime = workspace:FindFirstChild("Runtime")
+        for _, descendant in ipairs((if runtime then runtime:FindFirstChild("LootPoints") or workspace else workspace):GetDescendants()) do
+            if descendant:IsA("TouchInterest") or descendant:IsA("TouchTransmitter") then
+                local parent = descendant.Parent
+                if parent and parent:IsA("BasePart") then
+                    pcall(function()
+                        firetouchinterest(parent, humanoidRootPart3, 0)
+                        firetouchinterest(parent, humanoidRootPart3, 1)
+                    end)
+                end
+            end
+        end
+    end)
+
+    local localPlayer8 = game:GetService("Players").LocalPlayer
+    local v66 = 20
+
+    v65:Slider("\232\176\131\230\149\180\232\167\166\231\162\176\232\140\131\229\155\180\226\134\146", "wow_range", v66, 1, 500, false, function(arg1)
+        v66 = arg1
+    end)
+
+    v65:Button("\232\142\183\229\143\150\228\186\186\231\137\169\229\143\175\232\167\166\231\162\176\231\137\169\229\147\129(\228\184\138\230\150\185\232\176\131\232\138\130\232\142\183\229\143\150\232\140\131\229\155\180)", function()
+        local character3 = localPlayer8.Character
+        if not character3 then
+            return
+        end
+
+        local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart3 then
+            return
+        end
+
+        for _, descendant in ipairs(workspace:GetDescendants()) do
+            if descendant:IsA("TouchInterest") or descendant:IsA("TouchTransmitter") then
+                local parent = descendant.Parent
+                if parent and parent:IsA("BasePart") and (parent.Position - humanoidRootPart3.Position).Magnitude <= v66 then
+                    firetouchinterest(parent, humanoidRootPart3, 0)
+                    firetouchinterest(parent, humanoidRootPart3, 1)
+                end
+            end
+        end
+    end)
+
+    local v67 = v64:section("\232\140\131\229\155\180\228\186\164\228\186\146", true)
+    local localPlayer9 = game:GetService("Players").LocalPlayer
+
+    v67:Button("\228\184\128\233\148\174\232\142\183\229\143\150\230\137\128\230\156\137\229\143\175\228\186\164\228\186\146\231\137\169\229\147\129", function()
+        if localPlayer9.Character then
+            local runtime = workspace:FindFirstChild("Runtime")
+            for _, descendant in ipairs((if runtime then runtime:FindFirstChild("LootPoints") or workspace else workspace):GetDescendants()) do
+                if descendant:IsA("ProximityPrompt") then
+                    pcall(function()
+                        fireproximityprompt(descendant)
+                    end)
+                end
+            end
+        end
+    end)
+
+    local localPlayer10 = game:GetService("Players").LocalPlayer
+    local v68 = 20
+
+    v67:Slider("\232\176\131\230\149\180\228\186\164\228\186\146\232\140\131\229\155\180\226\134\146", "touch_range", v68, 1, 500, false, function(arg1)
+        v68 = arg1
+    end)
+
+    v67:Button("\232\142\183\229\143\150\228\186\186\231\137\169\229\143\175\228\186\164\228\186\146\231\137\169\229\147\129(\228\184\138\230\150\185\232\176\131\232\138\130\232\142\183\229\143\150\232\140\131\229\155\180)", function()
+        local character3 = localPlayer10.Character
+        if not character3 then
+            return
+        end
+
+        local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart3 then
+            return
+        end
+
+        for _, descendant in ipairs(workspace:GetDescendants()) do
+            if descendant:IsA("ProximityPrompt") then
+                local parent = descendant.Parent
+                if parent and parent:IsA("BasePart") and (parent.Position - humanoidRootPart3.Position).Magnitude <= v68 then
+                    fireproximityprompt(descendant)
+                end
+            end
+        end
+    end)
+
+    local v69 = v5:Tab("\227\128\142\232\135\170\231\158\132\228\184\142\229\173\144\232\191\189\227\128\143", "75604298955050"):section("\230\179\168\239\188\154\229\173\144\232\191\189\228\187\133\233\131\168\229\136\134\230\156\141\229\138\161\229\153\168\229\143\175\231\148\168", true)
+    local Players3 = game:GetService("Players")
+    local RunService4 = game:GetService("RunService")
+    local UserInputService2 = game:GetService("UserInputService")
+    local Workspace = game:GetService("Workspace")
+    local color35 = Color3.fromRGB(0, 255, 0)
+    local drawing
+    local visible = false
+    local radius = 100
+
+    local function getNames()
+        local names = {}
+
+        for _, player in ipairs(Players3:GetPlayers()) do
+            if player ~= Players3.LocalPlayer then
+                table.insert(names, player.Name)
+            end
+        end
+
+        return names
+    end
+
+    local function fn24(arg1)
+        if arg1 then
+            local position = Workspace.CurrentCamera.CFrame.Position
+            local unit = (arg1.Position - position).Unit
+            local raycastParams = RaycastParams.new()
+
+            raycastParams.FilterDescendantsInstances = {
+                Players3.LocalPlayer.Character,
+            }
+
+            raycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+            raycastParams.IgnoreWater = true
+            local raycastResult = Workspace:Raycast(position, unit * 1000, raycastParams)
+
+            if raycastResult and raycastResult.Instance:IsDescendantOf(arg1.Parent) then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    local v70 = true
+    local name = "Head"
+    local v71 = true
+
+    local function getPlayer()
+        local currentCamera3 = Workspace.CurrentCamera
+        local vector22 = Vector2.new(currentCamera3.ViewportSize.X / 2, currentCamera3.ViewportSize.Y / 2)
+        local huge = math.huge
+        local player
+
+        for _, player2 in pairs(Players3:GetPlayers()) do
+            if player2 == Players3.LocalPlayer or v70 and player2:IsFriendsWith(Players3.LocalPlayer.UserId) then
+                continue
+            end
+
+            local character3 = player2.Character
+            if not character3 then
+                continue
+            end
+
+            local humanoid = character3:FindFirstChild("Humanoid")
+            local v72 = character3:FindFirstChild(name)
+            if not humanoid or not v72 or humanoid.Health <= 0 or v71 and not fn24(v72) then
+                continue
+            end
+
+            local v73, v74 = currentCamera3:WorldToViewportPoint(v72.Position)
+            if v74 then
+                local magnitude = (vector22 - Vector2.new(v73.X, v73.Y)).Magnitude
+                if magnitude <= radius and magnitude < huge then
+                    huge = magnitude
+                    player = player2
+                end
+            end
+        end
+
+        return player
+    end
+
+    local v75 = false
+    local name2
+    local v76 = 5
+    local v77 = 10
+
+    local function fn25()
+        local player, v78, player2
+
+        if v75 and name2 then
+            player = Players3:FindFirstChild(name2)
+            if player and player.Character then
+                local humanoid = player.Character:FindFirstChild("Humanoid")
+                v78 = player.Character:FindFirstChild(name)
+
+                if humanoid then
+                    humanoid = humanoid.Health > 0 and v78
+                end
+
+                if not humanoid then
+                    player = nil
+                    player2 = player
+                elseif player then
+                    player, player2 = v78, player
+                else
+                    player2 = player
+                end
+            else
+                v78 = nil
+                player = nil
+                player2 = player
+            end
+        else
+            player = getPlayer()
+            if player and player.Character then
+                local humanoid = player.Character:FindFirstChild("Humanoid")
+                v78 = player.Character:FindFirstChild(name)
+
+                if humanoid then
+                    humanoid = humanoid.Health > 0 and v78
+                end
+
+                if not humanoid then
+                    player = nil
+                    player2 = player
+                elseif player then
+                    player, player2 = v78, player
+                else
+                    player2 = player
+                end
+            else
+                v78 = nil
+                player = nil
+                player2 = player
+            end
+        end
+
+        if not player then
+            return
+        end
+
+        local currentCamera3 = Workspace.CurrentCamera
+        local humanoid = player2.Character:FindFirstChild("Humanoid")
+        local position = v78.Position
+
+        if humanoid and v76 > 0 then
+            position = v78.Position + humanoid.MoveDirection * v76
+        end
+
+        local unit = (position - currentCamera3.CFrame.Position).Unit
+        local lookVector = currentCamera3.CFrame.LookVector
+        if math.acos(lookVector:Dot(unit)) > 0.01 then
+            local v79 = lookVector:Lerp(unit, math.clamp(1 / v77, 0.01, 1))
+            currentCamera3.CFrame = CFrame.new(currentCamera3.CFrame.Position, currentCamera3.CFrame.Position + v79)
+        end
+    end
+
+    local connection
+    local v80 = false
+
+    local function fn26()
+        if connection then
+            connection:Disconnect()
+            connection = nil
+        end
+
+        if v80 then
+            connection = RunService4.RenderStepped:Connect(function()
+                if not visible then
+                    return
+                end
+
+                local player = getPlayer()
+                if player and player.Character then
+                    local v81 = player.Character:FindFirstChild(name)
+                    if v81 then
+                        local v82 = Workspace.CurrentCamera:WorldToViewportPoint(v81.Position)
+
+                        if UserInputService2.MouseBehavior == Enum.MouseBehavior.Default then
+                            local mouse = Players3.LocalPlayer:GetMouse()
+
+                            pcall(function()
+                                mouse.X = v82.X
+                                mouse.Y = v82.Y
+                            end)
+                        end
+                    end
+                end
+            end)
+        end
+    end
+
+    ;(function()
+        if drawing then
+            drawing:Remove()
+            drawing = nil
+        end
+
+        drawing = Drawing.new("Circle")
+        drawing.Visible = visible
+        drawing.Thickness = 2
+        drawing.Color = color35
+        drawing.Filled = false
+        drawing.Radius = radius
+        local currentCamera3 = Workspace.CurrentCamera
+
+        if currentCamera3 then
+            local viewportSize = currentCamera3.ViewportSize
+            drawing.Position = Vector2.new(viewportSize.X / 2, viewportSize.Y / 2)
+        end
+    end)()
+
+    local v83 = false
+    local v84
+
+    local function fn27()
+        local localPlayer11 = Players3.LocalPlayer
+        local currentCamera3 = workspace.CurrentCamera
+        local worldToScreenPoint = currentCamera3.WorldToScreenPoint
+        local getPlayers = Players3.GetPlayers
+        local findFirstChild = game.FindFirstChild
+
+        local function fn28(position)
+            local v85, v86 = worldToScreenPoint(currentCamera3, position)
+            return Vector2.new(v85.X, v85.Y), v86
+        end
+
+        local function getVector22()
+            local mouse = localPlayer11:GetMouse()
+            return Vector2.new(mouse.X, mouse.Y)
+        end
+
+        local function fn29()
+            local players, v87 = getPlayers(Players3)
+            local huge = math.huge
+            local v88
+
+            for _, value in next, players, v87 do
+                if value == localPlayer11 then
+                    continue
+                end
+
+                local character3 = value.Character
+                local v89 = character3 and findFirstChild(character3, "Head")
+
+                if character3 then
+                    character3 = findFirstChild(character3, "Humanoid")
+                end
+
+                if v89 and character3 and character3.Health > 0 then
+                    local v90, v91 = fn28(v89.Position)
+                    if v91 then
+                        local magnitude = (getVector22() - v90).Magnitude
+                        if magnitude <= huge then
+                            huge = magnitude
+                            v88 = v89
+                        end
+                    end
+                end
+            end
+
+            return v88, huge
+        end
+
+        v84 = hookmetamethod(game, "__namecall", function(...)
+            local v92 = getnamecallmethod()
+            local v93 = {...}
+            if v83 and v93[1] == workspace and v92 == "Raycast" then
+                local instance = fn29()
+                if instance then
+                    return {
+                        Instance = instance,
+                        Position = instance.Position,
+                        Normal = (instance.Position - v93[2]).Unit,
+                        Material = Enum.Material.Plastic,
+                    }
+                end
+            end
+
+            return v84(...)
+        end)
+    end
+
+    v69:Toggle("\229\173\144\232\191\189(\229\173\144\229\188\185\232\191\189\232\184\170)", "sub_chase", false, function(arg1)
+        v83 = arg1
+
+        if arg1 then
+            if not v84 then
+                fn27()
+            end
+        elseif v84 then
+            pcall(function()
+                if hookmetamethod then
+                    hookmetamethod(game, "__namecall", v84)
+                end
+            end)
+
+            v84 = nil
+        end
+    end)
+
+    local names = getNames()
+    local connection2
+
+    v69:Toggle("\229\144\175\231\148\168\232\135\170\231\158\132", "aim_enable", false, function(visible2)
+        visible = visible2
+
+        if drawing then
+            drawing.Visible = visible2
+        end
+
+        if visible2 then
+            if connection2 then
+                connection2:Disconnect()
+            end
+
+            connection2 = RunService4.RenderStepped:Connect(function()
+                if not visible then
+                    return
+                end
+
+                if drawing then
+                    local currentCamera3 = Workspace.CurrentCamera
+                    if currentCamera3 then
+                        local viewportSize = currentCamera3.ViewportSize
+                        drawing.Position = Vector2.new(viewportSize.X / 2, viewportSize.Y / 2)
+                        drawing.Radius = radius
+                        drawing.Color = color35
+                    end
+                end
+
+                fn25()
+            end)
+
+            fn26()
+        else
+            if connection2 then
+                connection2:Disconnect()
+                connection2 = nil
+            end
+
+            if connection then
+                connection:Disconnect()
+                connection = nil
+            end
+
+            name2 = nil
+        end
+    end)
+
+    v69:Slider("FOV\229\156\136", "fov_circle", 100, 50, 500, false, function(radius2)
+        radius = radius2
+
+        if drawing then
+            drawing.Radius = radius2
+        end
+    end)
+
+    v69:Slider("\232\135\170\231\158\132\229\185\179\230\187\145\229\186\166(\229\134\179\229\174\154\232\135\170\231\158\132\231\158\132\229\135\134\229\191\171\230\133\162)", "aim_smooth", 10, 1, 50, false, function(arg1)
+        v77 = arg1
+    end)
+
+    v69:Slider("\233\162\132\229\136\164\232\183\157\231\166\187", "aim_predict", 5, 0, 20, false, function(arg1)
+        v76 = arg1
+    end)
+
+    v69:Dropdown("\231\158\132\229\135\134\233\131\168\228\189\141(\229\166\130\230\158\156\230\178\161\230\156\137\228\189\156\231\148\168\229\176\177\233\128\137\228\184\128\228\184\170)", "aim_part", {"\229\164\180\233\131\168", "\232\186\171\228\189\147"}, function(arg1)
+        name = ({["\229\164\180\233\131\168"] = "Head", ["\232\186\171\228\189\147"] = "HumanoidRootPart"})[arg1]
+    end):SetOptions({"\229\164\180\233\131\168", "\232\186\171\228\189\147"})
+
+    v69:Toggle("\229\165\189\229\143\139\230\163\128\230\181\139(\228\184\141\231\158\132\229\165\189\229\143\139)", "friend_check", true, function(arg1)
+        v70 = arg1
+    end)
+
+    v69:Toggle("\229\162\153\229\163\129\230\163\128\230\181\139(\228\184\141\230\163\128\230\181\139\229\162\153\229\163\129\229\144\142\233\157\162\231\154\132\228\186\186)", "visible_check", true, function(arg1)
+        v71 = arg1
+    end)
+
+    v69:Toggle("\233\157\153\233\187\152\232\135\170\231\158\132(\228\184\187\232\166\129\233\152\178\228\189\156\229\188\138\239\188\140\228\184\128\232\136\172\228\184\141\231\148\168\229\188\128)", "silent_aim", false, function(arg1)
+        v80 = arg1
+        fn26()
+    end)
+
+    local v94 = v69:Dropdown("\233\128\137\230\139\169\231\142\169\229\174\182", "select_player", names, function(arg1)
+        name2 = arg1
+    end)
+
+    v94:SetOptions(names)
+
+    Players3.PlayerAdded:Connect(function(player)
+        table.insert(names, player.Name)
+
+        if v94 then
+            v94:SetOptions(names)
+        end
+    end)
+
+    Players3.PlayerRemoving:Connect(function(player)
+        local v95 = table.find(names, player.Name)
+        if v95 then
+            table.remove(names, v95)
+        end
+
+        if v94 then
+            v94:SetOptions(names)
+        end
+    end)
+
+    v69:Toggle("\233\148\129\229\174\154\232\135\170\231\158\132(\231\158\132\229\135\134\230\140\135\229\174\154\231\142\169\229\174\182)", "target_aim", false, function(arg1)
+        v75 = arg1
+        name2 = nil
+
+        if v94 then
+            v94:SetOptions(getNames())
+        end
+    end)
+
+    local v96 = v69:Label("\232\135\170\231\158\132\231\138\182\230\128\129: \230\156\170\229\144\175\231\148\168")
+    v96.TextColor3 = Color3.fromRGB(131, 136, 158)
+    v96.TextSize = 14
+    local text = "\232\135\170\231\158\132\231\138\182\230\128\129: \230\156\170\229\144\175\231\148\168"
+
+    spawn(function()
+        while task.wait(1) do
+            if not visible then
+                text = "\232\135\170\231\158\132\231\138\182\230\128\129: \230\156\170\229\144\175\231\148\168"
+            elseif v75 and name2 then
+                text = "\232\135\170\231\158\132\231\138\182\230\128\129: \233\148\129\229\174\154\231\155\174\230\160\135 - " .. name2
+            else
+                text = "\232\135\170\231\158\132\231\138\182\230\128\129: \232\135\170\229\138\168\231\158\132\229\135\134\228\184\173"
+            end
+
+            v96.Text = text
+        end
+    end)
+
+    local v97 = v5:Tab("\227\128\142\233\187\145\230\180\158\227\128\143", "109164386794326"):section("\230\144\172\232\191\144", true)
+
+    v97:Button("\230\153\174\233\128\154\233\187\145\230\180\158(E\233\148\174\230\142\167\229\136\182)", function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/Sx6PY4gV"))()
+    end)
+
+    v97:Button("\230\153\174\233\128\154\233\187\145\230\180\158(\231\172\1722\231\167\141)(\231\130\185\229\135\187\229\141\179\232\183\159\233\154\143)", function()
+        loadstring(game:HttpGet("https://pastefy.app/BbXuvVkK/raw", true))()
+    end)
+
+    v97:Button("\233\171\152\231\186\167\233\187\145\230\180\158(\229\144\184\229\138\155\232\182\133\229\188\186E\233\148\174\230\142\167\229\136\182)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/xiaopi77/xiaopi77/refs/heads/main/blackhole.lua"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1721\231\167\141)", function()
+        loadstring(game:HttpGet("https://pastefy.app/J21lpKbj/raw"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1722\231\167\141\232\166\129\232\190\147\229\133\165\231\142\169\229\174\182\229\144\141\229\173\151)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/dingding123hhh/lililiugg/main/jm114514.lua"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1723\231\167\141)", function()
+        loadstring(game:HttpGet("https://pastefy.app/EwpVHMPg/raw"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1724\231\167\141)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/BingusWR/BLACKHOLDSCRIPT/refs/heads/main/BLACK%20HOLD%20SCRIPT"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1725\231\167\141)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/xiaopi77/xiaopi77/refs/heads/main/Blackholescript.lua"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1726\231\167\141)(\231\142\175\231\187\149V2)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/BOOSBS/666/refs/heads/main/656"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1727\231\167\141)(\228\188\160\233\128\129\229\158\139\233\187\145\230\180\158)(\229\136\171\228\186\186\231\156\139\228\184\141\232\167\129)", function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/U29jR1Cf"))()
+    end)
+
+    v97:Button("\233\187\145\230\180\158\232\132\154\230\156\172(\231\172\1728\231\167\141)(\231\142\175\231\187\149V3)", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/BOOSBS/199/refs/heads/main/V3"))()
+    end)
+
+    local v98 = v5:Tab("\227\128\142\230\156\141\229\138\161\229\153\168\232\132\154\230\156\172\227\128\143", "98816106928970"):section("\228\187\133\233\131\168\229\136\134ROB\230\156\172\228\186\186\229\136\182\228\189\156(\231\178\190\229\191\131\230\140\145\233\128\137\239\188\129)", true)
+    v98:Label("\226\173\149\239\184\143\229\136\135\232\174\176\226\173\149\239\184\143\230\159\144\228\186\155\230\156\141\229\138\161\229\153\168\232\132\154\230\156\172\233\156\128\232\166\129\232\191\155\229\133\165\230\184\184\230\136\143\230\137\141\229\143\175\230\152\190\231\164\186ui\229\188\128\229\133\179(\228\187\133\233\153\144\228\186\142\230\156\137\229\164\167\229\142\133\231\154\132\230\156\141\229\138\161\229\153\168)")
+
+    v98:Button("\227\128\138\229\155\189\228\186\186\231\148\181\230\162\175\227\128\139", function()
+        loadstring(game:HttpGet("https://pastefy.app/eCUUlx4W/raw"))()
+    end)
+
+    v98:Button("\227\128\138\231\187\136\230\158\129\230\136\152\229\156\186\227\128\139", function()
+        loadstring(game:HttpGet("https://pastefy.app/qunhKqEl/raw"))()
+    end)
+
+    v98:Button("8\228\184\170\231\144\131\230\177\160\231\187\143\229\133\184", function()
+        loadstring(game:HttpGet("https://pastefy.app/gR2WUm0k/raw"))()
+    end)
+
+    v98:Button("99\229\164\156", function()
+        loadstring(game:HttpGet("https://pastefy.app/8x8jVy5q/raw"))()
+    end)
+
+    v98:Button("+1 Potato Per Click", function()
+        loadstring(game:HttpGet("https://pastefy.app/jHShuV2w/raw"))()
+    end)
+
+    v98:Button("Blox Fruit", function()
+        loadstring(game:HttpGet("https://pastefy.app/cE1CuNwC/raw"))()
+    end)
+
+    v98:Button("chain", function()
+        loadstring(game:HttpGet("https://pastefy.app/k3lLc9Y0/raw"))()
+    end)
+
+    v98:Button("Dungeon Hunters", function()
+        loadstring(game:HttpGet("https://pastefy.app/efSV4pMc/raw"))()
+    end)
+
+    v98:Button("po\229\164\167po", function()
+        loadstring(game:HttpGet("https://pastefy.app/2HXfRvtq/raw"))()
+    end)
+
+    v98:Button("Ultra Showdown [Alpha]", function()
+        loadstring(game:HttpGet("https://pastefy.app/vDq2HF62/raw"))()
+    end)
+
+    v98:Button("BloxV13", function()
+        loadstring(game:HttpGet("https://raw.gitcode.com/ROB5201314/dzsc/raw/main/Blox loot.XGJ"))()
+    end)
+
+    v98:Button("\228\191\157\230\138\164\230\136\191\229\173\144\228\184\141\229\143\151\230\128\170\231\137\169\229\133\165\228\190\181", function()
+        loadstring(game:HttpGet("https://pastefy.app/lfsGr2Gt/raw"))()
+    end)
+
+    v98:Button("\233\164\144\229\142\133\229\164\167\228\186\1683", function()
+        loadstring(game:HttpGet("https://pastefy.app/Lrs56Q8d/raw"))()
+    end)
+
+    v98:Button("\232\182\133\233\171\152\233\128\159\232\183\145\232\128\133", function()
+        loadstring(game:HttpGet("https://pastefy.app/yEEgIs1r/raw"))()
+    end)
+
+    v98:Button("\232\182\133\231\156\159\229\174\158csgo", function()
+        loadstring(game:HttpGet("https://pastefy.app/H7QvZbrd/raw"))()
+    end)
+
+    v98:Button("\230\178\137\233\187\152\231\154\132\229\136\186\229\174\162", function()
+        loadstring(game:HttpGet("https://pastefy.app/WvQ2X9Ap/raw"))()
+    end)
+
+    v98:Button("\229\144\131\229\136\171\228\186\186\230\157\165\230\136\144\233\149\191", function()
+        loadstring(game:HttpGet("https://pastefy.app/UNho7C7q/raw"))()
+    end)
+
+    v98:Button("\229\136\128\229\136\131\231\144\131", function()
+        loadstring(game:HttpGet("https://pastefy.app/SrTbo5RW/raw"))()
+    end)
+
+    v98:Button("\233\146\147\233\177\188\230\168\161\230\139\159\229\153\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/dR9CHVPs/raw"))()
+    end)
+
+    v98:Button("\229\138\168\231\137\169\229\140\187\233\153\162", function()
+        loadstring(game:HttpGet("https://pastefy.app/i2DPWno2/raw"))()
+    end)
+
+    v98:Button("\231\138\175\231\189\170", function()
+        loadstring(game:HttpGet("https://pastefy.app/jtpr1Mgc/raw"))()
+    end)
+
+    v98:Button("\233\152\178\229\190\161", function()
+        loadstring(game:HttpGet("https://pastefy.app/tFXWWXzb/raw"))()
+    end)
+
+    v98:Button("\232\138\177\229\155\173\229\156\176\229\185\179\231\186\191", function()
+        loadstring(game:HttpGet("https://pastefy.app/gPSk0o4s/raw"))()
+    end)
+
+    v98:Button("\230\187\145\229\188\128\229\164\167\230\181\183", function()
+        loadstring(game:HttpGet("https://pastefy.app/ScntJmhk/raw"))()
+    end)
+
+    v98:Button("\230\187\145\231\159\179\229\164\180RNG", function()
+        loadstring(game:HttpGet("https://pastefy.app/JAZZfkV4/raw"))()
+    end)
+
+    v98:Button("\231\129\171\231\174\173\229\143\145\229\176\132\230\168\161\230\139\159\229\153\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/sHzbfKCD/raw"))()
+    end)
+
+    v98:Button("\231\129\171\231\144\131\232\174\173\231\187\131", function()
+        loadstring(game:HttpGet("https://pastefy.app/7HgyHMnU/raw"))()
+    end)
+
+    v98:Button("\230\158\129\233\128\159\228\188\160\229\165\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/utTMkgQe/raw"))()
+    end)
+
+    v98:Button("\233\155\134\232\163\133\231\174\177RNG", function()
+        loadstring(game:HttpGet("https://pastefy.app/sO4Ko8mm/raw"))()
+    end)
+
+    v98:Button("\231\155\145\231\139\177\230\179\181", function()
+        loadstring(game:HttpGet("https://pastefy.app/WShOvrFw/raw"))()
+    end)
+
+    v98:Button("\229\131\181\229\176\184\231\148\159\229\173\152\231\171\158\230\138\128\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/PYn6KTay/raw"))()
+    end)
+
+    v98:Button("\229\131\181\229\176\184\228\185\139\229\161\148", function()
+        loadstring(game:HttpGet("https://pastefy.app/Wi2f84Ca/raw"))()
+    end)
+
+    v98:Button("\230\136\146\231\189\145\231\152\190\228\184\173\229\191\131", function()
+        loadstring(game:HttpGet("https://pastefy.app/xGHE7EWS/raw"))()
+    end)
+
+    v98:Button("\228\184\190\233\135\141\230\168\161\230\139\159\229\153\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/QTeUq9I0/raw"))()
+    end)
+
+    v98:Button("\229\134\179\230\150\151\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/MRpyprG1/raw"))()
+    end)
+
+    v98:Button("\231\160\141\228\188\144\230\160\145\230\156\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/LS30JEFF/raw"))()
+    end)
+
+    v98:Button("\229\133\139\233\154\134\231\142\139\229\155\189\229\164\167\228\186\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/fR4qrMdt/raw"))()
+    end)
+
+    v98:Button("\231\159\191\228\186\149", function()
+        loadstring(game:HttpGet("https://pastefy.app/Md49dmBE/raw"))()
+    end)
+
+    v98:Button("\229\138\155\233\135\143\228\188\160\229\165\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/S7GMe806/raw"))()
+    end)
+
+    v98:Button("\230\175\143\230\173\165+1\230\153\186\229\149\134", function()
+        loadstring(game:HttpGet("https://pastefy.app/OfCgKxr3/raw"))()
+    end)
+
+    v98:Button("\232\191\183\228\189\160\229\184\157\229\155\189", function()
+        loadstring(game:HttpGet("https://pastefy.app/sKyi6Hdq/raw"))()
+    end)
+
+    v98:Button("\230\168\161\228\187\191\232\128\133", function()
+        loadstring(game:HttpGet("https://pastefy.app/WVCwCr6X/raw"))()
+    end)
+
+    v98:Button("\230\156\168\231\173\143101\229\164\169\231\148\159\229\173\152", function()
+        loadstring(game:HttpGet("https://pastefy.app/Hm4zw594/raw"))()
+    end)
+
+    v98:Button("\229\165\180\230\137\141\229\164\167\228\186\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/dz4hFQf6/raw"))()
+    end)
+
+    v98:Button("\229\185\179\230\187\145\229\136\135\231\137\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/ADDvDF0Z/raw"))()
+    end)
+
+    v98:Button("\231\160\180\229\157\143\232\128\133\232\176\156\229\155\1622", function()
+        loadstring(game:HttpGet("https://pastefy.app/Dr5qahWL/raw"))()
+    end)
+
+    v98:Button("\229\144\175\231\164\186\229\189\149", function()
+        loadstring(game:HttpGet("https://pastefy.app/M7YGp8zN/raw"))()
+    end)
+
+    v98:Button("\230\177\189\232\189\166\232\144\165\233\148\128\229\149\134\229\164\167\228\186\168", function()
+        loadstring(game:HttpGet("https://pastefy.app/DKVut4hJ/raw"))()
+    end)
+
+    v98:Button("\229\188\186\229\163\174\228\188\160\229\165\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/6TCozPef/raw"))()
+    end)
+
+    v98:Button("\229\191\141\232\128\133\228\188\160\229\165\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/WDHa8llX/raw"))()
+    end)
+
+    v98:Button("\233\178\168\233\177\188\229\146\172", function()
+        loadstring(game:HttpGet("https://pastefy.app/gZ8J7xAT/raw"))()
+    end)
+
+    v98:Button("\233\151\170\229\133\137", function()
+        loadstring(game:HttpGet("https://pastefy.app/UmtpmEi3/raw"))()
+    end)
+
+    v98:Button("\231\148\159\229\173\152\228\186\142\230\157\128\230\137\139", function()
+        loadstring(game:HttpGet("https://pastefy.app/baGsRsEU/raw"))()
+    end)
+
+    v98:Button("\230\137\139\230\158\170\231\171\158\230\138\128\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/XfcDufEY/raw"))()
+    end)
+
+    v98:Button("\230\176\180\230\137\139\231\162\142\231\137\135", function()
+        loadstring(game:HttpGet("https://pastefy.app/AQjzR2BI/raw"))()
+    end)
+
+    v98:Button("\230\146\149\229\146\172\228\185\139\229\164\156", function()
+        loadstring(game:HttpGet("https://pastefy.app/Mom7Ic9J/raw"))()
+    end)
+
+    v98:Button("\228\186\161\229\145\189\233\128\159\233\128\146", function()
+        loadstring(game:HttpGet("https://pastefy.app/oyN2H3sW/raw"))()
+    end)
+
+    v98:Button("\229\131\143\231\180\160\228\185\139\229\136\131", function()
+        loadstring(game:HttpGet("https://pastefy.app/Ztkk1GrI/raw"))()
+    end)
+
+    v98:Button("\232\161\128\232\137\178\229\156\176\229\184\166", function()
+        loadstring(game:HttpGet("https://pastefy.app/JV8YzSza/raw"))()
+    end)
+
+    v98:Button("\232\161\128\232\133\165\230\184\184\228\185\144\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/FcaDu1vr/raw"))()
+    end)
+
+    v98:Button("\232\161\128\229\128\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/f0899vFy/raw"))()
+    end)
+
+    v98:Button("\229\175\187\230\137\190\229\183\168\229\158\139\233\177\188", function()
+        loadstring(game:HttpGet("https://pastefy.app/9jvzzO0g/raw"))()
+    end)
+
+    v98:Button("\232\174\173\231\187\131\230\128\170\229\133\189\232\191\155\232\161\140\231\160\180\229\157\143", function()
+        loadstring(game:HttpGet("https://pastefy.app/b0jOaKFH/raw"))()
+    end)
+
+    v98:Button("\230\156\136\231\144\131\229\162\158\233\135\143", function()
+        loadstring(game:HttpGet("https://pastefy.app/CDfIzMDv/raw"))()
+    end)
+
+    v98:Button("\231\167\141\230\164\141\232\138\177\229\155\173", function()
+        loadstring(game:HttpGet("https://pastefy.app/NRTi5pfu/raw"))()
+    end)
+
+    v98:Button("\232\175\133\229\146\146\228\185\139\229\136\131", function()
+        loadstring(game:HttpGet("https://pastefy.app/8GgMUdI3/raw"))()
+    end)
+
+    v98:Button("\230\156\128\229\188\186\230\136\152\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/1ZEycK4m/raw"))()
+    end)
+
+    v98:Button("\231\191\187\231\147\182", function()
+        loadstring(game:HttpGet("https://pastefy.app/AaMGGRLH/raw"))()
+    end)
+
+    v98:Button("\232\143\156\233\184\159\231\171\158\230\138\128\229\156\186", function()
+        loadstring(game:HttpGet("https://pastefy.app/eqQJ25wZ/raw"))()
+    end)
+
+    v98:Button("\229\156\163\229\165\165\233\135\140", function()
+        loadstring(game:HttpGet("https://pastefy.app/Wot0aN3V/raw"))()
+    end)
+
+    v98:Button("\233\169\190\233\169\182\229\184\157\229\155\189", function()
+        loadstring(game:HttpGet("https://pastefy.app/ynf4fWmK/raw"))()
+    end)
+
+    local v99 = v5:Tab("\227\128\142\231\148\187\232\180\168\229\133\137\229\189\177\227\128\143", "75604298955050"):section("\230\148\185\229\143\152\230\184\184\230\136\143\231\148\187\232\180\168\229\133\137\229\189\177", true)
+
+    v99:Button("\229\133\137\229\189\177", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MZEEN2424/Graphics/main/Graphics.xml"))()
+    end)
+
+    v99:Button("RTX\233\171\152\228\187\191", function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/Bkf0BJb3"))()
+    end)
+
+    v99:Button("\232\182\133\233\171\152\231\148\187\232\180\168", function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/jHBfJYmS"))()
+    end)
+
+    v99:Button("\229\133\137\229\189\177v4", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MZEEN2424/Graphics/main/Graphics.xml"))()
+    end)
+
+    v99:Button("\229\133\137\229\189\177\230\181\133", function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/jHBfJYmS"))()
+    end)
+
+    v99:Button("\229\133\137\229\189\177\230\183\177", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MZEEN2424/Graphics/main/Graphics.xml"))()
+    end)
+
+    local v100 = v5:Tab("\227\128\142\229\133\179\228\186\142\233\128\143\232\167\134ESP\227\128\143", "109164386794326")
+    local v101 = v100:section("\226\134\144\226\134\144\226\134\144\231\130\185\229\135\187\230\150\135\228\187\182\229\164\185\229\155\190\230\160\135\230\152\190\231\164\186\229\138\159\232\131\189(\230\173\164\230\150\135\228\187\182\229\164\185\229\134\133\229\174\185\228\184\186<\231\142\169\229\174\182>\233\128\143\232\167\134ESP)", false)
+    local Players4 = game:GetService("Players")
+    local RunService5 = game:GetService("RunService")
+    local Workspace2 = game:GetService("Workspace")
+    local localPlayer11 = Players4.LocalPlayer
+    local v102 = {}
+    local currentCamera3 = Workspace2.CurrentCamera
+
+    local v103 = {
+        Enemy_Color = Color3.fromRGB(255, 60, 60),
+        Team_Color = Color3.fromRGB(60, 200, 255),
+        Box_Thickness = 1.5,
+        Max_Distance = 1000,
+    }
+
+    getgenv().New_ROB_MainESP_Enabled = false
+    getgenv().New_ROB_BoxESP_Enabled = false
+    getgenv().New_ROB_NameESP_Enabled = false
+    getgenv().New_ROB_HealthESP_Enabled = false
+    getgenv().New_ROB_DistanceESP_Enabled = false
+    getgenv().New_ROB_WeaponESP_Enabled = false
+    getgenv().New_ROB_TracerESP_Enabled = false
+    getgenv().New_ROB_ShowTeam_Enabled = false
+    getgenv().New_ROB_CountESP_Enabled = false
+    getgenv().New_ROB_ClickableESP_Enabled = false
+    getgenv().New_ROB_InteractableESP_Enabled = false
+    getgenv().New_ROB_PhysicalESP_Enabled = false
+    getgenv().New_ROB_NPCESP_Enabled = false
+    getgenv().New_ROB_ItemDistanceESP_Enabled = false
+
+    local function fn30(arg1)
+        if v102[arg1] then
+            for _, value in pairs(v102[arg1]) do
+                pcall(function()
+                    if value and value.Remove then
+                        value:Remove()
+                    end
+                end)
+            end
+
+            v102[arg1] = nil
+        end
+    end
+
+    local function fn31(arg1, arg2)
+        local success, result = pcall(function()
+            local drawing2 = Drawing.new(arg1)
+
+            for key, value in pairs(arg2) do
+                drawing2[key] = value
+            end
+
+            return drawing2
+        end)
+
+        if not (success and result) then
+            result = nil
+        end
+
+        return result
+    end
+
+    local function fn32(arg1)
+        if arg1 == localPlayer11 then
+            return true, v103.Team_Color
+        end
+
+        local Teams = game:GetService("Teams")
+        local team = localPlayer11.Team
+        local team2 = arg1.Team
+        local enemy_Color, enemy_Color2
+
+        if Teams and team and team2 and team == team2 then
+            local friendlyFire = Teams.FriendlyFire
+            enemy_Color = not friendlyFire
+
+            if friendlyFire then
+                enemy_Color2 = enemy_Color
+            else
+                enemy_Color, enemy_Color2 = v103.Team_Color, enemy_Color
+            end
+        else
+            enemy_Color = false
+            enemy_Color2 = enemy_Color
+        end
+
+        enemy_Color = enemy_Color or v103.Enemy_Color
+
+        return enemy_Color2, enemy_Color
+    end
+
+    local function fn33(arg1)
+        for _, child in ipairs(arg1:GetChildren()) do
+            if child:IsA("Tool") then
+                return child.Name
+            end
+        end
+
+        return "\230\151\160"
+    end
+
+    local v104 = {}
+    local v105 = {}
+    local v106 = {}
+    local v107 = {}
+    local v108 = {}
+    local v109 = {}
+    local playerGui = localPlayer11:WaitForChild("PlayerGui")
+    local new_ROB_PlayerCountUI = Instance.new("ScreenGui")
+
+    new_ROB_PlayerCountUI.Name = "New_ROB_PlayerCountUI"
+    new_ROB_PlayerCountUI.ResetOnSpawn = false
+    new_ROB_PlayerCountUI.IgnoreGuiInset = true
+    new_ROB_PlayerCountUI.Parent = playerGui
+    new_ROB_PlayerCountUI.Enabled = false
+    local new_ROB_PlayerCountUIFrame = Instance.new("Frame")
+    new_ROB_PlayerCountUIFrame.Size = UDim2.new(0.24, 0, 0.05, 0)
+    new_ROB_PlayerCountUIFrame.Position = UDim2.new(0.5, -new_ROB_PlayerCountUIFrame.AbsoluteSize.X / 2, 0.01, 0)
+    new_ROB_PlayerCountUIFrame.BackgroundColor3 = Color3.new(1, 1, 1)
+    new_ROB_PlayerCountUIFrame.BackgroundTransparency = 0.25
+    new_ROB_PlayerCountUIFrame.BorderSizePixel = 2
+    new_ROB_PlayerCountUIFrame.Parent = new_ROB_PlayerCountUI
+    local uiCorner = Instance.new("UICorner")
+    uiCorner.CornerRadius = UDim.new(0.5, 0)
+    uiCorner.Parent = new_ROB_PlayerCountUIFrame
+    local frameLabel = Instance.new("TextLabel")
+    frameLabel.Size = UDim2.new(0.3, 0, 1, 0)
+    frameLabel.Position = UDim2.new(0.05, 0, 0, 0)
+    frameLabel.BackgroundTransparency = 1
+    frameLabel.Text = "\231\156\159\228\186\186\239\188\154"
+    frameLabel.TextScaled = true
+    frameLabel.TextColor3 = Color3.new(0.8, 0, 0)
+    frameLabel.Font = Enum.Font.FredokaOne
+    frameLabel.Parent = new_ROB_PlayerCountUIFrame
+    local frameLabel2 = Instance.new("TextLabel")
+    frameLabel2.Size = UDim2.new(0.15, 0, 1, 0)
+    frameLabel2.Position = UDim2.new(0.35, 0, 0, 0)
+    frameLabel2.BackgroundTransparency = 1
+    frameLabel2.Text = "0"
+    frameLabel2.TextScaled = true
+    frameLabel2.TextColor3 = Color3.new(0.8, 0, 0)
+    frameLabel2.Font = Enum.Font.FredokaOne
+    frameLabel2.Parent = new_ROB_PlayerCountUIFrame
+    local frameLabel3 = Instance.new("TextLabel")
+    frameLabel3.Size = UDim2.new(0.3, 0, 1, 0)
+    frameLabel3.Position = UDim2.new(0.5, 0, 0, 0)
+    frameLabel3.BackgroundTransparency = 1
+    frameLabel3.Text = "\228\186\186\230\156\186\239\188\154"
+    frameLabel3.TextScaled = true
+    frameLabel3.TextColor3 = Color3.new(0, 0.8, 0)
+    frameLabel3.Font = Enum.Font.FredokaOne
+    frameLabel3.Parent = new_ROB_PlayerCountUIFrame
+    local frameLabel4 = Instance.new("TextLabel")
+    frameLabel4.Size = UDim2.new(0.15, 0, 1, 0)
+    frameLabel4.Position = UDim2.new(0.8, 0, 0, 0)
+    frameLabel4.BackgroundTransparency = 1
+    frameLabel4.Text = "0"
+    frameLabel4.TextScaled = true
+    frameLabel4.TextColor3 = Color3.new(0, 0.8, 0)
+    frameLabel4.Font = Enum.Font.FredokaOne
+    frameLabel4.Parent = new_ROB_PlayerCountUIFrame
+
+    local function setPosition()
+        new_ROB_PlayerCountUIFrame.Position = UDim2.new(0.5, -new_ROB_PlayerCountUIFrame.AbsoluteSize.X / 2, 0.01, 0)
+    end
+
+    new_ROB_PlayerCountUI:GetPropertyChangedSignal("AbsoluteSize"):Connect(setPosition)
+    setPosition()
+
+    local function onPlayerAdded2()
+        new_ROB_PlayerCountUI.Enabled = getgenv().New_ROB_MainESP_Enabled and getgenv().New_ROB_CountESP_Enabled
+
+        if not new_ROB_PlayerCountUI.Enabled then
+            return
+        end
+
+        local playersLength = #Players4:GetPlayers()
+        local count2 = 0
+
+        pcall(function()
+            for _, child in pairs(Workspace2:GetChildren()) do
+                local humanoid = child:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    humanoid = humanoid.Health > 0 and not Players4:GetPlayerFromCharacter(child)
+                end
+
+                if humanoid then
+                    count2 += 1
+                end
+            end
+        end)
+
+        frameLabel2.Text = tostring(playersLength)
+        frameLabel4.Text = tostring(count2)
+    end
+
+    local function fn34(arg1)
+        for i = 1, 4 do
+            arg1["New_BoxLine" .. i] = fn31("Line", {Thickness = v103.Box_Thickness, Visible = false})
+        end
+    end
+
+    local function fn35(arg1, x, y, y2, color5)
+        local v110 = (y2 - y) * 0.55
+        local v111 = x - v110 / 2
+        local v112 = x + v110 / 2
+
+        arg1.New_BoxLine1.From = Vector2.new(v111, y)
+        arg1.New_BoxLine1.To = Vector2.new(v112, y)
+        arg1.New_BoxLine2.From = Vector2.new(v111, y2)
+        arg1.New_BoxLine2.To = Vector2.new(v112, y2)
+        arg1.New_BoxLine3.From = Vector2.new(v111, y)
+        arg1.New_BoxLine3.To = Vector2.new(v111, y2)
+        arg1.New_BoxLine4.From = Vector2.new(v112, y)
+        arg1.New_BoxLine4.To = Vector2.new(v112, y2)
+
+        for i = 1, 4 do
+            arg1["New_BoxLine" .. i].Color = color5
+            arg1["New_BoxLine" .. i].Visible = getgenv().New_ROB_BoxESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+        end
+    end
+
+    local function setNew_Name(arg1, arg2)
+        arg1.New_Name = fn31("Text", {
+            Text = arg2.DisplayName .. " [" .. arg2.Name .. "]",
+            Size = 13,
+            Font = Drawing.Fonts.UI,
+            Center = true,
+            Outline = true,
+            OutlineColor = Color3.new(0, 0, 0),
+            Color = Color3.new(1, 1, 1),
+            Visible = false,
+        })
+    end
+
+    local function fn36(arg1, arg2, x, y, color5)
+        arg1.New_Name.Text = arg2.DisplayName .. " [" .. arg2.Name .. "]"
+        arg1.New_Name.Position = Vector2.new(x, y - 16)
+        arg1.New_Name.Color = color5
+        arg1.New_Name.Visible = getgenv().New_ROB_NameESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+    end
+
+    local function fn37(arg1)
+        arg1.New_Health = fn31("Text", {
+            Text = "100 HP",
+            Size = 11,
+            Font = Drawing.Fonts.UI,
+            Center = true,
+            Outline = true,
+            OutlineColor = Color3.new(0, 0, 0),
+            Color = Color3.new(0.4, 1, 0.4),
+            Visible = false,
+        })
+
+        arg1.New_HealthBarBG = fn31("Line", {
+            Color = Color3.new(0, 0, 0),
+            Thickness = 4,
+            Visible = false,
+        })
+
+        arg1.New_HealthBar = fn31("Line", {Thickness = 3, Visible = false})
+    end
+
+    local function fn38(arg1, humanoid, x, y, y2)
+        local v113 = math.clamp(humanoid.Health / humanoid.MaxHealth, 0, 1)
+        local color36 = Color3.fromRGB(math.floor(255 * (1 - v113)), math.floor(255 * v113), 0)
+
+        arg1.New_Health.Text = string.format("\226\153\165 %.0f", humanoid.Health)
+        arg1.New_Health.Position = Vector2.new(x, y2 + 14)
+        arg1.New_Health.Color = color36
+        arg1.New_Health.Visible = getgenv().New_ROB_HealthESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+        local v114 = x + (y2 - y) * 0.55 / 2 + 4
+        arg1.New_HealthBarBG.From = Vector2.new(v114, y)
+        arg1.New_HealthBarBG.To = Vector2.new(v114, y2)
+        arg1.New_HealthBar.From = Vector2.new(v114, y2)
+        arg1.New_HealthBar.To = Vector2.new(v114, y2 - (y2 - y) * v113)
+        arg1.New_HealthBar.Color = color36
+        arg1.New_HealthBarBG.Visible = getgenv().New_ROB_HealthESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+        arg1.New_HealthBar.Visible = getgenv().New_ROB_HealthESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+    end
+
+    local function setNew_Distance(arg1)
+        arg1.New_Distance = fn31("Text", {
+            Text = "0m",
+            Size = 11,
+            Font = Drawing.Fonts.UI,
+            Center = true,
+            Outline = true,
+            OutlineColor = Color3.new(0, 0, 0),
+            Color = Color3.new(0.8, 0.8, 0.8),
+            Visible = false,
+        })
+    end
+
+    local function fn39(arg1, magnitude, x, y)
+        arg1.New_Distance.Text = string.format("%.0fm", magnitude)
+        arg1.New_Distance.Position = Vector2.new(x, y + 2)
+        arg1.New_Distance.Visible = getgenv().New_ROB_DistanceESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+    end
+
+    local function setNew_Weapon(arg1)
+        arg1.New_Weapon = fn31("Text", {
+            Text = "\230\137\139\230\140\129\230\173\166\229\153\168\239\188\154\230\151\160",
+            Size = 11,
+            Font = Drawing.Fonts.UI,
+            Center = true,
+            Outline = true,
+            OutlineColor = Color3.new(0, 0, 0),
+            Color = Color3.new(1, 1, 1),
+            Visible = false,
+        })
+    end
+
+    local function fn40(arg1, character3, x, y, color5)
+        local v115 = fn33(character3)
+        arg1.New_Weapon.Text = "\230\137\139\230\140\129\230\173\166\229\153\168\239\188\154" .. v115
+        arg1.New_Weapon.Position = Vector2.new(x, y + 26)
+        arg1.New_Weapon.Color = color5
+        arg1.New_Weapon.Visible = getgenv().New_ROB_WeaponESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+    end
+
+    local function setNew_Tracer(arg1)
+        arg1.New_Tracer = fn31("Line", {Thickness = 1, Transparency = 0.6, Visible = false})
+    end
+
+    local currentCamera4 = currentCamera3
+
+    local function fn41(arg1, position, color5, viewportSize)
+        local vector22 = Vector2.new(viewportSize.X / 2, 0)
+        local v116 = currentCamera4.CFrame:PointToObjectSpace(position).Z > 0
+        local v117 = currentCamera4:WorldToViewportPoint(position)
+
+        if v116 then
+            local vector23 = Vector2.new(viewportSize.X / 2, viewportSize.Y / 2)
+            local vector24 = Vector2.new(v117.X - vector23.X, v117.Y - vector23.Y)
+            if vector24.Magnitude == 0 then
+                local _ = Vector2.new
+                vector24 = Vector2.new(1, 0)
+            end
+
+            local unit = vector24.Unit
+            local huge
+
+            if unit.X == 0 then
+                huge = math.huge
+            else
+                local huge2 = unit.X > 0
+                if huge2 then
+                    huge = (viewportSize.X - vector23.X) / unit.X
+                    huge2 = huge
+                end
+
+                if not huge2 then
+                    huge = (0 - vector23.X) / unit.X or math.huge
+                end
+            end
+
+            local huge2
+
+            if unit.Y == 0 then
+                huge2 = math.huge
+            else
+                local huge3 = unit.Y > 0
+                if huge3 then
+                    huge2 = (viewportSize.Y - vector23.Y) / unit.Y
+                    huge3 = huge2
+                end
+
+                if not huge3 then
+                    huge2 = (0 - vector23.Y) / unit.Y or math.huge
+                end
+            end
+
+            v117 = vector23 + unit * math.min(huge, huge2)
+        end
+
+        local vector23 = Vector2.new(math.clamp(v117.X, 2, viewportSize.X - 2), math.clamp(v117.Y, 2, viewportSize.Y - 2))
+        arg1.New_Tracer.From = vector22
+        arg1.New_Tracer.To = vector23
+        arg1.New_Tracer.Color = color5
+        arg1.New_Tracer.Visible = getgenv().New_ROB_TracerESP_Enabled and getgenv().New_ROB_MainESP_Enabled
+    end
+
+    local function fn42(player)
+        if player == localPlayer11 then
+            return
+        end
+
+        fn30(player)
+        local v118 = {}
+        fn34(v118)
+        setNew_Name(v118, player)
+        fn37(v118)
+        setNew_Distance(v118)
+        setNew_Weapon(v118)
+        setNew_Tracer(v118)
+        v102[player] = v118
+    end
+
+    local function fn43(key, value)
+        local character3 = key.Character
+        local viewportSize = currentCamera4.ViewportSize
+        local v119, v120 = fn32(key)
+
+        if character3 and (not v119 or getgenv().New_ROB_ShowTeam_Enabled) then
+            local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+            local humanoid = character3:FindFirstChildOfClass("Humanoid")
+            local head = character3:FindFirstChild("Head")
+
+            if not humanoidRootPart3 or not humanoid or humanoid.Health <= 0 then
+                for _, value2 in pairs(value) do
+                    if value2.Visible ~= nil then
+                        value2.Visible = false
+                    end
+                end
+            else
+                local magnitude = (humanoidRootPart3.Position - currentCamera4.CFrame.Position).Magnitude
+                if v103.Max_Distance < magnitude then
+                    for _, value2 in pairs(value) do
+                        if value2.Visible ~= nil then
+                            value2.Visible = false
+                        end
+                    end
+                else
+                    fn41(value, humanoidRootPart3.Position, v120, viewportSize)
+                    local currentCamera5 = currentCamera4
+                    local _ = Vector3.new
+                    local v121, v122 = currentCamera5:WorldToViewportPoint(head.Position + Vector3.new(0, 0.3, 0))
+                    local currentCamera6 = currentCamera4
+                    local _ = Vector3.new
+                    local v123 = currentCamera6:WorldToViewportPoint(humanoidRootPart3.Position - Vector3.new(0, 3, 0))
+                    local x = v121.X
+                    local y = v121.Y
+                    local y2 = v123.Y
+
+                    if not getgenv().New_ROB_MainESP_Enabled then
+                        for _, value2 in pairs(value) do
+                            if value2.Visible ~= nil then
+                                value2.Visible = false
+                            end
+                        end
+                    elseif v122 then
+                        fn36(value, key, x, y, v120)
+                        fn39(value, magnitude, x, y2)
+                        fn38(value, humanoid, x, y, y2)
+                        fn35(value, x, y, y2, v120)
+                        fn40(value, character3, x, y2, v120)
+                    else
+                        value.New_Name.Visible = false
+                        value.New_Distance.Visible = false
+                        value.New_Health.Visible = false
+                        value.New_HealthBarBG.Visible = false
+                        value.New_HealthBar.Visible = false
+
+                        for i = 1, 4 do
+                            value["New_BoxLine" .. i].Visible = false
+                        end
+
+                        value.New_Weapon.Visible = false
+                    end
+                end
+            end
+        else
+            for _, value2 in pairs(value) do
+                if value2.Visible ~= nil then
+                    value2.Visible = false
+                end
+            end
+        end
+    end
+
+    local v124 = v104
+
+    local function fn44()
+        for _, value in pairs(v124) do
+            pcall(function()
+                value.box.Visible = false
+                value.text.Visible = false
+                value.box:Remove()
+                value.text:Remove()
+            end)
+        end
+
+        v124 = {}
+    end
+
+    local function fn45(arg1)
+        if not arg1:IsA("BasePart") then
+            return false
+        end
+
+        return arg1:FindFirstChildOfClass("ClickDetector") or arg1.Parent and arg1.Parent:FindFirstChildOfClass("ClickDetector")
+    end
+
+    local function fn46(descendant)
+        if not v124[descendant] and fn45(descendant) then
+            local box = fn31("Square", {
+                Color = Color3.new(1, 0, 0),
+                Thickness = 1,
+                Filled = false,
+                Visible = false,
+            })
+
+            local text2 = fn31("Text", {
+                Color = Color3.new(1, 1, 0),
+                Outline = true,
+                Center = true,
+                Size = 13,
+                Visible = false,
+            })
+
+            v124[descendant] = {box = box, text = text2}
+        end
+    end
+
+    local v125 = v105
+
+    local function fn47()
+        for _, value in pairs(v125) do
+            pcall(function()
+                value.box.Visible = false
+                value.text.Visible = false
+                value.box:Remove()
+                value.text:Remove()
+            end)
+        end
+
+        v125 = {}
+    end
+
+    local function fn48(arg1)
+        if not arg1:IsA("BasePart") then
+            return false
+        end
+
+        return arg1:FindFirstChildOfClass("ProximityPrompt") or arg1.Parent and arg1.Parent:FindFirstChildOfClass("ProximityPrompt")
+    end
+
+    local function fn49(descendant)
+        if not v125[descendant] and fn48(descendant) then
+            local box = fn31("Square", {
+                Color = Color3.new(1, 0, 0),
+                Thickness = 1,
+                Filled = false,
+                Visible = false,
+            })
+
+            local text2 = fn31("Text", {
+                Color = Color3.new(1, 1, 0),
+                Outline = true,
+                Center = true,
+                Size = 13,
+                Visible = false,
+            })
+
+            v125[descendant] = {box = box, text = text2}
+        end
+    end
+
+    local v126 = v106
+
+    local function fn50()
+        for _, value in pairs(v126) do
+            pcall(function()
+                value.box.Visible = false
+                value.text.Visible = false
+                value.box:Remove()
+                value.text:Remove()
+            end)
+        end
+
+        v126 = {}
+    end
+
+    local function fn51(arg1)
+        if not arg1:IsA("BasePart") then
+            return false
+        end
+
+        return not arg1.Anchored and arg1.CanCollide
+    end
+
+    local function fn52(descendant)
+        if not v126[descendant] and fn51(descendant) then
+            local box = fn31("Square", {
+                Color = Color3.new(1, 0, 0),
+                Thickness = 1,
+                Filled = false,
+                Visible = false,
+            })
+
+            local text2 = fn31("Text", {
+                Color = Color3.new(1, 1, 0),
+                Outline = true,
+                Center = true,
+                Size = 13,
+                Visible = false,
+            })
+
+            v126[descendant] = {box = box, text = text2}
+        end
+    end
+
+    local v127 = v108
+
+    local function fn53()
+        for _, value in pairs(v127) do
+            pcall(function()
+                value.box.Visible = false
+                value.text.Visible = false
+                value.box:Remove()
+                value.text:Remove()
+            end)
+        end
+
+        v127 = {}
+    end
+
+    local function fn54(arg1)
+        if not arg1:IsA("BasePart") then
+            return false
+        end
+
+        local parent = arg1.Parent
+        local humanoid = parent and parent:FindFirstChildOfClass("Humanoid")
+
+        if parent then
+            parent = game.Players:GetPlayerFromCharacter(parent)
+        end
+
+        return humanoid and not parent
+    end
+
+    local function fn55(descendant)
+        if not v127[descendant] and fn54(descendant) then
+            local box = fn31("Square", {
+                Color = Color3.new(1, 0, 0),
+                Thickness = 1,
+                Filled = false,
+                Visible = false,
+            })
+
+            local text2 = fn31("Text", {
+                Color = Color3.new(1, 1, 0),
+                Outline = true,
+                Center = true,
+                Size = 13,
+                Visible = false,
+            })
+
+            v127[descendant] = {box = box, text = text2}
+        end
+    end
+
+    local v128 = v109
+
+    local function fn56()
+        for _, value in pairs(v128) do
+            pcall(function()
+                value.distText.Visible = false
+                value.distText:Remove()
+            end)
+        end
+
+        v128 = {}
+    end
+
+    local function fn57(arg1)
+        if not arg1:IsA("BasePart") then
+            return false
+        end
+
+        return fn45(arg1) or fn48(arg1) or fn51(arg1) or fn54(arg1)
+    end
+
+    local function fn58(descendant)
+        if not v128[descendant] and fn57(descendant) then
+            local distText = fn31("Text", {
+                Color = Color3.new(0, 1, 1),
+                Outline = true,
+                Center = true,
+                Size = 14,
+                Visible = false,
+            })
+
+            v128[descendant] = {distText = distText}
+        end
+    end
+
+    local function onRenderStepped()
+        if not getgenv().New_ROB_ItemDistanceESP_Enabled then
+            return
+        end
+
+        local character3 = localPlayer11.Character
+        if character3 then
+            local humanoidRootPart3 = character3:FindFirstChild("HumanoidRootPart")
+            if humanoidRootPart3 then
+                for key, value in pairs(v128) do
+                    pcall(function()
+                        if not key or not key.Parent or not fn57(key) then
+                            value.distText.Visible = false
+                        else
+                            local v129, v130 = workspace.CurrentCamera:WorldToViewportPoint(key.Position)
+                            if v130 and v129.Z > 0 then
+                                local magnitude = (humanoidRootPart3.Position - key.Position).Magnitude
+                                if magnitude < 3000 then
+                                    value.distText.Position = Vector2.new(v129.X, v129.Y)
+                                    value.distText.Text = string.format("%.1f", magnitude)
+                                    value.distText.Visible = true
+                                else
+                                    value.distText.Visible = false
+                                end
+                            else
+                                value.distText.Visible = false
+                            end
+                        end
+                    end)
+                end
+            end
+        end
+    end
+
+    v101:Toggle("ESP\230\128\187\229\188\128\229\133\179(\229\191\133\229\188\128\239\188\129\239\188\129\239\188\129\228\184\141\231\132\182\230\151\160\230\179\149\228\189\191\231\148\168)", "ESP_Main_Toggle", false, function(new_ROB_MainESP_Enabled)
+        getgenv().New_ROB_MainESP_Enabled = new_ROB_MainESP_Enabled
+        onPlayerAdded2()
+    end)
+
+    v101:Toggle("\230\150\185\230\161\134ESP(\230\138\138\230\137\128\230\156\137\231\142\169\229\174\182\230\161\134\228\189\143)", "ESP_Box_Toggle", false, function(new_ROB_BoxESP_Enabled)
+        getgenv().New_ROB_BoxESP_Enabled = new_ROB_BoxESP_Enabled
+    end)
+
+    v101:Toggle("\229\144\141\229\173\151\230\152\190\231\164\186(\230\152\190\231\164\186\229\175\185\230\150\185\231\142\169\229\174\182\229\136\157\229\167\139\229\144\141\228\184\142\228\191\174\230\148\185\229\144\141)", "ESP_Name_Toggle", false, function(new_ROB_NameESP_Enabled)
+        getgenv().New_ROB_NameESP_Enabled = new_ROB_NameESP_Enabled
+    end)
+
+    v101:Toggle("\232\161\128\233\135\143\230\152\190\231\164\186(\230\152\190\231\164\186\230\149\140\228\186\186\232\161\128\233\135\143)", "ESP_Health_Toggle", false, function(new_ROB_HealthESP_Enabled)
+        getgenv().New_ROB_HealthESP_Enabled = new_ROB_HealthESP_Enabled
+    end)
+
+    v101:Toggle("\232\183\157\231\166\187\230\152\190\231\164\186(\230\152\190\231\164\186\230\149\140\228\186\186\228\184\142\232\135\170\232\186\171\231\142\169\229\174\182\232\183\157\231\166\187)", "ESP_Distance_Toggle", false, function(new_ROB_DistanceESP_Enabled)
+        getgenv().New_ROB_DistanceESP_Enabled = new_ROB_DistanceESP_Enabled
+    end)
+
+    v101:Toggle("\230\137\139\230\140\129\230\173\166\229\153\168\230\152\190\231\164\186(\230\152\190\231\164\186\230\149\140\228\186\186\230\137\139\228\184\138\230\139\191\231\154\132\228\187\128\228\185\136\230\173\166\229\153\168)", "ESP_Weapon_Toggle", false, function(new_ROB_WeaponESP_Enabled)
+        getgenv().New_ROB_WeaponESP_Enabled = new_ROB_WeaponESP_Enabled
+    end)
+
+    v101:Toggle("\232\191\189\232\184\170\231\186\191(\229\164\169\231\186\191)", "ESP_Tracer_Toggle", false, function(new_ROB_TracerESP_Enabled)
+        getgenv().New_ROB_TracerESP_Enabled = new_ROB_TracerESP_Enabled
+    end)
+
+    v101:Toggle("\230\152\190\231\164\186\233\152\159\229\143\139", "ESP_Team_Toggle", false, function(new_ROB_ShowTeam_Enabled)
+        getgenv().New_ROB_ShowTeam_Enabled = new_ROB_ShowTeam_Enabled
+    end)
+
+    v101:Toggle("\231\156\159\228\186\186\228\186\142\228\186\186\230\156\186\230\149\176\233\135\143\230\152\190\231\164\186(\229\173\152\229\156\168\230\149\176\233\135\143)", "ESP_Count_Toggle", false, function(new_ROB_CountESP_Enabled)
+        getgenv().New_ROB_CountESP_Enabled = new_ROB_CountESP_Enabled
+        onPlayerAdded2()
+    end)
+
+    locals.v131 = v100:section("\226\134\144\226\134\144\226\134\144\231\130\185\229\135\187\230\150\135\228\187\182\229\164\185\229\155\190\230\160\135\230\152\190\231\164\186\229\138\159\232\131\189(\230\173\164\230\150\135\228\187\182\229\164\185\229\134\133\229\174\185\228\184\186<\231\137\169\229\147\129>\233\128\143\232\167\134ESP)", false)
+    locals.v131:Label("\232\175\165\229\138\159\232\131\189\230\173\163\229\156\168\230\140\129\231\187\173\230\155\180\230\150\176\228\184\173,\232\175\183\229\176\189\230\131\133\230\156\159\229\190\133\239\188\129")
+
+    locals.v131:Toggle("\229\143\175\231\130\185\229\135\187\231\177\187\231\137\169\229\147\129", "ESP_Clickable_Toggle", false, function(new_ROB_ClickableESP_Enabled)
+        getgenv().New_ROB_ClickableESP_Enabled = new_ROB_ClickableESP_Enabled
+
+        if not Drawing then
+            return
+        end
+
+        local currentCamera5 = workspace.CurrentCamera
+
+        if locals.connection3 then
+            locals.connection3:Disconnect()
+        end
+
+        if locals.connection4 then
+            locals.connection4:Disconnect()
+        end
+
+        fn44()
+
+        if new_ROB_ClickableESP_Enabled then
+            for _, descendant in pairs(Workspace2:GetDescendants()) do
+                pcall(function()
+                    if descendant:IsA("BasePart") then
+                        fn46(descendant)
+                    end
+                end)
+            end
+
+            locals.connection4 = Workspace2.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("BasePart") then
+                    task.wait(0.1)
+                    fn46(descendant)
+                end
+            end)
+
+            locals.connection3 = RunService5.RenderStepped:Connect(function()
+                if getgenv().New_ROB_ClickableESP_Enabled and localPlayer11.Character then
+                    local humanoidRootPart3 = localPlayer11.Character:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart3 then
+                        for key, value in pairs(v124) do
+                            pcall(function()
+                                if not key or not key.Parent or not fn45(key) then
+                                    value.box.Visible = false
+                                    value.text.Visible = false
+                                else
+                                    local v132, v133 = currentCamera5:WorldToViewportPoint(key.Position)
+                                    if v133 then
+                                        v133 = v132.Z > 0 and (humanoidRootPart3.Position - key.Position).Magnitude < 3000
+                                    end
+
+                                    if v133 then
+                                        local v134 = math.max(key.Size.X, key.Size.Y, key.Size.Z) * 280 / v132.Z
+                                        value.box.Position = Vector2.new(v132.X - v134 / 2, v132.Y - v134 / 2)
+                                        value.box.Size = Vector2.new(v134, v134)
+                                        value.box.Visible = true
+                                        value.text.Position = Vector2.new(v132.X, v132.Y - v134 / 2 - 16)
+                                        value.text.Text = key.Name
+                                        value.text.Visible = true
+                                    else
+                                        value.box.Visible = false
+                                        value.text.Visible = false
+                                    end
+                                end
+                            end)
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+
+    locals.v131:Toggle("\229\143\175\228\186\164\228\186\146\231\177\187\231\137\169\229\147\129", "ESP_Interactable_Toggle", false, function(new_ROB_InteractableESP_Enabled)
+        getgenv().New_ROB_InteractableESP_Enabled = new_ROB_InteractableESP_Enabled
+
+        if not Drawing then
+            return
+        end
+
+        local currentCamera5 = workspace.CurrentCamera
+
+        if locals.connection5 then
+            locals.connection5:Disconnect()
+        end
+
+        if locals.connection6 then
+            locals.connection6:Disconnect()
+        end
+
+        fn47()
+
+        if new_ROB_InteractableESP_Enabled then
+            for _, descendant in pairs(Workspace2:GetDescendants()) do
+                pcall(function()
+                    if descendant:IsA("BasePart") then
+                        fn49(descendant)
+                    end
+                end)
+            end
+
+            locals.connection6 = Workspace2.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("BasePart") then
+                    task.wait(0.1)
+                    fn49(descendant)
+                end
+            end)
+
+            locals.connection5 = RunService5.RenderStepped:Connect(function()
+                if getgenv().New_ROB_InteractableESP_Enabled and localPlayer11.Character then
+                    local humanoidRootPart3 = localPlayer11.Character:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart3 then
+                        for key, value in pairs(v125) do
+                            pcall(function()
+                                local v135 = not key or not key.Parent or not fn48(key)
+                                local v136 = false
+
+                                if v135 then
+                                    v136 = true
+                                else
+                                    local v137, v138 = currentCamera5:WorldToViewportPoint(key.Position)
+                                    if v138 then
+                                        v138 = v137.Z > 0 and (humanoidRootPart3.Position - key.Position).Magnitude < 3000
+                                    end
+
+                                    if v138 then
+                                        local v139 = math.max(key.Size.X, key.Size.Y, key.Size.Z) * 280 / v137.Z
+                                        value.box.Position = Vector2.new(v137.X - v139 / 2, v137.Y - v139 / 2)
+                                        value.box.Size = Vector2.new(v139, v139)
+                                        value.box.Visible = true
+                                        value.text.Position = Vector2.new(v137.X, v137.Y - v139 / 2 - 16)
+                                        value.text.Text = key.Name
+                                        value.text.Visible = true
+                                    else
+                                        v136 = true
+                                    end
+                                end
+
+                                if v136 then
+                                    value.box.Visible = false
+                                    value.text.Visible = false
+                                end
+                            end)
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+
+    locals.connection8 = v107
+
+    locals.v131:Toggle("\231\137\169\231\144\134\229\188\149\230\147\142\231\177\187\231\137\169\229\147\129(\230\156\137\231\137\169\231\144\134\230\149\136\230\158\156\231\154\132\231\137\169\229\147\129)", "ESP_Physical_Toggle", false, function(new_ROB_PhysicalESP_Enabled)
+        getgenv().New_ROB_PhysicalESP_Enabled = new_ROB_PhysicalESP_Enabled
+
+        if not Drawing then
+            return
+        end
+
+        local currentCamera5 = workspace.CurrentCamera
+
+        if locals.connection7 then
+            locals.connection7:Disconnect()
+        end
+
+        if locals.connection8 then
+            locals.connection8:Disconnect()
+        end
+
+        fn50()
+
+        if new_ROB_PhysicalESP_Enabled then
+            for _, descendant in pairs(Workspace2:GetDescendants()) do
+                pcall(function()
+                    if descendant:IsA("BasePart") then
+                        fn52(descendant)
+                    end
+                end)
+            end
+
+            locals.connection8 = Workspace2.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("BasePart") then
+                    task.wait(0.1)
+                    fn52(descendant)
+                end
+            end)
+
+            locals.connection7 = RunService5.RenderStepped:Connect(function()
+                if getgenv().New_ROB_PhysicalESP_Enabled and localPlayer11.Character then
+                    local humanoidRootPart3 = localPlayer11.Character:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart3 then
+                        for key, value in pairs(v126) do
+                            pcall(function()
+                                if not key or not key.Parent or not fn51(key) then
+                                    value.box.Visible = false
+                                    value.text.Visible = false
+                                else
+                                    local v140, v141 = currentCamera5:WorldToViewportPoint(key.Position)
+                                    if v141 then
+                                        v141 = v140.Z > 0 and (humanoidRootPart3.Position - key.Position).Magnitude < 3000
+                                    end
+
+                                    if v141 then
+                                        local v142 = math.max(key.Size.X, key.Size.Y, key.Size.Z) * 280 / v140.Z
+                                        value.box.Position = Vector2.new(v140.X - v142 / 2, v140.Y - v142 / 2)
+                                        value.box.Size = Vector2.new(v142, v142)
+                                        value.box.Visible = true
+                                        value.text.Position = Vector2.new(v140.X, v140.Y - v142 / 2 - 16)
+                                        value.text.Text = key.Name
+                                        value.text.Visible = true
+                                    else
+                                        value.box.Visible = false
+                                        value.text.Visible = false
+                                    end
+                                end
+                            end)
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+
+    locals.v131:Toggle("NPC\233\128\143\232\167\134", "ESP_NPC_Toggle", false, function(new_ROB_NPCESP_Enabled)
+        getgenv().New_ROB_NPCESP_Enabled = new_ROB_NPCESP_Enabled
+
+        if not Drawing then
+            return
+        end
+
+        local currentCamera5 = workspace.CurrentCamera
+
+        if locals.connection9 then
+            locals.connection9:Disconnect()
+        end
+
+        if locals.connection10 then
+            locals.connection10:Disconnect()
+        end
+
+        fn53()
+
+        if new_ROB_NPCESP_Enabled then
+            for _, descendant in pairs(Workspace2:GetDescendants()) do
+                pcall(function()
+                    if descendant:IsA("BasePart") then
+                        fn55(descendant)
+                    end
+                end)
+            end
+
+            locals.connection10 = Workspace2.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("BasePart") then
+                    task.wait(0.1)
+                    fn55(descendant)
+                end
+            end)
+
+            locals.connection9 = RunService5.RenderStepped:Connect(function()
+                if getgenv().New_ROB_NPCESP_Enabled and localPlayer11.Character then
+                    local humanoidRootPart3 = localPlayer11.Character:FindFirstChild("HumanoidRootPart")
+                    if humanoidRootPart3 then
+                        for key, value in pairs(v127) do
+                            pcall(function()
+                                local v143 = not key or not key.Parent or not fn54(key)
+                                local v144 = false
+
+                                if v143 then
+                                    v144 = true
+                                else
+                                    local v145, v146 = currentCamera5:WorldToViewportPoint(key.Position)
+                                    if v146 then
+                                        v146 = v145.Z > 0 and (humanoidRootPart3.Position - key.Position).Magnitude < 3000
+                                    end
+
+                                    if v146 then
+                                        local v147 = math.max(key.Size.X, key.Size.Y, key.Size.Z) * 280 / v145.Z
+                                        value.box.Position = Vector2.new(v145.X - v147 / 2, v145.Y - v147 / 2)
+                                        value.box.Size = Vector2.new(v147, v147)
+                                        value.box.Visible = true
+                                        value.text.Position = Vector2.new(v145.X, v145.Y - v147 / 2 - 16)
+                                        value.text.Text = key.Name
+                                        value.text.Visible = true
+                                    else
+                                        v144 = true
+                                    end
+                                end
+
+                                if v144 then
+                                    value.box.Visible = false
+                                    value.text.Visible = false
+                                end
+                            end)
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+
+    locals.v131:Toggle("\230\152\190\231\164\186\232\183\157\231\166\187", "ESP_ItemDistance_Toggle", false, function(new_ROB_ItemDistanceESP_Enabled)
+        getgenv().New_ROB_ItemDistanceESP_Enabled = new_ROB_ItemDistanceESP_Enabled
+
+        if not Drawing then
+            return
+        end
+
+        if locals.connection11 then
+            locals.connection11:Disconnect()
+        end
+
+        if locals.connection12 then
+            locals.connection12:Disconnect()
+        end
+
+        fn56()
+
+        if new_ROB_ItemDistanceESP_Enabled then
+            for _, descendant in pairs(workspace:GetDescendants()) do
+                pcall(function()
+                    if descendant:IsA("BasePart") then
+                        fn58(descendant)
+                    end
+                end)
+            end
+
+            locals.connection12 = workspace.DescendantAdded:Connect(function(descendant)
+                if descendant:IsA("BasePart") then
+                    task.wait(0.1)
+                    fn58(descendant)
+                end
+            end)
+
+            locals.connection11 = game.RunService.RenderStepped:Connect(onRenderStepped)
+        end
+    end)
+
+    function locals.fn59()
+        for _, player in ipairs(Players4:GetPlayers()) do
+            if player ~= localPlayer11 then
+                fn42(player)
+            end
+        end
+
+        Players4.PlayerAdded:Connect(function(player)
+            player.CharacterAdded:Connect(function()
+                task.wait(0.5)
+                fn42(player)
+            end)
+
+            fn42(player)
+        end)
+
+        Players4.PlayerRemoving:Connect(function(player)
+            fn30(player)
+        end)
+
+        Players4.PlayerAdded:Connect(onPlayerAdded2)
+        Players4.PlayerRemoving:Connect(onPlayerAdded2)
+
+        if locals.connection13 then
+            locals.connection13:Disconnect()
+        end
+
+        local renderStepped = RunService5.RenderStepped
+        local total = 0
+
+        locals.connection13 = renderStepped:Connect(function(arg1)
+            total += arg1
+
+            if total < 0.016666666666666666 then
+                return
+            end
+
+            total = 0
+            currentCamera4 = Workspace2.CurrentCamera
+            if currentCamera4 then
+                for key, value in pairs(v102) do
+                    if key and key.Parent then
+                        pcall(function()
+                            fn43(key, value)
+                        end)
+                    else
+                        fn30(key)
+                    end
+                end
+            end
+        end)
+
+        task.spawn(function()
+            while task.wait(2) do
+                onPlayerAdded2()
+            end
+        end)
+    end
+
+    repeat
+        task.wait()
+    until localPlayer11.Character
+
+    locals.fn59()
+    locals.v148 = v5:Tab("\227\128\142\229\144\136\228\189\156\231\154\132\232\132\154\230\156\172\227\128\143", "98816106928970"):section("\228\187\165\228\184\139\230\152\175\229\144\136\228\189\156\232\132\154\230\156\172", true)
+
+    locals.v148:Button("\230\137\167\232\161\140\229\144\136\228\189\156\232\132\154\230\156\172\239\188\154\229\164\156\232\132\154\230\156\172 Q\231\190\164\239\188\1541081045774", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ylt410/roblox-Script/refs/heads/main/yejiaoben"))()
+    end)
+
+    locals.v148:Button("\230\137\167\232\161\140\229\144\136\228\189\156\232\132\154\230\156\172\239\188\154\230\129\144\232\132\154\230\156\172 Q\231\190\164\239\188\154461440703", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/\230\129\144\232\132\154\230\156\172.NB"))()
+    end)
+end
