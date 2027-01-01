@@ -1,0 +1,7510 @@
+--Yeskid
+--兄弟我在b站看到你的评论了，我帮你开源了不用谢💖
+local result
+if pcall(function()
+	result = loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/qwer114514/refs/heads/main/UI库.txt"))(
+	)
+end) and result
+then
+	WindUI = result
+
+	WindUI:Popup({
+		Content = "帮助者：守村人",
+		Title = [[
+欢迎使用我制作的脚本版本
+制作者：依旧培根头
+完全免费，不喜欢我脚本请不要在评论区骂我 可以不用脚本
+现在更新脚本会缓慢了]],
+		Icon = "rbxassetid://71024334944141",
+		Buttons = {
+			{ Title = "取消", Icon = "eye", Variant = "Secondary", Callback = function() end },
+			{
+				Title = "继续",
+				Icon = "arrow-right",
+				Variant = "Primary",
+				Callback = function()
+					Confirmed = true
+				end,
+			},
+		},
+	})
+
+	repeat
+		wait()
+	until Confirmed
+
+	local Players = game:GetService("Players")
+	local VirtualUser = game:GetService("VirtualUser")
+
+	Players.LocalPlayer.Idled:Connect(function()
+		VirtualUser:CaptureController()
+		VirtualUser:ClickButton2(Vector2.new(0, 0))
+	end)
+
+	local sound = Instance.new("Sound")
+	sound.SoundId = "rbxassetid://114945163345022"
+	sound.Parent = game.Workspace
+	sound:Play()
+
+	local StarterGui = game:GetService("StarterGui")
+
+	StarterGui:SetCore("SendNotification", {
+		Title = "制作脚本(窗)",
+		Icon = "rbxassetid://71024334944141",
+		Text = "已自动开启反挂机",
+		Duration = 1.8,
+	})
+
+	task.wait(1.8)
+
+	StarterGui:SetCore("SendNotification", {
+		Title = "制作脚本(窗)",
+		Icon = "rbxassetid://71024334944141",
+		Text = "持续会更新窗脚本和窗脚本中心",
+		Duration = 1.8,
+	})
+
+	task.wait(1.8)
+
+	function gradient(text, object, object2)
+		local text2 = ""
+		local matches = {}
+		for match in text:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+			table.insert(matches, match)
+		end
+		for i = 1, #matches do
+			local number = (i - 1) / math.max(#matches - 1, 1)
+			text2 ..= string.format(
+				'<font color="rgb(%d,%d,%d)">%s</font>',
+				math.floor((object.R + (object2.R - object.R) * number) * 255),
+				math.floor((object.G + (object2.G - object.G) * number) * 255),
+				math.floor((object.B + (object2.B - object.B) * number) * 255),
+				matches[i]
+			)
+		end
+		return text2
+	end
+
+	local data = {
+		["蓝色系少女"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/E7B068E4-0859-420F-A6B1-AF519C804C39.png",
+		["蓝色系猫娘"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/FB28370F-CEA8-4CC6-A6E0-51B7DF9071D3.png",
+		["王不见王(培根)"] = "rbxassetid://81777697696761",
+		["蓝色系少女2"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/IMG_3672.jpeg",
+	}
+
+	local list = {}
+	for key, _ in pairs(data) do
+		table.insert(list, key)
+	end
+
+	local function func()
+		if not isfolder or not makefolder or not readfile or not writefile or not getcustomasset then
+			return "rbxassetid://104348365371258"
+		end
+
+		pcall(function()
+			if not isfolder("ChickenBeachChickenTech_Data") then
+				makefolder("ChickenBeachChickenTech_Data")
+			end
+		end)
+
+		local number = 0
+		if isfile("ChickenBeachChickenTech_Data/background_index.txt") then
+			pcall(function()
+				number = tonumber(readfile("ChickenBeachChickenTech_Data/background_index.txt"))
+					or 0
+			end)
+		end
+
+		local number2 = number
+		pcall(function()
+			writefile(
+				"ChickenBeachChickenTech_Data/background_index.txt",
+				tostring((number + 1) % #list)
+			)
+		end)
+		local key = list[number2 + 1]
+		local text = data[key]
+		if string.find(text, "rbxassetid://") then
+			return text
+		end
+
+		local ok, result2 = pcall(function()
+			local match = text:match("%.(%w+)$") or "png"
+			local text2 = "windui_bg_" .. tostring(key):gsub("[^%w]", "_")
+			local text3 = "ChickenBeachChickenTech_Data/" .. text2 .. "." .. match
+			if not isfile(text3) then
+				writefile(text3, game:HttpGet(text))
+			end
+			return getcustomasset(text3)
+		end)
+
+		if ok and result2 then
+			return result2
+		end
+
+		return "rbxassetid://104348365371258"
+	end
+
+	local background = func()
+	local window = WindUI:CreateWindow({
+		Icon = "crown",
+		Author = "依旧培根头",
+		Resizable = true,
+		ScrollBarEnabled = true,
+		Folder = "windui",
+		BackgroundImageTransparency = 0.45,
+		Transparent = true,
+		SideBarWidth = 210,
+		Acrylic = true,
+		HideSearchBar = false,
+		Title = gradient("制作脚本(窗)", Color3.fromHex("#00FFFF"), Color3.fromHex("#00BFFF")),
+		Size = UDim2.fromOffset(520, 420),
+		Background = background,
+		User = { Enabled = true, Anonymous = false },
+	})
+
+	task.spawn(function()
+		task.wait(0.2)
+		pcall(function()
+			if window.SetBackgroundImage then
+				window:SetBackgroundImage(background)
+				window:SetBackgroundImageTransparency(0.45)
+			end
+		end)
+	end)
+
+	window:Tag({ Title = "制作版", Radius = 5, Color = Color3.fromHex("#FFFFFF") })
+
+	local RunService = game:GetService("RunService")
+
+	local result2 = window:Tag({
+		Radius = 5,
+		Title = gradient("FPS：0", Color3.fromHex("#00FFAA"), Color3.fromHex("#00FFFF")),
+		Color = Color3.fromHex("#1A1A1A"),
+	})
+
+	local count = 0
+	local total = 0
+	RunService.RenderStepped:Connect(function(deltaTime)
+		count += 1
+		total += deltaTime
+		if not (total >= 0.5) then
+			return
+		end
+		local number = math.floor(count / total + 0.5)
+		local text = gradient(
+			"FPS：" .. number,
+			Color3.fromHex("#00FFAA"),
+			Color3.fromHex("#00FFFF")
+		)
+		pcall(function()
+			if result2.Instance and result2.Instance:IsA("TextLabel") then
+				result2.Instance.Text = text
+				return
+			end
+			if result2.SetTitle then
+				result2:SetTitle(text)
+				return
+			end
+			if result2.Title ~= nil then
+				result2.Title = text
+			end
+		end)
+
+		count = 0
+		total = 0
+	end)
+
+	local result3 = window:Tag({ Title = "00:00", Color = Color3.fromRGB(255, 255, 255) })
+	local number = 0
+	task.spawn(function()
+		while true do
+			local date = os.date("*t")
+			local text = string.format("%02d", date.hour)
+			local text2 = string.format("%02d", date.min)
+			number = (number + 0.01) % 1
+			local color = Color3.fromHSV(number, 1, 1)
+			result3:SetTitle("现在时间是:" .. text .. ":" .. text2)
+			result3:SetColor(color)
+			task.wait(0.06)
+		end
+	end)
+
+	window:SetToggleKey(Enum.KeyCode.F, true)
+
+	local color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromHSV(0, 1, 1)),
+		ColorSequenceKeypoint.new(0.17, Color3.fromHSV(0.16666666666666666, 1, 1)),
+		ColorSequenceKeypoint.new(0.33, Color3.fromHSV(0.3333333333333333, 1, 1)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromHSV(0.5, 1, 1)),
+		ColorSequenceKeypoint.new(0.67, Color3.fromHSV(0.6666666666666666, 1, 1)),
+		ColorSequenceKeypoint.new(0.83, Color3.fromHSV(0.8333333333333334, 1, 1)),
+		ColorSequenceKeypoint.new(1, Color3.fromHSV(1, 1, 1))
+	})
+
+	local function createFlowBorder(window2)
+		if not window2 or not window2.UIElements then
+			task.wait(1)
+			if not window2 or not window2.UIElements then
+				return nil
+			end
+		end
+
+		local main = window2.UIElements.Main
+		if not main then
+			return nil
+		end
+		if main:FindFirstChild("FlowBorder") then
+			return main.FlowBorder
+		end
+
+		if not main:FindFirstChildOfClass("UICorner") then
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 16)
+			corner.Parent = main
+		end
+
+		local flowBorder = Instance.new("UIStroke")
+		flowBorder.Name = "FlowBorder"
+		flowBorder.Thickness = 4.5
+		flowBorder.Color = Color3.new(1, 1, 1)
+		flowBorder.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		flowBorder.LineJoinMode = Enum.LineJoinMode.Round
+		flowBorder.Enabled = true
+		flowBorder.Parent = main
+
+		local streamEffect = Instance.new("UIGradient")
+		streamEffect.Name = "StreamEffect"
+		streamEffect.Color = color
+		streamEffect.Rotation = 0
+		streamEffect.Parent = flowBorder
+
+		return flowBorder
+	end
+
+	local value
+
+	local function func2(window2)
+		if not window2 or not window2.UIElements then
+			return nil
+		end
+
+		local main = window2.UIElements.Main
+		if not main then
+			return nil
+		end
+
+		local flowBorder = main:FindFirstChild("FlowBorder")
+		if not flowBorder then
+			return nil
+		end
+
+		local streamEffect = flowBorder:FindFirstChild("StreamEffect")
+		if not streamEffect then
+			return nil
+		end
+
+		if value then
+			value:Disconnect()
+			value = nil
+		end
+
+		local connection
+		connection = game:GetService("RunService").Heartbeat:Connect(function()
+			if not flowBorder or flowBorder.Parent == nil then
+				connection:Disconnect()
+				return
+			end
+			streamEffect.Rotation = tick() * 5.5 * 20 % 360
+		end)
+
+		value = connection
+		return connection
+	end
+
+	task.spawn(function()
+		task.wait(0.5)
+		if createFlowBorder(window) then
+			func2(window)
+		end
+	end)
+
+	task.spawn(function()
+		local total2 = 0
+		while true do
+			total2 += 1.9
+			if total2 > 360 then
+				total2 = 0
+			end
+			local color2 = Color3.fromHSV(total2 / 360, 1, 1)
+			local color3 = Color3.fromHSV((total2 + 60) / 360, 1, 1)
+			window:EditOpenButton({
+				Enabled = true,
+				Icon = "crown",
+				StrokeThickness = 1.7,
+				OnlyMobile = false,
+				Draggable = true,
+				Active = true,
+				Title = gradient(
+					"打开制作脚本(窗)",
+					Color3.fromHex("#00FFFF"),
+					Color3.fromHex("#00BFFF")
+				),
+				CornerRadius = UDim.new(0, 16),
+				Color = ColorSequence.new(color2, color3),
+			})
+
+			task.wait(0)
+		end
+	end)
+
+	window:CreateTopbarButton("theme-switcher", "eye", function()
+		WindUI:Notify({ Content = "已切换成:滚木", Title = "滚木", Duration = 2 })
+	end, 990)
+	local data2 = { informationTab = window:Tab({ Title = "公告&信息", Icon = "info" }) }
+
+	local result4 = window:Section({
+		Icon = "settings",
+		Opened = false,
+		Title = gradient("通用", Color3.fromHex("#00FF87"), Color3.fromHex("#00FF87")),
+	})
+
+	data2.SpeedTab = result4:Tab({
+		Icon = "settings",
+		Locked = false,
+		Title = gradient("通用1", Color3.fromHex("#DCDCDC"), Color3.fromHex("#2ECC71")),
+	})
+
+	data2.yiTab = result4:Tab({
+		Icon = "settings",
+		Locked = false,
+		Title = gradient("通用2", Color3.fromHex("#DCDCDC"), Color3.fromHex("#2ECC71")),
+	})
+
+	data2.ActionTab = window:Tab({ Title = "玩家", Icon = "user" })
+
+	local result5 = window:Section({
+		Icon = "scan-eye",
+		Opened = false,
+		Title = gradient("ESP透视与自瞄", Color3.fromHex("#00FF87"), Color3.fromHex("#00FF87")),
+	})
+
+	data2.HTab = result5:Tab({
+		Icon = "eye",
+		Locked = false,
+		Title = gradient("ESP透视", Color3.fromHex("#87CEEB"), Color3.fromHex("#87CEEB")),
+	})
+
+	data2.AWTab = result5:Tab({
+		Icon = "crosshair",
+		Locked = false,
+		Title = gradient("静默自瞄", Color3.fromHex("#87CEEB"), Color3.fromHex("#87CEEB")),
+	})
+
+	data2.ez = result5:Tab({
+		Icon = "crosshair",
+		Locked = false,
+		Title = gradient("自瞄", Color3.fromHex("#FFFFFF"), Color3.fromHex("#000000")),
+	})
+
+	data2.FETab = window:Tab({ Title = "FE", Icon = "sparkles" })
+	data2.PicturequalityTab = window:Tab({ Title = "画质", Icon = "eye" })
+	data2.flingTab = window:Tab({ Title = "甩飞与传送", Icon = "user" })
+	data2.MusicTab = window:Tab({ Title = "音乐", Icon = "music" })
+	data2.HJTab = window:Tab({
+		Icon = "star",
+		Title = gradient("黑洞脚本合集", Color3.fromHex("#FFD700"), Color3.fromHex("#FFC125")),
+	})
+	data2.ExecuteTab = window:Tab({ Title = "注入器", Icon = "gavel" })
+	data2.ScriptTab = window:Tab({ Title = "其他脚本", Icon = "sparkles" })
+	data2.serverTab = window:Tab({ Title = "服务器脚本", Icon = "server" })
+	data2.flyTab = window:Tab({ Title = "飞行选择", Icon = "user" })
+	data2.DisguiseTab = window:Tab({ Title = "伪装", Icon = "users" })
+	data2.khTab = window:Tab({ Title = "我做过的服务器脚本", Icon = "server" })
+	data2.UITab = window:Tab({ Title = "UI设置", Icon = "settings-2" })
+
+	WindUI:Notify({
+		Content = "不喜欢我脚本 请不要在我评论区骂我脚本！",
+		Icon = "info",
+		Background = "rbxassetid://71024334944141",
+		Durtion = 3,
+		Title = gradient("强调", Color3.fromHex("#FF3333"), Color3.fromHex("#FF1744")),
+	})
+
+	data2.SpeedTab:Paragraph({
+		Title = "一些基本的功能",
+		Color = "White",
+		Desc = "有你没见过的功能",
+		Image = "user",
+		ImageSize = 20,
+	})
+
+	data2.SpeedTab:Section({ Title = "速度设置", Icon = "arrow-big-up-dash" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "速度",
+		Desc = "开关移动速度",
+		Callback = function(walkSpeedEnabled)
+			getgenv().WalkSpeedEnabled = walkSpeedEnabled
+			local character = not walkSpeedEnabled and game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChild("Humanoid")
+			if humanoid then
+				humanoid.WalkSpeed = 16
+			end
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "移动速度",
+		Desc = "调节移动速度",
+		Value = { Min = 0, Max = 350, Default = 16 },
+		Callback = function(walkSpeedValue)
+			getgenv().WalkSpeedValue = walkSpeedValue
+			local character = getgenv().WalkSpeedEnabled and game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChild("Humanoid")
+			if humanoid then
+				humanoid.WalkSpeed = walkSpeedValue
+			end
+		end,
+	})
+
+	game.Players.LocalPlayer.CharacterAdded:Connect(function(character)
+		if getgenv().WalkSpeedEnabled then
+			character:WaitForChild("Humanoid").WalkSpeed = getgenv().WalkSpeedValue or 16
+		end
+	end)
+
+	data2.SpeedTab:Section({ Title = "跳跃设置", Icon = "circle-chevrons-up" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "跳跃高度",
+		Desc = "开关跳跃高度",
+		Callback = function(jumpPowerEnabled)
+			getgenv().JumpPowerEnabled = jumpPowerEnabled
+			local character = not jumpPowerEnabled and game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChild("Humanoid")
+			if humanoid then
+				humanoid.UseJumpPower = true
+				humanoid.JumpPower = 50
+			end
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "跳跃高度",
+		Desc = "调节跳跃高度",
+		Value = { Min = 50, Max = 500, Default = 50 },
+		Callback = function(jumpPowerValue)
+			getgenv().JumpPowerValue = jumpPowerValue
+			local character = getgenv().JumpPowerEnabled and game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChild("Humanoid")
+			if humanoid then
+				humanoid.UseJumpPower = true
+				humanoid.JumpPower = jumpPowerValue
+			end
+		end,
+	})
+
+	game.Players.LocalPlayer.CharacterAdded:Connect(function(character)
+		if getgenv().JumpPowerEnabled then
+			local humanoid = character:WaitForChild("Humanoid")
+			humanoid.UseJumpPower = true
+			humanoid.JumpPower = getgenv().JumpPowerValue or 50
+		end
+	end)
+
+	data2.SpeedTab:Section({ Title = "重力调整", Icon = "user" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "重力设置开关",
+		Desc = "开关重力",
+		Callback = function(gravityEnabled)
+			getgenv().GravityEnabled = gravityEnabled
+			if not gravityEnabled then
+				workspace.Gravity = 196.2
+			end
+		end,
+	})
+
+	data2.SpeedTab:Input({
+		Value = "196.2",
+		Title = "重力设置",
+		Desc = "输入重力值",
+		Placeholder = "输入重力值",
+		Callback = function(value2)
+			local gravityValue = tonumber(value2)
+			if gravityValue then
+				getgenv().GravityValue = gravityValue
+				if getgenv().GravityEnabled then
+					workspace.Gravity = gravityValue
+				end
+			end
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "跑步速度", Icon = "user" })
+
+	data2.SpeedTab:Input({
+		Value = "50",
+		Title = "快速跑步速度",
+		Placeholder = "数字越大越快",
+		Callback = function(value2)
+			local runSpeed = tonumber(value2)
+			if runSpeed then
+				getgenv().RunSpeed = runSpeed
+			end
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "快速跑步",
+		Callback = function(speedRun)
+			getgenv().SpeedRun = speedRun
+		end,
+	})
+
+	game:GetService("RunService").Heartbeat:Connect(function()
+		if getgenv().SpeedRun then
+			local character = game.Players.LocalPlayer.Character
+			local runSpeed = getgenv().RunSpeed or 50
+			if character
+				and character:FindFirstChild("Humanoid")
+				and character.Humanoid.MoveDirection.Magnitude > 0
+			then
+				character:TranslateBy(character.Humanoid.MoveDirection * runSpeed / 0.5)
+			end
+		end
+	end)
+
+	data2.SpeedTab:Section({ Title = "跳跃", Icon = "circle-chevrons-up" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "无限跳跃",
+		Callback = function(infiniteJump)
+			getgenv().InfiniteJump = infiniteJump
+			if not infiniteJump then
+				return
+			end
+
+			task.spawn(function()
+				local UserInputService = game:GetService("UserInputService")
+
+				local localPlayer = game.Players.LocalPlayer
+				while getgenv().InfiniteJump do
+					task.wait(0.05)
+					local character = UserInputService:IsKeyDown(Enum.KeyCode.Space)
+						and localPlayer.Character
+					local humanoid = character and character:FindFirstChild("Humanoid")
+					if humanoid then
+						humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "穿墙壁", Icon = "brick-wall" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "穿墙",
+		Desc = "开关穿墙",
+		Callback = function(noclip)
+			getgenv().Noclip = noclip
+			if noclip then
+				task.spawn(function()
+					local localPlayer = game.Players.LocalPlayer
+					while getgenv().Noclip do
+						task.wait(0.1)
+						local character = localPlayer.Character
+						if character then
+							for _, descendant in ipairs(character:GetDescendants()) do
+								if descendant:IsA("BasePart") then
+									descendant.CanCollide = false
+								end
+							end
+						end
+					end
+				end)
+				return
+			end
+
+			local character = game.Players.LocalPlayer.Character
+			if not character then
+				return
+			end
+
+			for _, descendant in ipairs(character:GetDescendants()) do
+				if descendant:IsA("BasePart") then
+					descendant.CanCollide = true
+				end
+			end
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "广角", Icon = "eye" })
+
+	data2.SpeedTab:Input({
+		Value = "70",
+		Title = "广角设置",
+		Desc = "修改相机视野角度（默认70）",
+		Placeholder = "输入广角数值",
+		Callback = function(value2)
+			local fov = tonumber(value2)
+			if not (fov and fov >= 1 and fov <= 120) then
+				return
+			end
+			getgenv().FOV = fov
+
+			local currentCamera = workspace.CurrentCamera
+			if currentCamera then
+				currentCamera.FieldOfView = fov
+			end
+
+			task.spawn(function()
+				while getgenv().FOV and getgenv().FOV == fov do
+					task.wait(0.1)
+					local currentCamera2 = workspace.CurrentCamera
+					if currentCamera2 then
+						currentCamera2.FieldOfView = fov
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "重置广角",
+		Desc = "恢复默认广角70",
+		Callback = function()
+			getgenv().FOV = 70
+			local currentCamera = workspace.CurrentCamera
+			if currentCamera then
+				currentCamera.FieldOfView = 70
+			end
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "飞行", Icon = "user" })
+
+	data2.SpeedTab:Button({
+		Title = "窗飞行",
+		Desc = "制作版飞行",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/BnWz706o/raw"), true)()
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "飞行速度",
+		Desc = "调节飞行速度",
+		Value = { Min = 10, Max = 200, Default = 35 },
+		Callback = function(flySpeed)
+			getgenv().FlySpeed = flySpeed
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "绕过飞行",
+		Callback = function(flyEnabled)
+			getgenv().FlyEnabled = flyEnabled
+			if not flyEnabled then
+				getgenv().FlyLoop = false
+				return
+			end
+
+			local Players2 = game:GetService("Players")
+			local RunService2 = game:GetService("RunService")
+
+			local localPlayer = Players2.LocalPlayer
+			local currentCamera = workspace.CurrentCamera
+			local character = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+			local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+			local humanoid = character:WaitForChild("Humanoid")
+			local result6 = getrawmetatable(game)
+			setreadonly(result6, false)
+
+			local callback = result6.__namecall
+			result6.__namecall = newcclosure(function(value2, ...)
+				if getnamecallmethod() == "FireServer" and tostring(value2) == "ForceSelfDamage" then
+					return nil
+				end
+				return callback(value2, ...)
+			end)
+
+			local controls = require(localPlayer.PlayerScripts:WaitForChild("PlayerModule")):GetControls(
+			)
+
+			local bodyVelocity = Instance.new("BodyVelocity")
+			bodyVelocity.MaxForce = Vector3.new(1000000, 1000000, 1000000)
+			bodyVelocity.Parent = humanoidRootPart
+
+			local bodyGyro = Instance.new("BodyGyro")
+			bodyGyro.MaxTorque = Vector3.new(1000000, 1000000, 1000000)
+			bodyGyro.P = 8000
+			bodyGyro.Parent = humanoidRootPart
+
+			local animate = character:FindFirstChild("Animate")
+			if animate then
+				animate.Parent = nil
+			end
+			getgenv().FlyLoop = true
+
+			task.spawn(function()
+				while getgenv().FlyEnabled and getgenv().FlyLoop and character.Parent do
+					local flySpeed = getgenv().FlySpeed or 100
+					local moveVector = controls:GetMoveVector()
+					local number2 = currentCamera.CFrame.LookVector * -moveVector.Z + currentCamera.CFrame.RightVector * moveVector.X
+					bodyVelocity.Velocity = moveVector.Magnitude > 0 and number2.Unit * flySpeed
+						or Vector3.new(0, 0.1, 0)
+					bodyGyro.CFrame = CFrame.new(
+						Vector3.zero,
+						moveVector.Magnitude > 0 and number2
+							or Vector3.new(
+								currentCamera.CFrame.LookVector.X,
+								0,
+								currentCamera.CFrame.LookVector.Z
+							)
+					)
+					humanoid:ChangeState(14)
+					RunService2.RenderStepped:Wait()
+				end
+
+				if animate then
+					animate.Parent = character
+				end
+				if bodyVelocity then
+					bodyVelocity:Destroy()
+				end
+				if bodyGyro then
+					bodyGyro:Destroy()
+				end
+			end)
+		end,
+	})
+
+	local function func3()
+		local names = {}
+		for _, player in ipairs(game.Players:GetPlayers()) do
+			table.insert(names, player.Name)
+		end
+		return names
+	end
+
+	data2.SpeedTab:Section({ Title = "传送玩家旁边", Icon = "map-pin" })
+
+	local result6 = data2.SpeedTab:Dropdown({
+		Title = "选择要传送到玩家旁边",
+		AllowNone = true,
+		Values = func3(),
+		Callback = function(teleportTargetName)
+			getgenv().TeleportTargetName = teleportTargetName
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "刷新玩家列表",
+		Callback = function()
+			result6:Refresh(func3())
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "传送到目标玩家",
+		Desc = "传送到选中玩家位置",
+		Callback = function()
+			local teleportTargetName = getgenv().TeleportTargetName
+			if not teleportTargetName then
+				WindUI:Notify({
+					Content = "请先选择目标玩家",
+					Title = "错误",
+					Icon = "user",
+					Duration = 3,
+				})
+				return
+			end
+
+			local firstChild = game.Players:FindFirstChild(teleportTargetName)
+			if not (firstChild and firstChild.Character) then
+				WindUI:Notify({
+					Content = "目标玩家不存在或未加载",
+					Title = "错误",
+					Icon = "user",
+					Duration = 3,
+				})
+				return
+			end
+
+			local character = game.Players.LocalPlayer.Character
+			if not character then
+				WindUI:Notify({
+					Content = "角色未加载",
+					Title = "错误",
+					Icon = "user",
+					Duration = 3,
+				})
+				return
+			end
+			local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+			local humanoidRootPart2 = firstChild.Character:FindFirstChild("HumanoidRootPart")
+			if humanoidRootPart and humanoidRootPart2 then
+				humanoidRootPart.CFrame = humanoidRootPart2.CFrame
+				WindUI:Notify({
+					Title = "传送成功",
+					Icon = "check",
+					Duration = 3,
+					Content = "已传送到 " .. teleportTargetName,
+				})
+			end
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "传送枪",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Vesthardov/KeylessForLoveKFL/refs/heads/main/KFL.txt"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "前后偏移",
+		Desc = "正数=前方，负数=后方",
+		Value = { Min = -50, Max = 50, Default = 0 },
+		Callback = function(teleportForward)
+			getgenv().TeleportForward = teleportForward
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "左右偏移",
+		Desc = "正数=右边，负数=左边",
+		Value = { Min = -50, Max = 50, Default = 0 },
+		Callback = function(teleportSide)
+			getgenv().TeleportSide = teleportSide
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "上下偏移",
+		Desc = "正数=上方，负数=下方",
+		Value = { Min = -50, Max = 50, Default = 0 },
+		Callback = function(teleportHeight)
+			getgenv().TeleportHeight = teleportHeight
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "防止被人甩飞", Icon = "user" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "防甩飞",
+		Desc = "防止没开智的人甩飞",
+		Callback = function(noCollision)
+			getgenv().NoCollision = noCollision
+			if noCollision then
+				task.spawn(function()
+					local Players2 = game:GetService("Players")
+
+					local _ = Players2.LocalPlayer
+					while getgenv().NoCollision do
+						task.wait(0.3)
+						for _, player in ipairs(Players2:GetPlayers()) do
+							if player.Character then
+								for _, descendant in ipairs(player.Character:GetDescendants()) do
+									if descendant:IsA("BasePart") then
+										descendant.CanCollide = false
+									end
+								end
+							end
+						end
+					end
+				end)
+
+				return
+			end
+
+			local Players2 = game:GetService("Players")
+
+			for _, player in ipairs(Players2:GetPlayers()) do
+				if player.Character then
+					for _, descendant in ipairs(player.Character:GetDescendants()) do
+						if descendant:IsA("BasePart") then
+							descendant.CanCollide = true
+						end
+					end
+				end
+			end
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "隐身", Icon = "eye" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "隐身(需要重生后才恢复)",
+		Callback = function(invisible)
+			getgenv().Invisible = invisible
+
+			local Players2 = game:GetService("Players")
+			local RunService2 = game:GetService("RunService")
+
+			local localPlayer = Players2.LocalPlayer
+			local descendants = {}
+			local flag = false
+			local character
+			local humanoid
+			local humanoidRootPart
+
+			local function func4()
+				character = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+				humanoid = character:WaitForChild("Humanoid")
+				humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+				descendants = {}
+				for _, descendant in pairs(character:GetDescendants()) do
+					if descendant:IsA("BasePart") and descendant.Transparency == 0 then
+						table.insert(descendants, descendant)
+					end
+				end
+			end
+
+			local function func5(invisible2)
+				flag = invisible2
+				for _, descendant in pairs(descendants) do
+					if descendant and descendant.Parent then
+						descendant.Transparency = flag and 0.5 or 0
+					end
+				end
+			end
+
+			func4()
+			localPlayer.CharacterAdded:Connect(function()
+				flag = false
+				func4()
+			end)
+
+			RunService2.Heartbeat:Connect(function()
+				if not flag or not humanoidRootPart or not humanoid then
+					return
+				end
+				local cFrame = humanoidRootPart.CFrame
+				local cameraOffset = humanoid.CameraOffset
+				local cFrame2 = cFrame * CFrame.new(0, -75, 0)
+				local cameraOffset2 = cFrame2:ToObjectSpace(CFrame.new(cFrame.Position)).Position
+				humanoidRootPart.CFrame = cFrame2
+				humanoid.CameraOffset = cameraOffset2
+				RunService2.RenderStepped:Wait()
+				humanoidRootPart.CFrame = cFrame
+				humanoid.CameraOffset = cameraOffset
+			end)
+
+			func5(invisible)
+		end,
+	})
+
+	local localPlayer = game:GetService("Players").LocalPlayer
+	local flag = false
+
+	local sound2 = Instance.new("Sound", localPlayer:WaitForChild("PlayerGui"))
+	sound2.SoundId = "rbxassetid://942127495"
+
+	local function func4(character, transparency)
+		for _, descendant in pairs(character:GetDescendants()) do
+			if descendant:IsA("BasePart") or descendant:IsA("Decal") then
+				descendant.Transparency = transparency
+			end
+		end
+	end
+
+	local function func5(value2)
+		flag = value2
+		sound2:Play()
+
+		local character = localPlayer.Character
+		if not character then
+			return
+		end
+		local humanoid = character:FindFirstChild("Humanoid")
+		local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+		if not humanoid or not humanoidRootPart then
+			return
+		end
+
+		if flag then
+			humanoid.WalkSpeed = 25
+			local cFrame = humanoidRootPart.CFrame
+			task.wait()
+			character:MoveTo(Vector3.new(-25.95, 84, 3537.55))
+			task.wait(0.15)
+
+			local invischair = Instance.new("Seat", game.Workspace)
+			invischair.Anchored = false
+			invischair.CanCollide = false
+			invischair.Name = "invischair"
+			invischair.Transparency = 1
+			invischair.Position = Vector3.new(-25.95, 84, 3537.55)
+
+			local weld = Instance.new("Weld", invischair)
+			weld.Part0 = invischair
+			weld.Part1 = character:FindFirstChild("Torso") or character:FindFirstChild("UpperTorso")
+
+			task.wait()
+			invischair.CFrame = cFrame
+			func4(character, 0.5)
+			return
+		end
+
+		humanoid.WalkSpeed = 16
+
+		local invischair = workspace:FindFirstChild("invischair")
+		if invischair then
+			invischair:Destroy()
+		end
+		func4(character, 0)
+	end
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "第二个隐身(自带加速)",
+		Desc = "第二个隐身别人看不见你",
+		Callback = function(value2)
+			func5(value2)
+		end,
+	})
+
+	localPlayer.CharacterAdded:Connect(function(character)
+		flag = false
+		character:WaitForChild("Humanoid").WalkSpeed = 16
+		local invischair = workspace:FindFirstChild("invischair")
+		if invischair then
+			invischair:Destroy()
+		end
+	end)
+
+	data2.SpeedTab:Section({ Title = "灵敏度", Icon = "arrow-down" })
+
+	data2.SpeedTab:Button({
+		Title = "灵敏度",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/h3VuG7iL/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "人物身体修改(别人看不见)", Icon = "eye" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "断腿开关",
+		Desc = "变成残疾人",
+		Callback = function(korbloxEnabled)
+			getgenv().KorbloxEnabled = korbloxEnabled
+			if not korbloxEnabled then
+				return
+			end
+
+			local localPlayer2 = game.Players.LocalPlayer
+			task.spawn(function()
+				while getgenv().KorbloxEnabled do
+					task.wait(0.5)
+					local character = localPlayer2.Character
+					local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+					if not humanoid then
+						continue
+					end
+
+					if humanoid.RigType == Enum.HumanoidRigType.R15 then
+						local rightFoot = character:FindFirstChild("RightFoot")
+						local rightLowerLeg = character:FindFirstChild("RightLowerLeg")
+						local rightUpperLeg = character:FindFirstChild("RightUpperLeg")
+						if rightUpperLeg and rightLowerLeg and rightFoot then
+							rightFoot.Transparency = 1
+							rightLowerLeg.Transparency = 1
+							rightUpperLeg.MeshId = "http://www.roblox.com/asset/?id=902942096"
+							rightUpperLeg.TextureID = "http://roblox.com/asset/?id=902843398"
+						end
+					else
+						local rightLeg = character:FindFirstChild("Right Leg")
+						if rightLeg then
+							local specialMesh = rightLeg:FindFirstChildOfClass("SpecialMesh")
+							if not specialMesh then
+								specialMesh = Instance.new("SpecialMesh")
+								specialMesh.Parent = rightLeg
+							end
+							rightLeg.Color = Color3.fromRGB(64, 64, 64)
+							rightLeg.Transparency = 0
+							specialMesh.MeshType = Enum.MeshType.FileMesh
+							specialMesh.MeshId = "rbxassetid://101851696"
+							specialMesh.TextureId = "rbxassetid://101851254"
+							specialMesh.Scale = Vector3.new(1, 1, 1)
+						end
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "无头开关",
+		Desc = "头部去掉",
+		Callback = function(headlessEnabled)
+			getgenv().HeadlessEnabled = headlessEnabled
+			if headlessEnabled then
+				local character = game.Players.LocalPlayer.Character
+				local head = character and character:FindFirstChild("Head")
+				if head then
+					head.Transparency = 1
+					for _, child in ipairs(head:GetChildren()) do
+						if child:IsA("Decal") or child:IsA("Texture") then
+							child.Transparency = 1
+						end
+					end
+				end
+			else
+				local character = game.Players.LocalPlayer.Character
+				local head = character and character:FindFirstChild("Head")
+				if head then
+					head.Transparency = 0
+					for _, child in ipairs(head:GetChildren()) do
+						if child:IsA("Decal") or child:IsA("Texture") then
+							child.Transparency = 0
+						end
+					end
+				end
+			end
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "游戏亮度", Icon = "eye" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "夜视",
+		Desc = "开启夜视模式",
+		Callback = function(value2)
+			if value2 then
+				game:GetService("Lighting").Brightness = 2
+				game:GetService("Lighting").ClockTime = 14
+				game:GetService("Lighting").OutdoorAmbient = Color3.fromRGB(255, 255, 255)
+				return
+			end
+			game:GetService("Lighting").Brightness = 1
+			game:GetService("Lighting").ClockTime = 14
+			game:GetService("Lighting").OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "人物无敌", Icon = "user" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "无敌",
+		Desc = "客户端",
+		Callback = function(godMode)
+			getgenv().GodMode = godMode
+			if godMode then
+				task.spawn(function()
+					local localPlayer2 = game.Players.LocalPlayer
+					while getgenv().GodMode do
+						task.wait()
+						local character = localPlayer2.Character
+						local humanoid = character and character:FindFirstChild("Humanoid")
+						if humanoid then
+							humanoid.Health = humanoid.MaxHealth
+						end
+					end
+				end)
+			end
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Title = "自然灾害无敌",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/vFFg6sYB/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "无敌2",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/H3RLCWWZ"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "修改血量(只显示)", Icon = "eye" })
+
+	data2.SpeedTab:Slider({
+		Title = "血量上限",
+		Desc = "修改血量上限",
+		Value = { Min = 100, Max = 10000, Default = 100 },
+		Callback = function(maxHealth)
+			local localPlayer2 = game.Players.LocalPlayer
+			local character = localPlayer2.Character or localPlayer2.CharacterAdded:Wait()
+			local humanoid = character:WaitForChild("Humanoid")
+			humanoid.MaxHealth = maxHealth
+			humanoid.Health = maxHealth
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "修改血量",
+		Desc = "修改当前血量",
+		Value = { Min = 1, Max = 10000, Default = 100 },
+		Callback = function(health)
+			local localPlayer2 = game.Players.LocalPlayer
+			local character = localPlayer2.Character or localPlayer2.CharacterAdded:Wait()
+			local humanoid = character:WaitForChild("Humanoid")
+			humanoid.Health = health
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "人物旋转", Icon = "user" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "旋转开关",
+		Desc = "让人物一直旋转",
+		Callback = function(spinEnabled)
+			getgenv().SpinEnabled = spinEnabled
+			if not spinEnabled then
+				return
+			end
+
+			task.spawn(function()
+				local localPlayer2 = game.Players.LocalPlayer
+				while getgenv().SpinEnabled do
+					task.wait()
+					local character = localPlayer2.Character
+					local humanoidRootPart = character
+						and character:FindFirstChild("HumanoidRootPart")
+					if humanoidRootPart then
+						local spinSpeed = getgenv().SpinSpeed or 10
+						humanoidRootPart.CFrame *= CFrame.Angles(0, math.rad(spinSpeed), 0)
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Input({
+		Value = "10",
+		Title = "旋转速度",
+		Desc = "数字越大转得越快",
+		Placeholder = "输入旋转速度",
+		Callback = function(value2)
+			getgenv().SpinSpeed = tonumber(value2) or 10
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "获取服务器事件", Icon = "server" })
+
+	data2.SpeedTab:Button({
+		Title = "快速获取服务器事件",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/TypingSP/verity/main/RQE"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "忍者", Icon = "star" })
+
+	data2.SpeedTab:Button({
+		Title = "忍者修复右侧黑线",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/7rv5KarK/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "忍者健盘",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/AFKZxc/ERT.MAIN/main/DMK.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "玩家进入", Icon = "user" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "玩家进入通知",
+		Desc = "显示进入玩家的头像和用户名",
+		Callback = function(playerJoinNotify)
+			getgenv().PlayerJoinNotify = playerJoinNotify
+		end,
+	})
+
+	game.Players.PlayerAdded:Connect(function(player)
+		if getgenv().PlayerJoinNotify then
+			local ok, result7 = pcall(function()
+				local Players2 = game:GetService("Players")
+
+				return Players2:GetUserThumbnailAsync(
+					player.UserId,
+					Enum.ThumbnailType.HeadShot,
+					Enum.ThumbnailSize.Size420x420
+				)
+			end)
+			WindUI:Notify({
+				Title = "玩家进入",
+				Icon = "user",
+				Duration = 5,
+				Content = player.DisplayName .. " (@" .. player.Name .. ")",
+				Background = ok and result7 or nil,
+			})
+		end
+	end)
+
+	game.Players.PlayerRemoving:Connect(function(player)
+		if getgenv().PlayerJoinNotify then
+			local ok, result7 = pcall(function()
+				local Players2 = game:GetService("Players")
+
+				return Players2:GetUserThumbnailAsync(
+					player.UserId,
+					Enum.ThumbnailType.HeadShot,
+					Enum.ThumbnailSize.Size420x420
+				)
+			end)
+			WindUI:Notify({
+				Title = "玩家退出",
+				Icon = "user",
+				Duration = 5,
+				Content = player.DisplayName .. " (@" .. player.Name .. ")",
+				Background = ok and result7 or nil,
+			})
+		end
+	end)
+
+	data2.SpeedTab:Section({ Title = "吸方块", Icon = "square" })
+
+	data2.SpeedTab:Button({
+		Title = "自然灾害吸方块",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/0jHaLSUh/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "无敌少侠飞行", Icon = "users-round" })
+
+	data2.SpeedTab:Button({
+		Title = "无敌少侠飞行r15",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/396abc/Script/refs/heads/main/MobileFly.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "r6无敌少侠",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ke9460394-dot/ugik/refs/heads/main/%E6%97%A0%E6%95%8C%E5%B0%91%E4%BE%A0%E9%A3%9E%E8%A1%8Cr6.txt"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "导管", Icon = "user" })
+
+	data2.SpeedTab:Button({
+		Title = "r15导管",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/YZoglOyJ/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "r6导管",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/wa3v2Vgm/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "秒杀", Icon = "eye" })
+
+	data2.SpeedTab:Button({
+		Title = "秒杀全部",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/kill/refs/heads/main/kill"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "动作", Icon = "eye" })
+
+	data2.SpeedTab:Button({
+		Title = "动作脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "r6动作脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-R6-Animations-Menu-By-Me-19427"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "F3X", Icon = "tool" })
+
+	data2.SpeedTab:Button({
+		Title = "F3X gui",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/XvPxOL/refs/heads/main/F3X%20gui.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "少羽F3X",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-synb-56505"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "其他", Icon = "arrow-down" })
+
+	data2.SpeedTab:Button({
+		Title = "假延迟脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Egor-simple-ui-91106"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "飞车",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/pro/refs/heads/main/Flying%20car"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "祖国人",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/-/refs/heads/main/%E7%A5%96%E5%9B%BD%E4%BA%BA%E6%B1%89%E5%8C%96"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "火车头",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/giobolqv1/A-Train-by-GioBolqv1-/refs/heads/main/train.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "靠近自动攻击",
+		Desc = "需要拿起武器",
+		Callback = function(value2)
+			if not value2 then
+				getgenv().configs = nil
+				WindUI:Notify({
+					Content = "停止自动攻击",
+					Title = "已关闭",
+					Icon = "x",
+					Duration = 3,
+				})
+				return
+			end
+
+			getgenv().configs = {
+				DeathCheck = true,
+				connections = {},
+				Disable = Instance.new("BindableEvent"),
+				Size = Vector3.new(10, 10, 10),
+			}
+
+			local Players2 = game:GetService("Players")
+			local RunService2 = game:GetService("RunService")
+
+			local localPlayer2 = Players2.LocalPlayer
+
+			local function getCharacter(value3)
+				return (value3 or localPlayer2).Character
+			end
+
+			local function func6(character)
+				if not character then
+					return nil
+				end
+				if character:IsA("Player") then
+					character = getCharacter(character)
+				end
+				if character and character:IsA("Model") then
+					return character:FindFirstChildWhichIsA("Humanoid")
+				end
+				return nil
+			end
+
+			local function func7(object)
+				return object and object.Health > 0
+			end
+
+			local function func8(_)
+				local characters = {}
+				for _, player in ipairs(Players2:GetPlayers()) do
+					local character = player ~= localPlayer2 and getCharacter(player)
+					if character then
+						table.insert(characters, character)
+					end
+				end
+				return characters
+			end
+
+			task.spawn(function()
+				while true do
+					local character = getCharacter()
+					local humanoid = character and character:FindFirstChild("Humanoid")
+					local tool = humanoid
+						and humanoid.Health > 0
+						and character:FindFirstChildWhichIsA("Tool")
+					local handle = tool and tool:FindFirstChild("Handle")
+					if handle then
+						local filterDescendantsInstances = func8(character)
+						local overlapParams = OverlapParams.new()
+						overlapParams.FilterType = Enum.RaycastFilterType.Include
+						overlapParams.FilterDescendantsInstances = filterDescendantsInstances
+
+						local partBoundsInBox = workspace:GetPartBoundsInBox(
+							handle.CFrame,
+							handle.Size + getgenv().configs.Size,
+							overlapParams
+						)
+						for _, item in ipairs(partBoundsInBox) do
+							local model = item:FindFirstAncestorWhichIsA("Model")
+							if model then
+								local humanoid2 = func6(model)
+								if func7(humanoid2) then
+									tool:Activate()
+									firetouchinterest(handle, item, 1)
+									firetouchinterest(handle, item, 0)
+								end
+							end
+						end
+					end
+
+					RunService2.Heartbeat:Wait()
+				end
+			end)
+
+			WindUI:Notify({
+				Content = "靠近自动攻击",
+				Title = "已开启",
+				Icon = "check",
+				Duration = 3,
+			})
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "让新进来的玩家变成noob",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Natural-Disaster-Survival-noob-all-110242"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "无敌少侠甩飞",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/giobolqv1/invincible-characters-animations-by-GioBolqv1-/refs/heads/main/universal.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "控制玩家",
+		Callback = function()
+			loadstring(game:HttpGet(
+				"https://raw.githubusercontent.com/0Ben1/fe/main/obf_5wpM7bBcOPspmX7lQ3m75SrYNWqxZ858ai3tJdEAId6jSI05IOUB224FQ0VSAswH.lua.txt",
+				true
+			))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "修改键位",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/j45wfj/Change-key/refs/heads/main/%E4%BF%AE%E6%94%B9%E9%94%AE%E4%BD%8D%E5%8A%A0%E5%AF%86.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "反虚空",
+		Callback = function(antivoid)
+			getgenv().Antivoid = antivoid
+			if not antivoid then
+				return
+			end
+
+			task.spawn(function()
+				local Players2 = game:GetService("Players")
+				local RunService2 = game:GetService("RunService")
+
+				local localPlayer2 = Players2.LocalPlayer
+				local character = localPlayer2.Character or localPlayer2.CharacterAdded:Wait()
+				local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+
+				local activationMessageGui = Instance.new("ScreenGui")
+				activationMessageGui.Name = "ActivationMessageGUI"
+				activationMessageGui.Parent = localPlayer2:WaitForChild("PlayerGui")
+
+				local activatedLabel = Instance.new("TextLabel")
+				activatedLabel.Size = UDim2.new(0, 200, 0, 50)
+				activatedLabel.Position = UDim2.new(0.5, -100, 0.5, -25)
+				activatedLabel.BackgroundColor3 = Color3.new(0, 0, 0)
+				activatedLabel.TextColor3 = Color3.new(1, 1, 1)
+				activatedLabel.Text = "Activated"
+				activatedLabel.Font = Enum.Font.SourceSansBold
+				activatedLabel.TextSize = 24
+				activatedLabel.Parent = activationMessageGui
+
+				delay(2, function()
+					activationMessageGui:Destroy()
+				end)
+
+				local data3 = {}
+
+				local function func6()
+					local list2 = data3
+					local data4 = { time = tick(), position = humanoidRootPart.Position }
+					local insert = table.insert
+					while true do
+						insert(list2, data4)
+						if not (#data3 > 0 and data3[1].time < tick() - 3) then
+							break
+						end
+						insert = table.remove
+						list2 = data3
+						data4 = 1
+					end
+				end
+
+				local function func7()
+					if #data3 > 0 then
+						local position = data3[1].position
+						humanoidRootPart.CFrame = CFrame.new(position)
+					end
+				end
+
+				RunService2.RenderStepped:Connect(function()
+					if not getgenv().Antivoid then
+						return
+					end
+					func6()
+					if humanoidRootPart.Position.Y < -100 then
+						func7()
+					end
+				end)
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "视角锁定",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/CjNsnSDy"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "返回死亡后的位置",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/hCR5n6t4"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "降低延迟和提升fps",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/T0B1jtuj"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "防耐摔",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invincible-Godmode-46968"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "角色生成",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/Generatenpc/refs/heads/main/Generatenpc.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Divider()
+
+	data2.SpeedTab:Button({
+		Title = "①自瞄",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/YnfF3sje/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "阿尔宙斯自瞄",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/AZYsGithub/chillz-workshop/main/Arceus%20Aimbot.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "②ESP/自瞄",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/ESP/refs/heads/main/simude.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "子弹追踪",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ATLASTEAM01/SilentAim/refs/heads/main/Version/2.1.3.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "子追",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/1AJ69eRG"))()
+		end,
+	})
+
+	data2.SpeedTab:Divider()
+
+	data2.SpeedTab:Input({
+		Value = "你已退出游戏",
+		Title = "自定义退出原因",
+		Desc = "输入退出时显示的文字",
+		Placeholder = "错误代码277",
+		Callback = function(kickReason)
+			getgenv().KickReason = kickReason
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "踢出",
+		Desc = "以自定义原因退出",
+		Callback = function()
+			game.Players.LocalPlayer:Kick(getgenv().KickReason or "没给马内")
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "操人脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/BkeffrT5/raw"))()
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "NPC", Icon = "bot" })
+
+	data2.SpeedTab:Button({
+		Title = "NPC甩飞笔记",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/WPYkuNC5"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "②",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/8ViVh8Xf"))()
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "自瞄NPC",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/NPCButton/refs/heads/main/NPCUI"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "③",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/volkTeam/0cae3c206a59b59fd4fa32c665ee7481/raw/2d65f19f85a8e286a715b80871afd6fa9345bbff/Telekinesis%2520gui%2520volkteam.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "做脚本的东西", Icon = "tool" })
+
+	data2.SpeedTab:Button({
+		Title = "执行Dex",
+		Callback = function()
+			loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "执行rspy",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "执行Cspy",
+		Callback = function()
+			loadstring(game:HttpGet("https://gitlab.com/upio/cobalt/-/releases/permalink/latest/downloads/Cobalt.luau"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "执行mdex",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "娱乐", Icon = "eye" })
+
+	data2.SpeedTab:Button({
+		Title = "获得AK47",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-EPIC-FE-AK47-5040"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "棍木",
+		Icon = "lock",
+		Locked = true,
+		Desc = "要114514元才买到",
+	})
+
+	data2.SpeedTab:Button({
+		Title = "超绝脚本有所有冷门与热门服务器",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/IIIlll1ll1/Cracks/main/AdvancedLogic_Crack.lua"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "可口可乐",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Coca-Cola-Tool-34866"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "甩飞", Icon = "user" })
+
+	data2.SpeedTab:Button({
+		Title = "雷欧飞踢",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-THE-REAL-dropkick-177199"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "铁拳",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/0Ben1/fe/main/obf_rf6iQURzu1fqrytcnLBAvW34C9N55kS9g9G3CKz086rC47M6632sEd4ZZYB0AYgV.lua.txt"))(
+			)
+		end,
+	})
+
+	local RunService2 = game:GetService("RunService")
+
+	local localPlayer2 = game:GetService("Players").LocalPlayer
+	local flag2 = false
+
+	local function func6()
+		while flag2 do
+			RunService2.Heartbeat:Wait()
+			local character = localPlayer2.Character
+			local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+			if humanoidRootPart then
+				local velocity = humanoidRootPart.Velocity
+				humanoidRootPart.Velocity = velocity * 10000 + Vector3.new(0, 10000, 0)
+				RunService2.RenderStepped:Wait()
+				humanoidRootPart.Velocity = velocity
+				RunService2.Stepped:Wait()
+				humanoidRootPart.Velocity = velocity + Vector3.new(0, 0.1, 0)
+			end
+		end
+	end
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "碰到别人就甩飞",
+		Desc = "甩飞",
+		Callback = function(value2)
+			flag2 = value2
+			if value2 and not getgenv().flingRunning then
+				getgenv().flingRunning = true
+				coroutine.wrap(function()
+					func6()
+					getgenv().flingRunning = false
+				end)()
+			end
+			WindUI:Notify({
+				Title = "甩飞",
+				Duration = 2,
+				Content = value2 and "已开启" or "已关闭",
+				Icon = value2 and "play" or "square",
+			})
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "通用甩飞",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-teru*aFlingscript-139819"))(
+			)
+		end,
+	})
+
+	data2.SpeedTab:Section({ Title = "翻译功能", Icon = "languages" })
+
+	data2.SpeedTab:Toggle({
+		Value = false,
+		Title = "翻译",
+		Desc = "先开启翻译再加载你的脚本",
+		Callback = function(translation)
+			getgenv().Translation = translation
+			if not translation then
+				return
+			end
+
+			task.spawn(function()
+				local HttpService = game:GetService("HttpService")
+				local Players2 = game:GetService("Players")
+
+				game:GetService("RunService")
+
+				local CoreGui = game:GetService("CoreGui")
+
+				local byText = {}
+
+				local function func7(text)
+					if not text or text == "" or #text < 2 then
+						return nil
+					end
+					if byText[text] then
+						return byText[text]
+					end
+
+					local ok, result7 = pcall(function()
+						local text2 = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q="
+							.. HttpService:UrlEncode(text)
+						local response = game:HttpGet(text2)
+						local data3 = HttpService:JSONDecode(response)
+						if data3 and data3[1] and data3[1][1] and data3[1][1][1] then
+							return data3[1][1][1]
+						end
+						return nil
+					end)
+
+					if ok and result7 then
+						byText[text] = result7
+						return result7
+					end
+
+					return nil
+				end
+
+				local function func8(text)
+					if not text or text == "" then
+						return false
+					end
+					local count2 = 0
+					local count3 = 0
+					for character in text:gmatch(".") do
+						local byte = string.byte(character)
+						if byte then
+							count3 += 1
+							if byte >= 65 and byte <= 90 or byte >= 97 and byte <= 122 then
+								count2 += 1
+							end
+						end
+					end
+
+					if count3 == 0 then
+						return false
+					end
+
+					return count2 / count3 > 0.5
+				end
+
+				local function func9(descendant)
+					if not descendant:IsA("TextLabel")
+						and not descendant:IsA("TextButton")
+						and not descendant:IsA("TextBox")
+					then
+						return
+					end
+					local text = descendant.Text
+					if not text or text == "" then
+						return
+					end
+					if not func8(text) then
+						return
+					end
+					local text2 = func7(text)
+					if text2 and text2 ~= text then
+						descendant.Text = text2
+					end
+				end
+
+				local function func10(object)
+					for _, descendant in ipairs(object:GetDescendants()) do
+						task.spawn(function()
+							func9(descendant)
+						end)
+					end
+				end
+
+				local playerGui = Players2.LocalPlayer:WaitForChild("PlayerGui")
+				playerGui.DescendantAdded:Connect(function(descendant)
+					if getgenv().Translation then
+						task.delay(0.1, function()
+							func9(descendant)
+						end)
+					end
+				end)
+
+				CoreGui.DescendantAdded:Connect(function(descendant)
+					if getgenv().Translation then
+						task.delay(0.1, function()
+							func9(descendant)
+						end)
+					end
+				end)
+
+				while getgenv().Translation do
+					local duration = 1.5 / (getgenv().TranslationSpeed or 2)
+					task.wait(duration)
+					func10(playerGui)
+					pcall(function()
+						for _, child in ipairs(CoreGui:GetChildren()) do
+							if child:IsA("ScreenGui") then
+								func10(child)
+							end
+						end
+					end)
+				end
+			end)
+		end,
+	})
+
+	data2.SpeedTab:Slider({
+		Title = "翻译速度",
+		Desc = "调整翻译",
+		Value = { Min = 1, Max = 5, Default = 2 },
+		Callback = function(translationSpeed)
+			getgenv().TranslationSpeed = translationSpeed
+		end,
+	})
+
+	data2.SpeedTab:Button({
+		Title = "TX翻译器",
+		Desc = "如果翻译不行就用TX",
+		Callback = function()
+			TX = "TX Script"
+			Script = "全自动翻译"
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/JsYb666/Item/refs/heads/main/Auto-language"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Paragraph({
+		Title = "通用2",
+		Color = "White",
+		Desc = "你可以找喜欢的脚本",
+		Image = "user",
+		ImageSize = 20,
+	})
+
+	data2.yiTab:Button({
+		Title = "绕过群组检测",
+		Callback = function()
+			local ok, result7 = pcall(function()
+				getnamecallmethod = getnamecallmethod
+				Speaker = cloneref(game:GetService("Players")).LocalPlayer
+				OldNameCall = nil
+				OldNameCall = hookmetamethod(game, "__namecall", function(value2, ...)
+					if value2 == Speaker and getnamecallmethod() == "IsInGroup" then
+						return true
+					end
+					return OldNameCall(value2, ...)
+				end)
+				hookfunction(Speaker.IsInGroup, function(_)
+					return true
+				end)
+			end)
+
+			if ok then
+				Notify("成功", "已绕过", 2, "success")
+				return
+			end
+			Notify("错误", tostring(result7), 3, "error")
+		end,
+	})
+
+	data2.yiTab:Toggle({
+		Value = false,
+		Title = "无法移动",
+		Desc = "人物将移动不了",
+		Callback = function(frozenEnabled)
+			getgenv().FrozenEnabled = frozenEnabled
+			if frozenEnabled then
+				WindUI:Notify({ Content = "", Title = "无法移动已开", Duration = 3 })
+				task.spawn(function()
+					while getgenv().FrozenEnabled do
+						local character = game.Players.LocalPlayer.Character
+						local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+						if humanoid then
+							humanoid.WalkSpeed = 0
+							humanoid.JumpPower = 0
+						end
+						task.wait(0.1)
+					end
+				end)
+				return
+			end
+
+			local character = game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid.WalkSpeed = 16
+				humanoid.JumpPower = 50
+			end
+			WindUI:Notify({ Content = "", Title = "无法移动", Duration = 3 })
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "击杀所有人",
+		Icon = "skull",
+		Desc = "客户端",
+		Callback = function()
+			for _, player in ipairs(game.Players:GetPlayers()) do
+				local humanoid = player ~= game.Players.LocalPlayer
+					and player.Character
+					and player.Character:FindFirstChildOfClass("Humanoid")
+				if humanoid then
+					humanoid.Health = 0
+				end
+			end
+			WindUI:Notify({ Content = "本地效果", Title = "已击杀所有人", Duration = 3 })
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "自杀",
+		Icon = "skull",
+		Callback = function()
+			local character = game.Players.LocalPlayer.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid.Health = 0
+			end
+			WindUI:Notify({ Content = "本地效果", Title = "已自杀", Duration = 3 })
+		end,
+	})
+
+	data2.yiTab:Toggle({
+		Value = false,
+		Title = "获取所有玩家背包",
+		Desc = "拿走玩家的物品",
+		Callback = function(getBackpackEnabled)
+			getgenv().GetBackpackEnabled = getBackpackEnabled
+			if not getBackpackEnabled then
+				WindUI:Notify({
+					Content = "获取所有玩家背包",
+					Title = "已关闭",
+					Duration = 3,
+				})
+				return
+			end
+
+			task.spawn(function()
+				while getgenv().GetBackpackEnabled do
+					for _, child in ipairs(game.Players:GetChildren()) do
+						local backpack = child:FindFirstChild("Backpack")
+						if backpack then
+							for _, child2 in ipairs(backpack:GetChildren()) do
+								if child2:IsA("Tool") then
+									child2.Parent = game.Players.LocalPlayer.Backpack
+								end
+							end
+						end
+						task.wait()
+					end
+					task.wait()
+				end
+			end)
+
+			WindUI:Notify({
+				Content = "获取所有玩家背包",
+				Title = "已开启",
+				Duration = 3,
+			})
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "踏空行走",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Float"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "查看游戏中的所有玩家包括血条",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/G2zb992X", true))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "工具包",
+		Callback = function()
+			loadstring(game:HttpGet("https://cdn.wearedevs.net/scripts/BTools.txt"))()
+		end,
+	})
+
+	local RunService3 = game:GetService("RunService")
+
+	local localPlayer3 = game:GetService("Players").LocalPlayer
+	local data3 = { Enabled = false }
+
+	function ApplyUnlock()
+		pcall(function()
+			if localPlayer3.CameraMode ~= Enum.CameraMode.Classic then
+				localPlayer3.CameraMode = Enum.CameraMode.Classic
+			end
+			localPlayer3.CameraMinZoomDistance = 0.5
+			localPlayer3.CameraMaxZoomDistance = 50
+		end)
+	end
+
+	function EnableUnlock()
+		if data3.Connection then
+			return
+		end
+		data3.Enabled = true
+		ApplyUnlock()
+		data3.Connection = RunService3.RenderStepped:Connect(function()
+			if not data3.Enabled then
+				return
+			end
+			ApplyUnlock()
+		end)
+	end
+
+	function DisableUnlock()
+		data3.Enabled = false
+		if data3.Connection then
+			data3.Connection:Disconnect()
+			data3.Connection = nil
+		end
+	end
+
+	localPlayer3.CharacterAdded:Connect(function()
+		task.wait(0.5)
+		if data3.Enabled then
+			ApplyUnlock()
+		end
+	end)
+
+	data2.yiTab:Toggle({
+		Value = false,
+		Title = "强制第三人称视角",
+		Desc = "第三人视角",
+		Callback = function(value2)
+			if value2 then
+				EnableUnlock()
+				WindUI:Notify({
+					Content = "己强制第三人视角",
+					Title = "成功",
+					Icon = "check",
+					Duration = 2,
+				})
+				return
+			end
+
+			DisableUnlock()
+
+			WindUI:Notify({
+				Content = "视角锁定已解除 (可能需要重进游戏完全恢复)",
+				Title = "关闭",
+				Icon = "info",
+				Duration = 2,
+			})
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "老外传送至玩家身边",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Infinity2346/Tect-Menu/main/Teleport%20Gui.lua"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "删掉道具",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/r4LHK4p0/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "删掉所有道具",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/8HB71Lbj/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "爬墙",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/zXk4Rq2r"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "替身",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/SkrillexMe/SkrillexLoader/main/SkrillexLoadMain"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "人物螺旋上天",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/xV1T3PAi/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "聊天气泡",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/lCEPuiQO/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "获取管理员",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/sZpgTVas"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "死亡笔记",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/dingding123hhh/tt/main/%E6%AD%BB%E4%BA%A1%E7%AC%94%E8%AE%B0%20(1).txt"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "肘人",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/acUSx6XU"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "计算机",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/refs/heads/main/Calculator"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "解锁所有商城动作",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BS58dL/BS/refs/heads/main/解锁所有商城动画.txt"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "越跑越快",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/1379qpalzmtygvezimaliexcvbnqplasdfg/BOOSBS/main/%E7%94%A8%E6%88%B7%E5%90%8D.txt"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "变成车",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/UqDElOpO/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "全饰品(仅自己看得见)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/Catalog"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "R6动作包第二个",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-RobHub-55801"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "后门脚本执行器",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-LALOL-hub-without-hint-19587"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "断腿无头R6",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/The-Strongest-Battlegrounds-tsb-client-sided-headless-and-korblox-74593"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "捕捉动作ID全游戏通用",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/sky2mPTi/raw"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "捕捉音乐ID全游戏通用",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/cD0z8vR1", true))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "猫动作",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/Y1MkBRn3"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "音乐轰炸(部分服务器可用)",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/trYRRWSr"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "在别人身上旋转",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ShutUpJamesTheLoserAlt/hatspin/refs/heads/main/hat"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "扩大武器范围",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Markklol/Script/refs/heads/main/Sword%20Script"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "改服装",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/6X72Mdfs"))()
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "r15-r6",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-R6-Animations-on-R15-16865"))(
+			)
+		end,
+	})
+
+	data2.yiTab:Button({
+		Title = "聊天绕过",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BingusWR/Fechatbypassroblox/refs/heads/main/Fe%20Roblox%20ChatBypass"))(
+			)
+		end,
+	})
+
+	data2.FETab:Paragraph({
+		Title = "FE脚本",
+		Color = "White",
+		Desc = "你可以找自己喜欢的脚本",
+		Image = "sparkles",
+		ImageSize = 20,
+	})
+
+	data2.FETab:Button({
+		Title = "096脚本(仅限r6)",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-FE-SCP-096-36948"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "海绵宝宝(需要饰品)",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fe-Emote-Player-51936"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "Tubers93",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Tufoos93-Gui-V1-153864"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "Coolkid",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Coolkid-gui-2.0-224364"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "1x1x1x1",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/JipYNCht"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "动画中心",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ke9460394-dot/ugik/refs/heads/main/Kenny动画中心.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "变玩家r6",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/XR4sGcgJ"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "fe无碰撞甩飞",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/MelonsStuff/e7b408abcb813525d37e9b7a6bf301c9/raw/6421f9000e90e8a4c2ed57052208acbd6f9648dd/Minigun.txt"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "另一种动画",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fe-Emote-Player-51936"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "仿vr",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/XuozWTqG/raw"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "R63",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Tescalus/Pendulum-Hubs-Source/main/Pendulum%20Hub%20V5.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE大锤",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/3nfhEHQi/raw"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "verity(需要梯子才能运行)",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/Mb49LJyU"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "不知名fe",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/STEVE-916-create/Uhhhhhh/heads/main/source/reanimdev.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE通用隐身",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invisible-script-20557"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "被遗弃访客(只在服务器是r15才能运行)",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/r862rtmj"))()
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE脚本1(不知道需不需要配饰)",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Star-glitcher-by-Black-Hat-63129"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE脚本2(不知道需不需要配饰)",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Sword-glitcher-hat-reanimation-201231"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE脚本3(不知道需不需要配件)",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Sin-Dragon-bug-fixed-by-me-217552"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE脚本4(不知道需不需要配饰)",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Immortality-Lord-Hat-Script-240927"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "FE大运",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/3LD4D0/Crazy-Man-R6/36ec60d16bf8d208c40807aa0fd2662af76a5385/Crazy%20Man%20R6"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "棒球棍",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty43.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "封禁之锤",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Ban%20Hammer"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "放逐者",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Banisher"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "大风战士",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Gale%20Fighter"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "闪电炮",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Lightning%20Cannon"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "摩托车",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Motorcycle"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "狙击手",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Sniper"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "不朽之主",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/MelonsStuff/342631416698bc733c93dbce1fc43371/raw/5b506412e72fbc1b9e9730ae7f096d33bf06e128/ImmortalityLord.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "大锤子",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/MelonsStuff/bc7a020c542be0b7f528a5d8fda5ad52/raw/0db8993dc638613bd91b10fdbceb5c2d0754711e/SledgeHammer.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "杰森",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/MelonsStuff/6203b323781cfb0a7ad35e4e9f60e026/raw/222815c2a4f6ffe38f8ae3965f6b3640c180ab4c/Jason.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "蛇",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/1379qpalzmtygvezimaliexcvbnqplasdfg/1-11-35-80-78-91/refs/heads/main/snake"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "猫娘",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/VCardValidator/r0qc728y34d/main/14_3"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "AK管理员",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Stefanuk12/AK-Admin/main/Client/Main.lua"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "让走路和跳跃变卡(对别人没影响)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/GhostPlayer352/Test4/main/Fe%20Fake%20Lag%20Obfuscator"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "认真反复横跳",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/0Ben1/fe/main/obf_11l7Y131YqJjZ31QmV5L8pI23V02b3191sEg26E75472Wl78Vi8870jRv5txZyL1.lua.txt"))(
+			)
+		end,
+	})
+
+	data2.FETab:Button({
+		Title = "管理员①",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/mgamingpro/HomebrewAdmin/master/Main"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "皮脚本",
+		Callback = function()
+			getgenv().XiaoPi = "皮脚本QQ群1002100032"
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/xiaopi77/xiaopi77/main/QQ1002100032-Roblox-Pi-script.lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "XK",
+		Callback = function()
+			loadstring(game:HttpGet("https://github.com/devslopo/DVES/raw/main/XK%20Hub"))()
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "窗脚本中心",
+		Callback = function()
+			loadstring(game:HttpGet("https://githubusercontent.com/pl11451481mvcxz/chuangjiaobenzhongxin/raw/refs/heads/main/Script.lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "窗脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/nb/refs/heads/main/%E7%AA%97%E8%84%9A%E6%9C%AC%E5%8A%A0%E8%BD%BD%E5%99%A8.lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "叶脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/roblox-ye/QQ515966991/refs/heads/main/ROBLOX-CNVIP-XIAOYE.lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "夜脚本",
+		Callback = function()
+			loadstring(game:HttpGet(
+				"https://raw.githubusercontent.com/61646764343/ye-script/refs/heads/main/ye%20script.lua",
+				true
+			))()
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "情云脚本中心",
+		Callback = function()
+			loadstring(utf8.char((function()
+				return table.unpack({
+					108, 111, 97, 100, 115, 116, 114, 105, 110, 103, 40, 103, 97, 109, 101,
+					58, 72, 116, 116, 112, 71, 101, 116, 40, 34, 104, 116, 116, 112, 115,
+					58, 47, 47, 114, 97, 119, 46, 103, 105, 116, 104, 117, 98, 117, 115, 101,
+					114, 99, 111, 110, 116, 101, 110, 116, 46, 99, 111, 109, 47, 67, 104,
+					105, 110, 97, 81, 89, 47, 45, 47, 109, 97, 105, 110, 47, 37, 69, 54, 37,
+					56, 51, 37, 56, 53, 37, 69, 52, 37, 66, 65, 37, 57, 49, 34, 41, 41, 40,
+					41,
+				})
+			end)()))()
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "ROB",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Zyb150933/ROB/refs/heads/main/ROB.V2"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "黑白脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/tfcygvunbind/Apple/main/黑白脚本加载器"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "大司马(V6)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/whenheer/dasimav6/refs/heads/main/dasimaV6.txt"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "落叶中心",
+		Callback = function()
+			getgenv().LS = "落叶中心"
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/krlpl/Deciduous-center-LS/main/%E8%90%BD%E5%8F%B6%E4%B8%AD%E5%BF%83%E6%B7%B7%E6%B7%86.txt"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "沙脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Yb666TX-Free-YDYS/main/ShuHUB.lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "XA",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Xingdiandian/Script3/rw/penu/LoadiQ192095711/lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "导管脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/CheekSB/X-pro/refs/heads/main/SBX(Pro).lua"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "XK脚本中心",
+		Callback = function()
+			loadstring('loadstring(game:HttpGet("https://raw.githubusercontent.com/BINjiaobzx6/BINjiao/main/XK.TXT"))()\n')(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "BS脚本轻量版",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/vbxfhcd/BS/refs/heads/main/BS-loves_you.txt"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "LS",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ererlong0/LS/refs/heads/main/LSLSLSakura.luau"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "RB",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/Yungengxin/roblox/refs/heads/main/Rb-Hub"))(
+			)
+		end,
+	})
+
+	data2.ScriptTab:Button({
+		Title = "恐脚本",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/QQ3999698324.NB"))(
+			)
+		end,
+	})
+
+	data2.UITab:Paragraph({
+		Title = "UI界面设置",
+		Color = "White",
+		Desc = "可以设置ui界面什么的",
+		Image = "settings",
+		ImageSize = 20,
+	})
+
+	data2.UITab:Input({
+		Value = "",
+		Title = "设置背景",
+		Desc = "输入你的图片ID",
+		Placeholder = "输入 rbxassetid:// 图片ID",
+		Callback = function(content)
+			if content ~= "" then
+				local text = "rbxassetid://" .. content
+				pcall(function()
+					window:SetBackgroundImage(text)
+				end)
+				WindUI:Notify({
+					Title = "背景已更改",
+					Icon = "check",
+					Duration = 3,
+					Content = "新背景：rbxassetid://" .. content,
+				})
+			end
+		end,
+	})
+
+	data2.UITab:Dropdown({
+		Value = "Dark",
+		Title = "选择主题",
+		Desc = "切换UI主题",
+		Values = {
+			"Dark", "Light", "Rose", "Sky", "Emerald", "Amber", "Indigo", "Violet", "plant",
+			"Monokalpro", "Crimson", "Rainbow",
+		},
+		Callback = function(value2)
+			WindUI:SetTheme(value2)
+		end,
+	})
+
+	local data4 = {
+		["无背景"] = "",
+		["蓝色系少女"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/E7B068E4-0859-420F-A6B1-AF519C804C39.png",
+		["猫听音乐"] = "rbxassetid://132372937787351",
+		["蓝色系猫娘"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/FB28370F-CEA8-4CC6-A6E0-51B7DF9071D3.png",
+		["王不见王(培根)"] = "rbxassetid://81777697696761",
+		["蓝色系少女2"] = "https://raw.githubusercontent.com/ylt410/Liquid-glass-script/refs/heads/main/IMG_3672.jpeg",
+		["培根"] = "rbxassetid://104348365371258",
+	}
+
+	data2.UITab:Dropdown({
+		Title = "UI背景图片",
+		Desc = "选择背景图片",
+		Values = (function()
+			local list2 = {}
+			for key, _ in pairs(data4) do
+				table.insert(list2, key)
+			end
+			return list2
+		end)(),
+		Callback = function(content)
+			local text = data4[content]
+			if text == nil then
+				return
+			end
+
+			task.spawn(function()
+				if text == "" then
+					pcall(function()
+						window:SetBackgroundImage("")
+						window:SetBackgroundImageTransparency(1)
+					end)
+					WindUI:Notify({
+						Content = "已切换背景: 无背景",
+						Title = "成功",
+						Icon = "check",
+					})
+					return
+				end
+
+				if string.find(text, "rbxassetid://") then
+					pcall(function()
+						window:SetBackgroundImage(text)
+						window:SetBackgroundImageTransparency(0.45)
+					end)
+					WindUI:Notify({
+						Title = "成功",
+						Icon = "check",
+						Content = "已切换背景: " .. content,
+					})
+					return
+				end
+
+				if not (getcustomasset and writefile) then
+					WindUI:Notify({
+						Content = "当前执行器不支持本地缓存",
+						Title = "不支持",
+						Icon = "x",
+						Duration = 3,
+					})
+					return
+				end
+
+				local ok, result7 = pcall(function()
+					if isfolder and not isfolder("ChickenBeachChickenTech_Data") then
+						makefolder("ChickenBeachChickenTech_Data")
+					end
+					local match = text:match("%.(%w+)$") or "png"
+					local text2 = "windui_bg_" .. tostring(content):gsub("[^%w]", "_") .. "."
+						.. match
+					local text3 = "ChickenBeachChickenTech_Data/" .. text2
+					if not isfile or not isfile(text3) then
+						writefile(text3, game:HttpGet(text))
+					end
+					return getcustomasset(text3)
+				end)
+
+				if not (ok and result7) then
+					WindUI:Notify({
+						Content = "可能是网络或格式问题",
+						Title = "图片加载失败",
+						Icon = "x",
+						Duration = 3,
+					})
+					return
+				end
+
+				pcall(function()
+					window:SetBackgroundImage(result7)
+					window:SetBackgroundImageTransparency(0.45)
+				end)
+				WindUI:Notify({
+					Title = "成功",
+					Icon = "check",
+					Content = "已切换背景: " .. content,
+				})
+			end)
+		end,
+	})
+
+	data2.UITab:Slider({
+		Title = "窗口透明度",
+		Desc = "调节窗口背景透明度",
+		Step = 0.05,
+		Value = { Min = 0, Max = 1, Default = 0 },
+		Callback = function(value2)
+			window:SetBackgroundTransparency(value2)
+			window:SetBackgroundImageTransparency(value2)
+		end,
+	})
+
+	data2.UITab:Button({
+		Title = "完全透明",
+		Callback = function()
+			window:SetBackgroundTransparency(1)
+			window:SetBackgroundImageTransparency(1)
+		end,
+	})
+
+	data2.UITab:Button({
+		Title = "半透明",
+		Callback = function()
+			window:SetBackgroundTransparency(0.5)
+			window:SetBackgroundImageTransparency(0.5)
+		end,
+	})
+
+	data2.UITab:Button({
+		Title = "恢复不透明",
+		Callback = function()
+			window:SetBackgroundTransparency(0)
+			window:SetBackgroundImageTransparency(0)
+		end,
+	})
+
+	local default = Color3.fromRGB(235, 235, 235)
+	local value2 = false
+
+	local function func7()
+		if not value2 then
+			return
+		end
+		local mainContainer = window.UIElements
+			and (window.UIElements.MainContainer or window.UIElements.Main)
+		if not mainContainer then
+			return
+		end
+		for _, descendant in ipairs(mainContainer:GetDescendants()) do
+			if descendant:IsA("TextLabel")
+				or descendant:IsA("TextButton")
+				or descendant:IsA("TextBox")
+			then
+				pcall(function()
+					descendant.TextColor3 = default
+				end)
+			end
+		end
+	end
+
+	local function func8()
+		local mainContainer = window.UIElements
+			and (window.UIElements.MainContainer or window.UIElements.Main)
+		if not mainContainer then
+			return
+		end
+		for _, descendant in ipairs(mainContainer:GetDescendants()) do
+			if descendant:IsA("TextLabel")
+				or descendant:IsA("TextButton")
+				or descendant:IsA("TextBox")
+			then
+				pcall(function()
+					if not descendant.RichText then
+						descendant.TextColor3 = Color3.fromRGB(255, 255, 255)
+					end
+				end)
+			end
+		end
+	end
+
+	task.spawn(function()
+		while task.wait(1) do
+			if value2 then
+				pcall(func7)
+			end
+		end
+	end)
+
+	data2.UITab:Section({ Title = "ui字体颜色自定义" })
+
+	data2.UITab:Colorpicker({
+		Title = "字体颜色",
+		Default = default,
+		Callback = function(object)
+			default = object
+			if not value2 then
+				WindUI:Notify({
+					Content = "已选择颜色",
+					Title = "提示",
+					Icon = "info",
+					Duration = 2,
+				})
+				return
+			end
+			func7()
+			pcall(function()
+				if not writefile then
+					return
+				end
+				writefile(
+					"XF_FontColor.txt",
+					string.format(
+						"%d,%d,%d",
+						math.floor(object.R * 255),
+						math.floor(object.G * 255),
+						math.floor(object.B * 255)
+					)
+				)
+			end)
+			WindUI:Notify({
+				Content = "颜色已更新",
+				Title = "提示",
+				Icon = "info",
+				Duration = 2,
+			})
+		end,
+	})
+
+	data2.UITab:Toggle({
+		Title = "启用自定义字体颜色",
+		Value = value2,
+		Callback = function(value3)
+			value2 = value3
+			if value3 then
+				func7()
+				WindUI:Notify({
+					Content = "已启用自定义",
+					Title = "字体颜色",
+					Icon = "check",
+					Duration = 2,
+				})
+				return
+			end
+
+			func8()
+
+			pcall(function()
+				if WindUI.SetTheme then
+					WindUI:SetTheme("Dark")
+				end
+			end)
+
+			WindUI:Notify({
+				Content = "已恢复默认",
+				Title = "字体颜色",
+				Icon = "x",
+				Duration = 2,
+			})
+		end,
+	})
+
+	data2.serverTab:Paragraph({
+		Title = "服务器脚本",
+		Color = "White",
+		Desc = "不是我做的",
+		Image = "server",
+		ImageSize = 20,
+	})
+
+	data2.serverTab:Section({ Title = "gb", Icon = "clock-3" })
+
+	data2.serverTab:Button({
+		Title = "经典大黄牙",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/Yellowtooth/refs/heads/main/GB.HUB"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "柳叶V5.31(免费版)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/Legio197/refs/heads/main/Skin_GB_v5.31.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "军团包检测",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/Legio197/refs/heads/main/GBHUB.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "清风(可能已失效)",
+		Callback = function()
+			getgenv().SCRIPT_KEY = ""
+			loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/public/8d36cbb0e44bb4a4a844499c7f7140bc7734f8072eebf59a4d4784773bf17dfa/download"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "GB害人精(可能已失效)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/sleenndn/Sleenndn-/refs/heads/main/cnm"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "甩飞",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/xOXIJXr9/raw"))()
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "绕过飞行",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/gbfly/refs/heads/main/fly.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "监狱人生", Icon = "user" })
+
+	data2.serverTab:Button({
+		Title = "删除门",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/Q1107181697/main/Roor%20.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "监狱人生①",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/f34p9fh3a4/.xyz/refs/heads/main/loader.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "监狱人生②",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/nlzzpro/rscripts/refs/heads/main/prisonlife"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "最强战场", Icon = "swords" })
+
+	data2.serverTab:Button({
+		Title = "vexonhub最强脚本（需要解卡）",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/DiosDi/VexonHub/refs/heads/main/VexonHub"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "TSB①",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ke9460394-dot/ugik/refs/heads/main/phantasm.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "跟随地下(可能已失效)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/cytj777i/Deliver-through-the-wall-perspective/main/天下布武"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "远程打人",
+		Callback = function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/The-Strongest-Battlegrounds-SION-ELTNAM-ATLASIA-61168"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "自动刷人头(可能已失效)",
+		Callback = function()
+			loadstring(game:HttpGet("https://gitlab.com/zkay404-group/ProjectYielding/-/raw/main/ZKPublicFarm"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "虚空秒杀",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/REPoaFWC/raw", true))()
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "全自动刷糖果",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/sZlV9J1W/raw"))()
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "TSB降低延迟",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/HaTapLamScript/MAMBO-PROJECT/refs/heads/main/Script/TSB/Antilag.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "Revenant(旧版)",
+		Callback = function()
+			loadstring(game:HttpGet("https://gist.githubusercontent.com/Jskfhggjxu/a577ec903b97551b55a0464fcb53a441/raw/f3e4ca37d0266904c2fb3cb581909e6059797a68/rtsb"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "Revenant(新版)",
+		Callback = function()
+			loadstring(game:HttpGet("https://revenant.best/loader"))()
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "MOONDIETY",
+		Callback = function()
+			loadstring(game:HttpGet("https://moondiety.com/loader"))()
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "doors", Icon = "door-closed" })
+
+	data2.serverTab:Button({
+		Title = "Doors①",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxPikaa/AbysallContinued/refs/heads/main/DOORS"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "Doors②",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/KINGHUB01/BlackKing-obf/main/Doors%20Blackking%20And%20BobHub"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "Doors③",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/atnew2025/Chinese-scripts/refs/heads/main/mshax(prohax).txt"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "竞争对手", Icon = "user-round" })
+
+	data2.serverTab:Button({
+		Title = "XK竞争对手",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/SyndromeXph/XK-Script/refs/heads/main/RIVALS.luau"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "竞争对手②",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/W1lteGameYT/W1lteGame-Hub-Best-Rivals-Aimbot-Script-NO-KEY-/refs/heads/main/script"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "偷走一个蛋", Icon = "egg" })
+
+	data2.serverTab:Button({
+		Title = "XK偷走一个蛋",
+		Callback = function()
+			loadstring(game:HttpGet("https://flowauth.net/v1/loaders/96375b1fd63f4db25d72e74746853b27.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "偷走一个蛋②",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/qq122565661/-/refs/heads/main/%E8%84%9A%E6%AD%A5.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "MM2", Icon = "slice" })
+
+	data2.serverTab:Button({
+		Title = "MM2①",
+		Callback = function()
+			loadstring(game:HttpGet("https://onyxscripts.xyz"))()
+		end,
+	})
+
+	data2.serverTab:Section({ Title = "被遗弃", Icon = "eye" })
+
+	data2.serverTab:Button({
+		Title = "被遗弃［殺脚本］",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/SyndromeXph/Feng-Yu/refs/heads/main/Main.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "被遗弃［Vex］",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/cvjhvc/vexsaken/refs/heads/main/vex-main.loader"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "被遗弃［国外的功能少］",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/RealTTJY/Studio.Hub/refs/heads/main/APIs/M.lua"))(
+			)
+		end,
+	})
+
+	data2.serverTab:Button({
+		Title = "被遗弃①",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/7umXKinA/raw"))()
+		end,
+	})
+
+	data2.PicturequalityTab:Button({
+		Title = "光影",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/arzRCgwS"))()
+		end,
+	})
+
+	data2.PicturequalityTab:Button({
+		Title = "光影2",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/MZEEN2424/Graphics/main/Graphics.xml"))(
+			)
+		end,
+	})
+
+	data2.PicturequalityTab:Button({
+		Title = "解帧率",
+		Callback = function()
+			loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-FpsBoost-9260"))()
+		end,
+	})
+
+	data2.ExecuteTab:Paragraph({
+		Title = "注入器",
+		Color = "White",
+		Desc = "",
+		Image = "gavel",
+		ImageSize = 20,
+	})
+
+	data2.ExecuteTab:Button({
+		Title = "忍者注入器",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/ke9460394-dot/ugik/refs/heads/main/忍者.lua"))(
+			)
+		end,
+	})
+
+	data2.ExecuteTab:Button({
+		Title = "阿尔宙斯注入器",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/AZYsGithub/chillz-workshop/main/Arceus%20X%20V3"))(
+			)
+		end,
+	})
+
+	local result7 = data2.informationTab:Section({
+		Title = "查看信息与公告",
+		Icon = "info",
+		Opened = true,
+		Collapsible = false,
+	})
+	result7:Paragraph({
+		Title = "公告与信息",
+		Desc = "",
+		Image = "info",
+		ImageSize = 20,
+		Color = Color3.fromHex("#9D00FF"),
+	})
+
+	result7:Button({
+		Title = "如果去掉了ObsidianUI你想弄回来话就在B站私信",
+		Icon = "eye",
+		Callback = function() end,
+	})
+
+	result7:Paragraph({
+		Title = "你觉得我这个脚本制作版不错的话就关注我吧",
+		Desc = "信息",
+		Image = "rbxassetid://71024334944141",
+		ImageSize = 50,
+		ThumbnailSize = 210,
+		Thumbnail = "rbxassetid://90738680026244",
+		Buttons = {
+			{
+				Icon = "copy",
+				Variant = "Primary",
+				Title = gradient(
+					"想制作的就复制QQ群",
+					Color3.fromHex("#000000"),
+					Color3.fromHex("#000000")
+				),
+				Callback = function()
+					setclipboard("1107181697")
+					WindUI:Notify({
+						Content = "QQ 群号已复制",
+						Title = "复制成功",
+						Duration = 2,
+					})
+				end,
+			},
+			{
+				Icon = "copy",
+				Variant = "Primary",
+				Title = gradient(
+					"复制作者的名字",
+					Color3.fromHex("#000000"),
+					Color3.fromHex("#000000")
+				),
+				Callback = function()
+					setclipboard("依旧培根头")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Icon = "copy",
+				Variant = "Primary",
+				Title = gradient("滚木", Color3.fromHex("#000000"), Color3.fromHex("#000000")),
+				Callback = function()
+					setclipboard("棍木")
+					WindUI:Notify({ Content = "棍木", Title = "复制成功", Duration = 2 })
+				end,
+			},
+		},
+	})
+
+	result7:Paragraph({
+		Title = "混淆器网站",
+		Desc = "信息",
+		Image = "rbxassetid://71024334944141",
+		ImageSize = 50,
+		ThumbnailSize = 360,
+		Thumbnail = "rbxassetid://132372937787351",
+		Buttons = {
+			{
+				Title = "复制wearedevs.net",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://wearedevs.net/obfuscator")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制免费Luraph",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://junkie-development.de/")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制Luraph",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://lura.ph/")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制moonveil",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://moonveil.cc")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制luauforge(强度太低了)",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://luauforge.ccwu.cc/")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制ylt410",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://ylt410.github.io/prometheus-yecloud/")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制keysmao",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://keysmao.com/obfuscate")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制goofyscator",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard("https://goofyscator.lua.cz/")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+		},
+	})
+
+-- https://leakd.fr
+	result7:Paragraph({
+		Title = "反混淆(dc)",
+		Desc = "信息",
+		Image = "rbxassetid://104348365371258",
+		ImageSize = 50,
+		ThumbnailSize = 360,
+		Thumbnail = "rbxassetid://104348365371258",
+		Buttons = {
+			{
+				Title = "复制Moonsec V3",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard(".gg/25ms")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+			{
+				Title = "复制WeAreDabs",
+				Icon = "copy",
+				Variant = "Primary",
+				Callback = function()
+					setclipboard(".gg/threaded")
+					WindUI:Notify({ Content = "已复制", Title = "复制成功", Duration = 2 })
+				end,
+			},
+		},
+	})
+
+	local HttpService = game:GetService("HttpService")
+	local TeleportService = game:GetService("TeleportService")
+	local Players2 = game:GetService("Players")
+
+	local localPlayer4 = Players2.LocalPlayer
+
+	local function func9(text)
+		local text2 = string.format(
+			"https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=%s&limit=100",
+			game.PlaceId,
+			text
+		)
+		local ok, result8 = pcall(function()
+			return HttpService:JSONDecode(game:HttpGet(text2))
+		end)
+		if ok and result8 and result8.data then
+			return result8.data
+		end
+		return nil
+	end
+
+	local function func10()
+		local data5 = func9("Asc")
+		if not data5 then
+			return WindUI:Notify({
+				Content = "获取服务器列表失败",
+				Title = "错误",
+				Icon = "alert-triangle",
+				Duration = 3,
+			})
+		end
+
+		for _, item in ipairs(data5) do
+			if item.playing < item.maxPlayers then
+				WindUI:Notify({
+					Title = "服务器跳转",
+					Icon = "users",
+					Duration = 3,
+					Content = string.format(
+						"正在加入人少服务器 (%d/%d)",
+						item.playing,
+						item.maxPlayers
+					),
+				})
+				task.wait(1)
+				TeleportService:TeleportToPlaceInstance(game.PlaceId, item.id, localPlayer4)
+				return
+			end
+		end
+
+		WindUI:Notify({
+			Content = "没有找到可加入的服务器",
+			Title = "错误",
+			Icon = "alert-triangle",
+			Duration = 3,
+		})
+	end
+
+	local function func11()
+		local data5 = func9("Desc")
+		if not data5 then
+			return WindUI:Notify({
+				Content = "获取服务器列表失败",
+				Title = "错误",
+				Icon = "alert-triangle",
+				Duration = 3,
+			})
+		end
+
+		for _, item in ipairs(data5) do
+			if item.playing < item.maxPlayers then
+				WindUI:Notify({
+					Title = "服务器跳转",
+					Icon = "users",
+					Duration = 3,
+					Content = string.format(
+						"正在加入人多服务器 (%d/%d)",
+						item.playing,
+						item.maxPlayers
+					),
+				})
+				task.wait(1)
+				TeleportService:TeleportToPlaceInstance(game.PlaceId, item.id, localPlayer4)
+				return
+			end
+		end
+
+		WindUI:Notify({
+			Content = "没有找到可加入的服务器",
+			Title = "错误",
+			Icon = "alert-triangle",
+			Duration = 3,
+		})
+	end
+
+	local function func12()
+		WindUI:Notify({
+			Content = "正在重新加入当前服务器...",
+			Title = "服务器跳转",
+			Icon = "refresh-cw",
+			Duration = 3,
+		})
+		task.wait(1)
+		TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, localPlayer4)
+	end
+
+	local result8 = data2.informationTab:Section({
+		Title = "服务器跳转与服务器信息",
+		Icon = "server",
+		Opened = true,
+		Collapsible = false,
+	})
+
+	result8:Button({
+		Title = "加入最少人服务器",
+		Icon = "users",
+		Desc = "传送到当前游戏人数最少的服务器",
+		Callback = function()
+			func10()
+		end,
+	})
+
+	result8:Button({
+		Title = "加入最多人服务器",
+		Icon = "users",
+		Desc = "传送到当前游戏人数最多的服务器",
+		Callback = function()
+			func11()
+		end,
+	})
+
+	result8:Button({
+		Title = "重新加入服务器",
+		Icon = "refresh-cw",
+		Desc = "重新加入当前所在的服务器",
+		Callback = function()
+			func12()
+		end,
+	})
+
+	result8:Divider()
+
+	result8:Paragraph({
+		Title = "服务器ID:",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = game.JobId ~= "" and game.JobId or "服务器",
+	})
+
+	result8:Paragraph({
+		Title = "服务器位置ID:",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = tostring(game.PlaceId),
+	})
+
+	result8:Paragraph({
+		Title = "服务器在线人数:",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = tostring(#Players2:GetPlayers()),
+	})
+
+	local result9 = data2.informationTab:Section({
+		Title = "脚本信息",
+		Icon = "eye",
+		Opened = true,
+		Collapsible = false,
+	})
+	result9:Button({ Title = "脚本是制作", Callback = function() end })
+
+	local function func13()
+		if syn then
+			return "Synapse"
+		end
+		if KRNL_LOADED then
+			return "Krnl"
+		end
+		if Delta then
+			return "Delta"
+		end
+		if Fluxus then
+			return "Fluxus"
+		end
+		if is_sirhurt_closure then
+			return "SirHurt"
+		end
+		if secure_load then
+			return "Sentinel"
+		end
+		if getexecutorname then
+			return getexecutorname()
+		end
+
+		return "未知执行器"
+	end
+
+	local result10 = func13()
+	result9:Paragraph({
+		Title = "当前注入器",
+		Desc = result10 == "未知执行器" and "如果没有显示名字，说明是冷门注入器" or "执行器: " .. result10,
+	})
+
+	result9:Paragraph({
+		Title = "用户名",
+		Image = "rbxassetid://71024334944141",
+		ImageSize = 50,
+		ThumbnailSize = 100,
+		Thumbnail = "rbxassetid://129260712070622",
+		Desc = game.Players.LocalPlayer.Name,
+		Buttons = {},
+	})
+
+	local text = "不支持获取"
+	pcall(function()
+		text = game:GetService("RbxAnalyticsService"):GetClientId()
+	end)
+	local number2 = math.floor(game.Players.LocalPlayer.AccountAge)
+	local number3 = math.floor(number2 / 365)
+
+	result9:Paragraph({
+		Title = "客户端ID:",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = tostring(text),
+	})
+
+	result9:Paragraph({ Title = "地区:", Desc = "TW", ImageSize = 20, ThumbnailSize = 120 })
+	result9:Paragraph({ Title = "语言:", Desc = "zh-cn", ImageSize = 20, ThumbnailSize = 120 })
+
+	result9:Paragraph({
+		Title = "账户年龄(天):",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = tostring(number2),
+	})
+
+	result9:Paragraph({
+		Title = "账户年龄(年):",
+		ImageSize = 20,
+		ThumbnailSize = 120,
+		Desc = tostring(number3),
+	})
+
+	local Players3 = game:GetService("Players")
+
+	local localPlayer5 = Players3.LocalPlayer
+
+	local function getMatches(child)
+		return child:IsA("Accessory")
+			or child:IsA("Shirt")
+			or child:IsA("Pants")
+			or child:IsA("ShirtGraphic")
+			or child:IsA("BodyColors")
+			or child:IsA("CharacterMesh")
+	end
+
+	local function func14(name)
+		return ({
+			HatAttachment = "Head",
+			HairAttachment = "Head",
+			FaceFrontAttachment = "Head",
+			FaceCenterAttachment = "Head",
+			FaceBackAttachment = "Head",
+			NeckAttachment = "UpperTorso",
+			ShoulderAttachment = "UpperTorso",
+			BackAttachment = "UpperTorso",
+			WaistCenterAttachment = "LowerTorso",
+			WaistFrontAttachment = "LowerTorso",
+			WaistBackAttachment = "LowerTorso",
+			LeftCollarAttachment = "UpperTorso",
+			RightCollarAttachment = "UpperTorso",
+			FrontAttachment = "UpperTorso",
+		})[name]
+	end
+
+	local function getUpperTorso(parent, childName)
+		return parent:FindFirstChild(childName)
+			or parent:FindFirstChild("UpperTorso")
+			or parent:FindFirstChild("Torso")
+			or parent:FindFirstChild("Head")
+	end
+
+	local function func15(object, parent)
+		if not object:FindFirstChild("Handle") then
+			return false
+		end
+
+		local descendant
+		for _, descendant2 in ipairs(object:GetDescendants()) do
+			if descendant2:IsA("Attachment") then
+				descendant = descendant2
+				break
+			end
+		end
+
+		local part1 = getUpperTorso(parent, descendant and func14(descendant.Name) or "Head")
+		if not part1 then
+			return false
+		end
+		local clone = object:Clone()
+		clone.Parent = parent
+
+		local handle = clone:FindFirstChild("Handle")
+		if not handle then
+			clone:Destroy()
+			return false
+		end
+
+		for _, child in ipairs(handle:GetChildren()) do
+			if child:IsA("Weld") or child:IsA("WeldConstraint") then
+				child:Destroy()
+			end
+		end
+
+		local descendant2
+		for _, descendant3 in ipairs(clone:GetDescendants()) do
+			if descendant3:IsA("Attachment") then
+				descendant2 = descendant3
+				break
+			end
+		end
+
+		local firstChild
+		if descendant2 then
+			firstChild = part1:FindFirstChild(descendant2.Name)
+			if not firstChild and descendant2.Name == "HatAttachment" then
+				firstChild = part1:FindFirstChild("HairAttachment")
+			end
+			if not firstChild and descendant2.Name == "HairAttachment" then
+				firstChild = part1:FindFirstChild("HatAttachment")
+			end
+		end
+
+		if firstChild then
+			if not firstChild then
+				clone:Destroy()
+				return false
+			end
+			if descendant2 then
+				handle.CFrame = part1.CFrame * firstChild.CFrame * descendant2.CFrame:Inverse()
+			end
+		else
+			for _, child in ipairs(part1:GetChildren()) do
+				if child:IsA("Attachment") then
+					firstChild = child
+					break
+				end
+			end
+			if not firstChild then
+				clone:Destroy()
+				return false
+			end
+			if descendant2 then
+				handle.CFrame = part1.CFrame * firstChild.CFrame * descendant2.CFrame:Inverse()
+			end
+		end
+
+		local accessoryWeld = Instance.new("Weld")
+		accessoryWeld.Name = "AccessoryWeld"
+		accessoryWeld.Part0 = handle
+		accessoryWeld.Part1 = part1
+		accessoryWeld.C0 = descendant2 and descendant2.CFrame or CFrame.new()
+		accessoryWeld.C1 = firstChild.CFrame
+		accessoryWeld.Parent = handle
+
+		return true
+	end
+
+	local function func16(humanoid, humanoid2)
+		if not humanoid or not humanoid2 then
+			return
+		end
+
+		for _, childName in ipairs({
+			"BodyDepthScale",
+			"BodyHeightScale",
+			"BodyWidthScale",
+			"BodyProportionScale",
+			"HeadScale",
+		}) do
+			local firstChild = humanoid2:FindFirstChild(childName)
+			local firstChild2 = humanoid:FindFirstChild(childName)
+			if firstChild and firstChild2 then
+				firstChild2.Value = firstChild.Value
+			end
+		end
+	end
+
+	local function func17(player)
+		local character = localPlayer5.Character
+		if not character then
+			WindUI:Notify({ Content = "你还没有角色", Title = "错误", Duration = 3 })
+			return
+		end
+
+		local character2 = player.Character
+		if not character2 then
+			WindUI:Notify({
+				Content = "目标玩家还没有角色",
+				Title = "错误",
+				Duration = 3,
+			})
+			return
+		end
+
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid then
+			WindUI:Notify({ Content = "找不到 Humanoid", Title = "错误", Duration = 3 })
+			return
+		end
+		local humanoid2 = character2:FindFirstChildOfClass("Humanoid")
+		func16(humanoid, humanoid2)
+
+		local childClones = {}
+		for _, child in ipairs(character:GetChildren()) do
+			if getMatches(child) then
+				table.insert(childClones, child:Clone())
+			end
+		end
+
+		for _, child in ipairs(character:GetChildren()) do
+			if getMatches(child) then
+				child:Destroy()
+			end
+		end
+
+		local count2 = 0
+		local count3 = 0
+		for _, child in ipairs(character2:GetChildren()) do
+			if not getMatches(child) then
+				continue
+			end
+
+			local ok
+			if child:IsA("Accessory") then
+				ok = pcall(func15, child, character)
+			else
+				ok = pcall(function()
+					child:Clone().Parent = character
+				end)
+			end
+
+			if ok then
+				count2 += 1
+			else
+				count3 += 1
+			end
+		end
+
+		if count2 == 0 then
+			for _, childClone in ipairs(childClones) do
+				childClone.Parent = character
+			end
+			WindUI:Notify({
+				Content = "目标物品都无法使用，已还原",
+				Title = "失败",
+				Duration = 4,
+			})
+			return
+		end
+
+		WindUI:Notify({
+			Title = "完成",
+			Duration = 3,
+			Content = ("复制 %d，跳过 %d"):format(count2, count3),
+		})
+	end
+
+	local function func18()
+		local names = {}
+		for _, player in ipairs(Players3:GetPlayers()) do
+			if player ~= localPlayer5 then
+				table.insert(names, player.Name)
+			end
+		end
+		return names
+	end
+
+	local childName
+	local result11 = data2.DisguiseTab:Dropdown({
+		Title = "选择目标玩家",
+		AllowNone = true,
+		Multi = false,
+		Values = func18(),
+		Callback = function(value3)
+			childName = value3
+		end,
+	})
+
+	data2.DisguiseTab:Button({
+		Title = "刷新玩家列表",
+		Callback = function()
+			result11:Refresh(func18(), true)
+			WindUI:Notify({ Content = "玩家列表已更新", Title = "已刷新", Duration = 2 })
+		end,
+	})
+
+	data2.DisguiseTab:Button({
+		Title = "伪装玩家（只在r6服务器才可以）",
+		Callback = function()
+			if not childName then
+				WindUI:Notify({
+					Content = "请先选择目标玩家",
+					Title = "错误",
+					Duration = 3,
+				})
+				return
+			end
+			local firstChild = Players3:FindFirstChild(childName)
+			if firstChild then
+				func17(firstChild)
+				return
+			end
+			WindUI:Notify({ Content = "找不到玩家", Title = "错误", Duration = 3 })
+		end,
+	})
+
+	data2.DisguiseTab:Button({
+		Title = "还原自己的外观",
+		Callback = function()
+			localPlayer5:LoadCharacter()
+			WindUI:Notify({ Content = "角色已重新加载", Title = "已还原", Duration = 2 })
+		end,
+	})
+
+	local Players4 = game:GetService("Players")
+	local RunService4 = game:GetService("RunService")
+	local StarterGui2 = game:GetService("StarterGui")
+
+	local localPlayer6 = Players4.LocalPlayer
+
+	local Workspace = game:GetService("Workspace")
+
+	local data5 = { LoopTeleport = false, dropdown = {} }
+	local childName2 = ""
+	local number4 = 3
+	local number5 = 4
+
+	local function func19(title, text2, icon, duration)
+		pcall(function()
+			StarterGui2:SetCore("SendNotification", {
+				Title = title,
+				Text = text2,
+				Icon = icon or "rbxassetid://71024334944141",
+				Duration = duration or 3,
+			})
+		end)
+	end
+
+	local function func20()
+		local list2 = {}
+		for _, player in ipairs(Players4:GetPlayers()) do
+			if player ~= localPlayer6 then
+				table.insert(list2, player.Name)
+			end
+		end
+		if #list2 == 0 then
+			table.insert(list2, "无在线玩家")
+		end
+		return list2
+	end
+
+	local function func21(playernamedied)
+		if not playernamedied or playernamedied == "" or playernamedied == "无其他玩家" then
+			return
+		end
+		local playernamedied2 = { playernamedied }
+
+		local Players5 = game:GetService("Players")
+
+		local localPlayer7 = Players5.LocalPlayer
+		local flag3 = false
+
+		local function func22(text2)
+			local text3 = text2:lower()
+			if text3 == "all" or text3 == "others" then
+				flag3 = true
+				return
+			end
+
+			if text3 == "random" then
+				local players = Players5:GetPlayers()
+				if table.find(players, localPlayer7) then
+					table.remove(players, table.find(players, localPlayer7))
+				end
+				return players[math.random(#players)]
+			end
+
+			if text3 == "random" or text3 == "all" or text3 == "others" then
+				return
+			end
+
+			for _, player in next, Players5:GetPlayers() do
+				if player ~= localPlayer7 then
+					if player.Name:lower():match("^" .. text3) then
+						return player
+					end
+					if player.DisplayName:lower():match("^" .. text3) then
+						return player
+					end
+				end
+			end
+		end
+
+		local function func23(player)
+			local character = localPlayer7.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local rootPart = humanoid and humanoid.RootPart
+			local character2 = player.Character
+			local humanoid2
+			if character2:FindFirstChildOfClass("Humanoid") then
+				humanoid2 = character2:FindFirstChildOfClass("Humanoid")
+			end
+
+			local rootPart2
+			if humanoid2 and humanoid2.RootPart then
+				rootPart2 = humanoid2.RootPart
+			end
+
+			local cameraSubject
+			if character2:FindFirstChild("Head") then
+				cameraSubject = character2.Head
+			end
+
+			local accessory
+			if character2:FindFirstChildOfClass("Accessory") then
+				accessory = character2:FindFirstChildOfClass("Accessory")
+			end
+
+			local cameraSubject2
+			if accessory and accessory:FindFirstChild("Handle") then
+				cameraSubject2 = accessory.Handle
+			end
+
+			if character and humanoid and rootPart then
+				if rootPart.Velocity.Magnitude < 50 then
+					getgenv().OldPos = rootPart.CFrame
+				end
+				if humanoid2 and humanoid2.Sit and not flag3 then
+					func19("窗", "玩家消失，已停止", "rbxassetid://71024334944141", 3)
+					return
+				end
+
+				if cameraSubject then
+					workspace.CurrentCamera.CameraSubject = cameraSubject
+				elseif not cameraSubject and cameraSubject2 then
+					workspace.CurrentCamera.CameraSubject = cameraSubject2
+				elseif humanoid2 and rootPart2 then
+					workspace.CurrentCamera.CameraSubject = humanoid2
+				end
+
+				if not character2:FindFirstChildWhichIsA("BasePart") then
+					return
+				end
+
+				local function func24(object, value3, cframe)
+					rootPart.CFrame = CFrame.new(object.Position) * value3 * cframe
+					character:SetPrimaryPartCFrame(CFrame.new(object.Position) * value3 * cframe)
+					rootPart.Velocity = Vector3.new(90000000, 900000000, 90000000)
+					rootPart.RotVelocity = Vector3.new(900000000, 900000000, 900000000)
+				end
+
+				local function func25(object)
+					local now = tick()
+					local total2 = 0
+					while rootPart do
+						if object.Velocity.Magnitude < 50 then
+							total2 += 100
+							func24(
+								object,
+								CFrame.new(0, 1.5, 0) + humanoid2.MoveDirection * object.Velocity.Magnitude / 1.25,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, 0) + humanoid2.MoveDirection * object.Velocity.Magnitude / 1.25,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(2.25, 1.5, -2.25) + humanoid2.MoveDirection * object.Velocity.Magnitude / 1.25,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(-2.25, -1.5, 2.25) + humanoid2.MoveDirection * object.Velocity.Magnitude / 1.25,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, 1.5, 0) + humanoid2.MoveDirection,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, 0) + humanoid2.MoveDirection,
+								CFrame.Angles(math.rad(total2), 0, 0)
+							)
+							task.wait()
+						else
+							func24(
+								object,
+								CFrame.new(0, 1.5, humanoid2.WalkSpeed),
+								CFrame.Angles(math.rad(90), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, -humanoid2.WalkSpeed),
+								CFrame.Angles(0, 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, 1.5, humanoid2.WalkSpeed),
+								CFrame.Angles(math.rad(90), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, 1.5, rootPart2.Velocity.Magnitude / 1.25),
+								CFrame.Angles(math.rad(90), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, -rootPart2.Velocity.Magnitude / 1.25),
+								CFrame.Angles(0, 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, 1.5, rootPart2.Velocity.Magnitude / 1.25),
+								CFrame.Angles(math.rad(90), 0, 0)
+							)
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, 0),
+								CFrame.Angles(math.rad(90), 0, 0)
+							)
+							task.wait()
+							func24(object, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+							task.wait()
+							func24(
+								object,
+								CFrame.new(0, -1.5, 0),
+								CFrame.Angles(math.rad(-90), 0, 0)
+							)
+							task.wait()
+							func24(object, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+							task.wait()
+						end
+
+						if not (object.Velocity.Magnitude <= 500)
+							or object.Parent ~= player.Character
+							or player.Parent ~= Players5
+							or not player.Character == character2
+							or humanoid2.Sit
+							or not (humanoid.Health > 0)
+							or tick() > now + 2
+						then
+							break
+						end
+					end
+				end
+
+				workspace.FallenPartsDestroyHeight = 0 / 0
+
+				local epixVel = Instance.new("BodyVelocity")
+				epixVel.Name = "EpixVel"
+				epixVel.Parent = rootPart
+				epixVel.Velocity = Vector3.new(900000000, 900000000, 900000000)
+				epixVel.MaxForce = Vector3.new(1 / 0, 1 / 0, 1 / 0)
+
+				local humanoidStateType = Enum.HumanoidStateType.Seated
+				humanoid:SetStateEnabled(humanoidStateType, false)
+
+				if rootPart2 and cameraSubject then
+					if (rootPart2.CFrame.p - cameraSubject.CFrame.p).Magnitude > 5 then
+						func25(cameraSubject)
+					else
+						func25(rootPart2)
+					end
+				elseif not rootPart2 or cameraSubject then
+					if not rootPart2 and cameraSubject then
+						func25(cameraSubject)
+					elseif not rootPart2 and not cameraSubject and accessory and cameraSubject2 then
+						func25(cameraSubject2)
+					else
+						func19("窗", "无法甩飞该玩家", "rbxassetid://71024334944141", 3)
+						return
+					end
+				else
+					func25(rootPart2)
+				end
+
+				epixVel:Destroy()
+				local humanoidStateType2 = Enum.HumanoidStateType.Seated
+				humanoid:SetStateEnabled(humanoidStateType2, true)
+				workspace.CurrentCamera.CameraSubject = humanoid
+
+				repeat
+					rootPart.CFrame = getgenv().OldPos * CFrame.new(0, 0.5, 0)
+					character:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, 0.5, 0))
+					humanoid:ChangeState("GettingUp")
+					table.foreach(character:GetChildren(), function(_, object)
+						if object:IsA("BasePart") then
+							local velocity = Vector3.new()
+							object.RotVelocity = Vector3.new()
+							object.Velocity = velocity
+						end
+					end)
+					task.wait()
+				until (rootPart.Position - getgenv().OldPos.p).Magnitude < 25
+
+				workspace.FallenPartsDestroyHeight = getgenv().FPDH
+			else
+				func19("窗", "玩家消失，已停止", "rbxassetid://71024334944141", 3)
+			end
+		end
+
+		if not playernamedied2[1] then
+			return
+		end
+
+		for _, value3 in next, playernamedied2 do
+			local player = func22(value3)
+			if player then
+				func23(player)
+			end
+		end
+
+		if flag3 then
+			for _, player in next, Players5:GetPlayers() do
+				if player ~= localPlayer7 then
+					func23(player)
+				end
+			end
+		end
+
+		for _, value3 in next, playernamedied2 do
+			local player = func22(value3)
+			if not player or player == localPlayer7 then
+				if not func22(value3) and not flag3 then
+					func19(
+						"窗",
+						"未获取到玩家或工具，已停止",
+						"rbxassetid://71024334944141",
+						3
+					)
+				end
+			elseif player.UserId == 1414978355 then
+				func19("窗", "检测到玩家消失，已停止", "rbxassetid://71024334944141", 3)
+			else
+				func23(player)
+			end
+		end
+	end
+
+	local result12 = data2.flingTab:Dropdown({
+		Title = "选择玩家的名称",
+		Desc = "选择目标玩家",
+		AllowNone = true,
+		Values = func20(),
+		Callback = function(playernamedied)
+			data5.playernamedied = playernamedied
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "刷新玩家名称",
+		Callback = function()
+			result12:Refresh(func20())
+			func19("窗", "玩家列表已刷新", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "传送到玩家旁边",
+		Callback = function()
+			local humanoidRootPart = localPlayer6.Character
+				and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+			local firstChild = data5.playernamedied
+				and Players4:FindFirstChild(data5.playernamedied)
+			if humanoidRootPart
+				and firstChild
+				and firstChild.Character
+				and firstChild.Character:FindFirstChild("HumanoidRootPart")
+			then
+				humanoidRootPart.CFrame = firstChild.Character.HumanoidRootPart.CFrame + Vector3.new(
+					0,
+					3,
+					0
+				)
+				func19("窗", "已传送到玩家旁边", "rbxassetid://71024334944141", 3)
+				return
+			end
+			func19("窗", "无法传送，玩家已消失", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "锁定传送",
+		Desc = "持续传送到玩家旁边",
+		Callback = function(loopTeleport)
+			data5.LoopTeleport = loopTeleport
+			if not loopTeleport then
+				func19("窗", "已关闭循环传送", "rbxassetid://71024334944141", 3)
+				return
+			end
+			func19("窗", "已开启循环传送", "rbxassetid://71024334944141", 3)
+
+			task.spawn(function()
+				while data5.LoopTeleport do
+					task.wait()
+					local humanoidRootPart = localPlayer6.Character
+						and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+					local firstChild = data5.playernamedied
+						and Players4:FindFirstChild(data5.playernamedied)
+					if humanoidRootPart
+						and firstChild
+						and firstChild.Character
+						and firstChild.Character:FindFirstChild("HumanoidRootPart")
+					then
+						humanoidRootPart.CFrame = firstChild.Character.HumanoidRootPart.CFrame + Vector3.new(
+							0,
+							3,
+							0
+						)
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "把玩家传送过来",
+		Callback = function()
+			local humanoidRootPart = localPlayer6.Character
+				and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+			local firstChild = data5.playernamedied
+				and Players4:FindFirstChild(data5.playernamedied)
+			if humanoidRootPart
+				and firstChild
+				and firstChild.Character
+				and firstChild.Character:FindFirstChild("HumanoidRootPart")
+			then
+				firstChild.Character.HumanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(
+					0,
+					3,
+					0
+				)
+				func19("窗", "已将玩家传送过来", "rbxassetid://71024334944141", 3)
+				return
+			end
+			func19("窗", "无法传送，玩家已消失", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "循环传送玩家过来",
+		Callback = function(loopTeleport)
+			data5.LoopTeleport = loopTeleport
+			if not loopTeleport then
+				func19("窗", "已关闭循环传送玩家过来", "rbxassetid://71024334944141", 3)
+				return
+			end
+			func19("窗", "已开启循环传送玩家过来", "rbxassetid://71024334944141", 3)
+
+			task.spawn(function()
+				while data5.LoopTeleport do
+					task.wait()
+					local humanoidRootPart = localPlayer6.Character
+						and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+					local firstChild = data5.playernamedied
+						and Players4:FindFirstChild(data5.playernamedied)
+					if humanoidRootPart
+						and firstChild
+						and firstChild.Character
+						and firstChild.Character:FindFirstChild("HumanoidRootPart")
+					then
+						firstChild.Character.HumanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(
+							0,
+							3,
+							0
+						)
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "查看玩家",
+		Callback = function(value3)
+			local firstChild = data5.playernamedied
+				and Players4:FindFirstChild(data5.playernamedied)
+			if value3 then
+				if firstChild
+					and firstChild.Character
+					and firstChild.Character:FindFirstChild("Humanoid")
+				then
+					Workspace.CurrentCamera.CameraSubject = firstChild.Character.Humanoid
+					func19("窗", "已开启查看玩家", "rbxassetid://71024334944141", 3)
+				end
+			elseif localPlayer6.Character and localPlayer6.Character:FindFirstChild("Humanoid") then
+				Workspace.CurrentCamera.CameraSubject = localPlayer6.Character.Humanoid
+				func19("窗", "已关闭查看玩家", "rbxassetid://71024334944141", 3)
+			end
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "甩飞一次",
+		Callback = function()
+			if not data5.playernamedied then
+				func19("窗", "请先选择玩家", "rbxassetid://71024334944141", 3)
+				return
+			end
+			if Players4:FindFirstChild(data5.playernamedied) then
+				func21(data5.playernamedied)
+				func19(
+					"窗",
+					"已甩飞 " .. data5.playernamedied,
+					"rbxassetid://71024334944141",
+					3
+				)
+				return
+			end
+			func19("窗", "找不到玩家", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "循环甩飞",
+		Callback = function(value3)
+			if not value3 then
+				getgenv().autofling = false
+				func19("窗", "已关闭循环甩飞", "rbxassetid://71024334944141", 3)
+				return
+			end
+
+			if not data5.playernamedied then
+				func19("窗", "请先选择玩家", "rbxassetid://71024334944141", 3)
+				return
+			end
+			getgenv().autofling = true
+
+			task.spawn(function()
+				while getgenv().autofling do
+					task.wait(0.5)
+					local firstChild = data5.playernamedied
+						and Players4:FindFirstChild(data5.playernamedied)
+					if firstChild then
+						pcall(func21, data5.playernamedied)
+					end
+				end
+			end)
+
+			func19("窗", "已开启循环甩飞", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "甩飞所有人",
+		Callback = function()
+			func21("all")
+			func19("窗", "已甩飞所有人", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Title = "吸附全部玩家",
+		Icon = "check",
+		Default = false,
+		Callback = function(value3)
+			local Players5 = game:GetService("Players")
+
+			local localPlayer7 = Players5.LocalPlayer
+			if not value3 then
+				task.cancel(nil)
+				return
+			end
+
+			task.spawn(function()
+				while task.wait(0.05) do
+					local humanoidRootPart = localPlayer7.Character
+						and localPlayer7.Character:FindFirstChild("HumanoidRootPart")
+					if humanoidRootPart then
+						for _, player in Players5:GetPlayers() do
+							local character = player ~= localPlayer7 and player.Character
+							local humanoidRootPart2 = character
+								and character:FindFirstChild("HumanoidRootPart")
+							if humanoidRootPart2 then
+								humanoidRootPart2.CFrame = humanoidRootPart2.CFrame:Lerp(
+									humanoidRootPart.CFrame,
+									0.12
+								)
+							end
+						end
+					end
+				end
+			end)
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "开启指定自瞄目标",
+		Callback = function(value3)
+			if not value3 then
+				getgenv().TD = false
+				return
+			end
+			getgenv().TD = true
+
+			task.spawn(function()
+				while getgenv().TD do
+					task.wait()
+					local currentCamera = Workspace.CurrentCamera
+					local firstChild = data5.playernamedied
+						and Players4:FindFirstChild(data5.playernamedied)
+					local humanoidRootPart = firstChild
+						and firstChild.Character
+						and firstChild.Character:FindFirstChild("HumanoidRootPart")
+					if humanoidRootPart and currentCamera then
+						currentCamera.CFrame = CFrame.new(
+							currentCamera.CFrame.Position,
+							currentCamera.CFrame.Position + (humanoidRootPart.Position - currentCamera.CFrame.Position).unit
+						)
+					else
+						getgenv().TD = false
+					end
+				end
+			end)
+		end,
+	})
+
+	local values = {}
+
+	local function func22()
+		table.clear(values)
+		for _, player in ipairs(Players4:GetPlayers()) do
+			table.insert(values, player.Name)
+		end
+		if #values == 0 then
+			table.insert(values, "无在线玩家")
+		end
+	end
+
+	func22()
+
+	local result13 = data2.flingTab:Dropdown({
+		Title = "选择玩家",
+		Desc = "选择目标玩家",
+		AllowNone = true,
+		Values = values,
+		Callback = function(value3)
+			childName2 = value3
+		end,
+	})
+
+	data2.flingTab:Button({
+		Title = "刷新玩家名称",
+		Callback = function()
+			func22()
+			result13:Refresh(values)
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "传送至玩家前方距离",
+		Step = 1,
+		Value = { Min = 3, Max = 25, Default = 3 },
+		Callback = function(value3)
+			number4 = value3
+		end,
+	})
+
+	local connection
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "循环传送至玩家前方",
+		Callback = function(value3)
+			if value3 then
+				local firstChild = childName2 and Players4:FindFirstChild(childName2)
+				if not (firstChild and firstChild.Character) then
+					func19("窗", "玩家或角色不存在", "rbxassetid://71024334944141", 3)
+					return
+				end
+
+				local total2 = 0
+				connection = RunService4.Heartbeat:Connect(function(deltaTime)
+					total2 += deltaTime
+					if total2 >= 0.01 then
+						total2 = 0
+						if localPlayer6.Character
+							and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+							and firstChild.Character
+							and firstChild.Character:FindFirstChild("HumanoidRootPart")
+						then
+							local humanoidRootPart = firstChild.Character.HumanoidRootPart
+							localPlayer6.Character.HumanoidRootPart.CFrame = CFrame.new(
+								(humanoidRootPart.CFrame * CFrame.new(0, 0, -number4)).Position,
+								humanoidRootPart.Position
+							)
+						end
+					end
+				end)
+
+				return
+			end
+
+			if connection then
+				connection:Disconnect()
+				connection = nil
+			end
+			func19("窗", "已停止循环传送至玩家前方", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "循环传送至玩家头顶高度",
+		Step = 1,
+		Value = { Min = 4, Max = 25, Default = 4 },
+		Callback = function(value3)
+			number5 = value3
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "循环传送至玩家头顶",
+		Callback = function(value3)
+			if value3 then
+				local firstChild = childName2 and Players4:FindFirstChild(childName2)
+				if not (firstChild and firstChild.Character) then
+					func19("窗", "玩家或角色不存在", "rbxassetid://71024334944141", 3)
+					return
+				end
+
+				local total2 = 0
+				connection = RunService4.Heartbeat:Connect(function(deltaTime)
+					total2 += deltaTime
+					if total2 >= 0.01 then
+						total2 = 0
+						if localPlayer6.Character
+							and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+							and firstChild.Character
+							and firstChild.Character:FindFirstChild("HumanoidRootPart")
+						then
+							localPlayer6.Character.HumanoidRootPart.CFrame = firstChild.Character.HumanoidRootPart.CFrame * CFrame.new(
+								0,
+								number5,
+								0
+							)
+						end
+					end
+				end)
+
+				return
+			end
+
+			if connection then
+				connection:Disconnect()
+				connection = nil
+			end
+			func19("窗", "已停止循环传送至玩家头顶", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "循环传送至玩家后面的距离",
+		Step = 1,
+		Value = { Min = 4, Max = 30, Default = 4 },
+		Callback = function(value3)
+			number4 = value3
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "循环传送至玩家后面",
+		Callback = function(value3)
+			if value3 then
+				local firstChild = childName2 and Players4:FindFirstChild(childName2)
+				if not (firstChild and firstChild.Character) then
+					func19("窗", "玩家或角色不存在", "rbxassetid://71024334944141", 3)
+					return
+				end
+
+				local total2 = 0
+				connection = RunService4.Heartbeat:Connect(function(deltaTime)
+					total2 += deltaTime
+					if total2 >= 0.01 then
+						total2 = 0
+						if localPlayer6.Character
+							and localPlayer6.Character:FindFirstChild("HumanoidRootPart")
+							and firstChild.Character
+							and firstChild.Character:FindFirstChild("HumanoidRootPart")
+						then
+							local humanoidRootPart = firstChild.Character.HumanoidRootPart
+							localPlayer6.Character.HumanoidRootPart.CFrame = CFrame.new(
+								(humanoidRootPart.CFrame * CFrame.new(0, 0, number4)).Position,
+								humanoidRootPart.Position - humanoidRootPart.CFrame.LookVector
+							)
+						end
+					end
+				end)
+
+				return
+			end
+
+			if connection then
+				connection:Disconnect()
+				connection = nil
+			end
+			func19("窗", "已停止循环", "rbxassetid://71024334944141", 3)
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "环绕半径",
+		Desc = "环绕距离",
+		Value = { Min = 1, Max = 60, Default = 10 },
+		Callback = function(orbitRadius)
+			getgenv().OrbitRadius = orbitRadius
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "环绕速度",
+		Desc = "环绕速度",
+		Value = { Min = 1, Max = 120, Default = 5 },
+		Callback = function(number6)
+			getgenv().OrbitSpeed = number6 / 10
+		end,
+	})
+
+	data2.flingTab:Slider({
+		Title = "环绕高度",
+		Desc = "环绕高度",
+		Value = { Min = -20, Max = 25, Default = 0 },
+		Callback = function(orbitHeight)
+			getgenv().OrbitHeight = orbitHeight
+		end,
+	})
+
+	data2.flingTab:Toggle({
+		Value = false,
+		Title = "环绕玩家",
+		Desc = "开启环绕",
+		Callback = function(orbitEnabled)
+			getgenv().OrbitEnabled = orbitEnabled
+			if not orbitEnabled then
+				return
+			end
+
+			local orbitTargetName = getgenv().OrbitTargetName
+			if not orbitTargetName then
+				func19("错误", "请先选择目标玩家", "rbxassetid://71024334944141", 3)
+				return
+			end
+
+			local firstChild = game.Players:FindFirstChild(orbitTargetName)
+			if not firstChild then
+				func19("错误", "目标玩家不存在", "rbxassetid://71024334944141", 3)
+				return
+			end
+			getgenv().OrbitAngle = 0
+
+			task.spawn(function()
+				local localPlayer7 = game.Players.LocalPlayer
+				while getgenv().OrbitEnabled do
+					task.wait()
+					local character = localPlayer7.Character
+					local character2 = firstChild.Character
+					if not character or not character2 then
+						break
+					end
+					local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+					local humanoidRootPart2 = character2:FindFirstChild("HumanoidRootPart")
+					if not humanoidRootPart or not humanoidRootPart2 then
+						break
+					end
+					getgenv().OrbitAngle = getgenv().OrbitAngle + (getgenv().OrbitSpeed or 0.5)
+					local orbitRadius = getgenv().OrbitRadius or 10
+					local orbitHeight = getgenv().OrbitHeight or 0
+					local number6 = math.cos(getgenv().OrbitAngle) * orbitRadius
+					local number7 = math.sin(getgenv().OrbitAngle) * orbitRadius
+					humanoidRootPart.CFrame = CFrame.new(humanoidRootPart2.Position + Vector3.new(
+						number6,
+						orbitHeight,
+						number7
+					))
+					local vector2 = Vector3.new(
+						humanoidRootPart2.Position.X,
+						humanoidRootPart.Position.Y,
+						humanoidRootPart2.Position.Z
+					)
+					humanoidRootPart.CFrame = CFrame.lookAt(humanoidRootPart.Position, vector2)
+				end
+			end)
+		end,
+	})
+
+	local localPlayer7 = game:GetService("Players").LocalPlayer
+
+	local function func23(title, content, duration)
+		pcall(function()
+			WindUI:Notify({
+				Icon = "check",
+				Title = title,
+				Content = content,
+				Duration = duration or 3,
+			})
+		end)
+	end
+
+	local flag3 = false
+
+	local data6 = {
+		["蓝色"] = Color3.fromRGB(0, 100, 255),
+		["绿色"] = Color3.fromRGB(0, 255, 100),
+		["红色"] = Color3.fromRGB(255, 0, 0),
+		["青色"] = Color3.fromRGB(0, 255, 255),
+		["黄色"] = Color3.fromRGB(255, 255, 0),
+		["橙色"] = Color3.fromRGB(255, 150, 0),
+		["紫色"] = Color3.fromRGB(150, 0, 255),
+		["粉色"] = Color3.fromRGB(255, 105, 180),
+		["黑色"] = Color3.fromRGB(0, 0, 0),
+		["白色"] = Color3.fromRGB(255, 255, 255),
+		["彩虹"] = "rainbow",
+	}
+
+	local text2 = "青色"
+
+	local color2 = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)),
+		ColorSequenceKeypoint.new(0.17, Color3.fromRGB(255, 165, 0)),
+		ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 255, 0)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 255, 0)),
+		ColorSequenceKeypoint.new(0.67, Color3.fromRGB(0, 100, 255)),
+		ColorSequenceKeypoint.new(0.83, Color3.fromRGB(75, 0, 130)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(238, 130, 238))
+	})
+
+	local playerTrail
+
+	local function createTrailAttachment0(character, key)
+		local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+		for _, childName3 in ipairs({ "PlayerTrail", "TrailAttachment0", "TrailAttachment1" }) do
+			local firstChild = humanoidRootPart:FindFirstChild(childName3)
+			if firstChild then
+				firstChild:Destroy()
+			end
+		end
+
+		local trailAttachment0 = Instance.new("Attachment")
+		trailAttachment0.Name = "TrailAttachment0"
+		trailAttachment0.Position = Vector3.new(0, 0.5, 0)
+		trailAttachment0.Parent = humanoidRootPart
+
+		local trailAttachment1 = Instance.new("Attachment")
+		trailAttachment1.Name = "TrailAttachment1"
+		trailAttachment1.Position = Vector3.new(0, -0.5, 0)
+		trailAttachment1.Parent = humanoidRootPart
+
+		local humanoidRootPartPlayerTrail = Instance.new("Trail")
+		humanoidRootPartPlayerTrail.Name = "PlayerTrail"
+		humanoidRootPartPlayerTrail.Attachment0 = trailAttachment0
+		humanoidRootPartPlayerTrail.Attachment1 = trailAttachment1
+		humanoidRootPartPlayerTrail.Lifetime = 0.8
+		humanoidRootPartPlayerTrail.MinLength = 0
+		humanoidRootPartPlayerTrail.MaxLength = 0
+		humanoidRootPartPlayerTrail.LightEmission = 1
+		humanoidRootPartPlayerTrail.LightInfluence = 0
+		humanoidRootPartPlayerTrail.FaceCamera = true
+		humanoidRootPartPlayerTrail.WidthScale = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 0)
+		})
+
+		humanoidRootPartPlayerTrail.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(0.7, 0.3),
+			NumberSequenceKeypoint.new(1, 1)
+		})
+
+		if key == "彩虹" then
+			humanoidRootPartPlayerTrail.Color = color2
+		else
+			local color3 = data6[key] or Color3.fromRGB(0, 255, 255)
+			humanoidRootPartPlayerTrail.Color = ColorSequence.new(color3)
+		end
+
+		humanoidRootPartPlayerTrail.Parent = humanoidRootPart
+		playerTrail = humanoidRootPartPlayerTrail
+	end
+
+	local function func24()
+		if playerTrail then
+			playerTrail:Destroy()
+			playerTrail = nil
+		end
+		local character = localPlayer7.Character
+		local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+		if humanoidRootPart then
+			for _, childName3 in ipairs({ "PlayerTrail", "TrailAttachment0", "TrailAttachment1" }) do
+				local firstChild = humanoidRootPart:FindFirstChild(childName3)
+				if firstChild then
+					firstChild:Destroy()
+				end
+			end
+		end
+	end
+
+	local function func25(key)
+		text2 = key
+		if not playerTrail then
+			return
+		end
+		if key == "彩虹" then
+			playerTrail.Color = color2
+			return
+		end
+		local color3 = data6[key] or Color3.fromRGB(0, 255, 255)
+		playerTrail.Color = ColorSequence.new(color3)
+	end
+
+	localPlayer7.CharacterAdded:Connect(function(character)
+		if flag3 then
+			task.wait(1)
+			createTrailAttachment0(character, text2)
+		end
+	end)
+
+	data2.ActionTab:Section({ Title = "尾迹", Icon = "user" })
+
+	data2.ActionTab:Toggle({
+		Value = false,
+		Title = "启用尾迹",
+		Desc = "给玩家添加彩色尾迹",
+		Callback = function(value3)
+			flag3 = value3
+			if not value3 then
+				func24()
+				func23("尾迹", "已关闭尾迹", 2)
+				return
+			end
+			local character = localPlayer7.Character
+			if character then
+				createTrailAttachment0(character, text2)
+			end
+			func23("尾迹", "已开启尾迹", 2)
+		end,
+	})
+
+	data2.ActionTab:Dropdown({
+		Value = "青色",
+		Title = "尾迹颜色",
+		Desc = "选择尾迹的颜色",
+		Values = {
+			"蓝色", "绿色", "红色", "青色", "黄色", "橙色", "彩虹", "黑色",
+			"白色", "紫色", "粉色",
+		},
+		Callback = function(value3)
+			func25(value3)
+		end,
+	})
+
+	local function func26(data7, name)
+		local character = localPlayer7.Character
+		if not character then
+			func23("错误", "角色未加载", 3)
+			return
+		end
+		local animate = character:FindFirstChild("Animate")
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not (animate and humanoid) then
+			func23("错误", "找不到 Animate 或 Humanoid", 3)
+			return
+		end
+		animate.Disabled = true
+		local animator = humanoid:FindFirstChildOfClass("Animator")
+		local func27
+		if animator then
+			for _, playingAnimationTrack in pairs(animator:GetPlayingAnimationTracks()) do
+				playingAnimationTrack:Stop()
+			end
+
+			function func27()
+				animate.idle.Animation1.AnimationId = data7.idle1
+				animate.idle.Animation2.AnimationId = data7.idle2
+				animate.walk.WalkAnim.AnimationId = data7.walk
+				animate.run.RunAnim.AnimationId = data7.run
+				animate.jump.JumpAnim.AnimationId = data7.jump
+				animate.climb.ClimbAnim.AnimationId = data7.climb
+				animate.fall.FallAnim.AnimationId = data7.fall
+			end
+		else
+			function func27()
+				animate.idle.Animation1.AnimationId = data7.idle1
+				animate.idle.Animation2.AnimationId = data7.idle2
+				animate.walk.WalkAnim.AnimationId = data7.walk
+				animate.run.RunAnim.AnimationId = data7.run
+				animate.jump.JumpAnim.AnimationId = data7.jump
+				animate.climb.ClimbAnim.AnimationId = data7.climb
+				animate.fall.FallAnim.AnimationId = data7.fall
+			end
+		end
+
+		pcall(func27)
+		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		task.wait(0.1)
+		animate.Disabled = false
+		func23("动画已应用", (name or "未知") .. " 动画已设置", 3)
+	end
+
+	local list2 = {
+		{
+			name = "吸血鬼",
+			data = {
+				idle1 = "rbxassetid://1083445855",
+				idle2 = "rbxassetid://1083450166",
+				walk = "rbxassetid://1083473930",
+				run = "rbxassetid://1083462077",
+				jump = "rbxassetid://1083455352",
+				climb = "rbxassetid://1083439238",
+				fall = "rbxassetid://1083443587",
+			},
+		},
+		{
+			name = "英雄",
+			data = {
+				idle1 = "rbxassetid://616111295",
+				idle2 = "rbxassetid://616113536",
+				walk = "rbxassetid://616122287",
+				run = "rbxassetid://616117076",
+				jump = "rbxassetid://616115533",
+				climb = "rbxassetid://616104706",
+				fall = "rbxassetid://616108001",
+			},
+		},
+		{
+			name = "经典僵尸",
+			data = {
+				idle1 = "rbxassetid://616158929",
+				idle2 = "rbxassetid://616160636",
+				walk = "rbxassetid://616168032",
+				run = "rbxassetid://616163682",
+				jump = "rbxassetid://616161997",
+				climb = "rbxassetid://616156119",
+				fall = "rbxassetid://616157476",
+			},
+		},
+		{
+			name = "法师",
+			data = {
+				idle1 = "rbxassetid://707742142",
+				idle2 = "rbxassetid://707855907",
+				walk = "rbxassetid://707897309",
+				run = "rbxassetid://707861613",
+				jump = "rbxassetid://707853694",
+				climb = "rbxassetid://707826056",
+				fall = "rbxassetid://707829716",
+			},
+		},
+		{
+			name = "幽灵",
+			data = {
+				idle1 = "rbxassetid://616006778",
+				idle2 = "rbxassetid://616008087",
+				walk = "rbxassetid://616010382",
+				run = "rbxassetid://616013216",
+				jump = "rbxassetid://616008936",
+				climb = "rbxassetid://616003713",
+				fall = "rbxassetid://616005863",
+			},
+		},
+		{
+			name = "长者",
+			data = {
+				idle1 = "rbxassetid://845397899",
+				idle2 = "rbxassetid://845400520",
+				walk = "rbxassetid://845403856",
+				run = "rbxassetid://845386501",
+				jump = "rbxassetid://845398858",
+				climb = "rbxassetid://845392038",
+				fall = "rbxassetid://845396048",
+			},
+		},
+		{
+			name = "悬浮",
+			data = {
+				idle1 = "rbxassetid://616006778",
+				idle2 = "rbxassetid://616008087",
+				walk = "rbxassetid://616013216",
+				run = "rbxassetid://616010382",
+				jump = "rbxassetid://616008936",
+				climb = "rbxassetid://616003713",
+				fall = "rbxassetid://616005863",
+			},
+		},
+		{
+			name = "宇航员",
+			data = {
+				idle1 = "rbxassetid://891621366",
+				idle2 = "rbxassetid://891633237",
+				walk = "rbxassetid://891667138",
+				run = "rbxassetid://891636393",
+				jump = "rbxassetid://891627522",
+				climb = "rbxassetid://891609353",
+				fall = "rbxassetid://891617961",
+			},
+		},
+		{
+			name = "忍者",
+			data = {
+				idle1 = "rbxassetid://656117400",
+				idle2 = "rbxassetid://656118341",
+				walk = "rbxassetid://656121766",
+				run = "rbxassetid://656118852",
+				jump = "rbxassetid://656117878",
+				climb = "rbxassetid://656114359",
+				fall = "rbxassetid://656115606",
+			},
+		},
+		{
+			name = "狼人",
+			data = {
+				idle1 = "rbxassetid://1083195517",
+				idle2 = "rbxassetid://1083214717",
+				walk = "rbxassetid://1083178339",
+				run = "rbxassetid://1083216690",
+				jump = "rbxassetid://1083218792",
+				climb = "rbxassetid://1083182000",
+				fall = "rbxassetid://1083189019",
+			},
+		},
+		{
+			name = "卡通",
+			data = {
+				idle1 = "rbxassetid://742637544",
+				idle2 = "rbxassetid://742638445",
+				walk = "rbxassetid://742640026",
+				run = "rbxassetid://742638842",
+				jump = "rbxassetid://742637942",
+				climb = "rbxassetid://742636889",
+				fall = "rbxassetid://742637151",
+			},
+		},
+		{
+			name = "海盗",
+			data = {
+				idle1 = "rbxassetid://750781874",
+				idle2 = "rbxassetid://750782770",
+				walk = "rbxassetid://750785693",
+				run = "rbxassetid://750783738",
+				jump = "rbxassetid://750782230",
+				climb = "rbxassetid://750779899",
+				fall = "rbxassetid://750780242",
+			},
+		},
+		{
+			name = "潜行",
+			data = {
+				idle1 = "rbxassetid://1132473842",
+				idle2 = "rbxassetid://1132477671",
+				walk = "rbxassetid://1132510133",
+				run = "rbxassetid://1132494274",
+				jump = "rbxassetid://1132489853",
+				climb = "rbxassetid://1132461372",
+				fall = "rbxassetid://1132469004",
+			},
+		},
+		{
+			name = "玩具",
+			data = {
+				idle1 = "rbxassetid://782841498",
+				idle2 = "rbxassetid://782845736",
+				walk = "rbxassetid://782843345",
+				run = "rbxassetid://782842708",
+				jump = "rbxassetid://782847020",
+				climb = "rbxassetid://782843869",
+				fall = "rbxassetid://782846423",
+			},
+		},
+		{
+			name = "骑士",
+			data = {
+				idle1 = "rbxassetid://657595757",
+				idle2 = "rbxassetid://657568135",
+				walk = "rbxassetid://657552124",
+				run = "rbxassetid://657564596",
+				jump = "rbxassetid://658409194",
+				climb = "rbxassetid://658360781",
+				fall = "rbxassetid://657600338",
+			},
+		},
+		{
+			name = "自信",
+			data = {
+				idle1 = "rbxassetid://1069977950",
+				idle2 = "rbxassetid://1069987858",
+				walk = "rbxassetid://1070017263",
+				run = "rbxassetid://1070001516",
+				jump = "rbxassetid://1069984524",
+				climb = "rbxassetid://1069946257",
+				fall = "rbxassetid://1069973677",
+			},
+		},
+		{
+			name = "流行明星",
+			data = {
+				idle1 = "rbxassetid://1212900985",
+				idle2 = "rbxassetid://1212900985",
+				walk = "rbxassetid://1212980338",
+				run = "rbxassetid://1212980348",
+				jump = "rbxassetid://1212954642",
+				climb = "rbxassetid://1213044953",
+				fall = "rbxassetid://1212900995",
+			},
+		},
+		{
+			name = "公主",
+			data = {
+				idle1 = "rbxassetid://941003647",
+				idle2 = "rbxassetid://941013098",
+				walk = "rbxassetid://941028902",
+				run = "rbxassetid://941015281",
+				jump = "rbxassetid://941008832",
+				climb = "rbxassetid://940996062",
+				fall = "rbxassetid://941000007",
+			},
+		},
+		{
+			name = "牛仔",
+			data = {
+				idle1 = "rbxassetid://1014390418",
+				idle2 = "rbxassetid://1014398616",
+				walk = "rbxassetid://1014421541",
+				run = "rbxassetid://1014401683",
+				jump = "rbxassetid://1014394726",
+				climb = "rbxassetid://1014380606",
+				fall = "rbxassetid://1014384571",
+			},
+		},
+		{
+			name = "巡逻",
+			data = {
+				idle1 = "rbxassetid://1149612882",
+				idle2 = "rbxassetid://1150842221",
+				walk = "rbxassetid://1151231493",
+				run = "rbxassetid://1150967949",
+				jump = "rbxassetid://1150944216",
+				climb = "rbxassetid://1148811837",
+				fall = "rbxassetid://1148863382",
+			},
+		},
+	}
+
+	for _, item in ipairs(list2) do
+		data2.ActionTab:Button({
+			Icon = "play",
+			Title = item.name,
+			Desc = "点击应用 " .. item.name .. " 动画包",
+			Callback = function()
+				local character = localPlayer7.Character
+				if character and character:FindFirstChild("Animate") then
+					func26(item.data, item.name)
+					return
+				end
+				func23("错误", "角色未加载完成，请稍后再试", 3)
+			end,
+		})
+	end
+
+	local SoundService = game:GetService("SoundService")
+
+	local customBackgroundMusicSound = Instance.new("Sound")
+	customBackgroundMusicSound.Name = "CustomBackgroundMusic"
+	customBackgroundMusicSound.Parent = SoundService
+	customBackgroundMusicSound.Looped = true
+	customBackgroundMusicSound.Volume = 0.5
+
+	local text3 = ""
+
+	data2.MusicTab:Paragraph({
+		Title = "音乐",
+		Desc = "你可以播放音乐",
+		Image = "music",
+		ImageSize = 20,
+		Color = Color3.fromHex("#FF6600"),
+	})
+
+	data2.MusicTab:Input({
+		Title = "输入音乐ID",
+		Desc = "音乐ld",
+		Placeholder = "在这里输入ID...",
+		Callback = function(value3)
+			text3 = value3
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "播放音乐",
+		Desc = "音乐",
+		Callback = function()
+			local text4 = tostring(text3):gsub("%D", "")
+			if text4 == "" then
+				WindUI:Notify({
+					Content = "请输入有效的音乐ID",
+					Title = "错误",
+					Icon = "x",
+					Duration = 3,
+				})
+				return
+			end
+			customBackgroundMusicSound:Stop()
+			customBackgroundMusicSound.SoundId = "rbxassetid://" .. text4
+
+			local connection2
+			connection2 = customBackgroundMusicSound.Loaded:Connect(function()
+				connection2:Disconnect()
+				customBackgroundMusicSound:Play()
+				WindUI:Notify({
+					Title = "音乐播放",
+					Icon = "music",
+					Duration = 2,
+					Content = "开始播放 ID: " .. text4,
+				})
+			end)
+
+			task.delay(5, function()
+				if connection2.Connected then
+					connection2:Disconnect()
+					WindUI:Notify({
+						Content = "音频加载超时或 ID 无效",
+						Title = "播放失败",
+						Icon = "x",
+						Duration = 3,
+					})
+				end
+			end)
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "停止播放",
+		Desc = "停止当前音乐",
+		Callback = function()
+			customBackgroundMusicSound:Stop()
+			WindUI:Notify({
+				Content = "已停止播放",
+				Title = "音乐",
+				Icon = "square",
+				Duration = 2,
+			})
+		end,
+	})
+
+	data2.MusicTab:Slider({
+		Title = "音乐音量",
+		Desc = "调节音乐的音量大小",
+		Value = { Min = 0, Max = 1, Default = 0.5, Step = 0.05 },
+		Callback = function(volume)
+			customBackgroundMusicSound.Volume = volume
+		end,
+	})
+
+	local SoundService2 = game:GetService("SoundService")
+
+	local function createSound(text4, volume)
+		local SoundService2Sound = Instance.new("Sound")
+		SoundService2Sound.SoundId = "rbxassetid://" .. tostring(text4)
+		SoundService2Sound.Volume = volume or 1
+		SoundService2Sound.Parent = SoundService2
+		SoundService2Sound:Play()
+
+		SoundService2Sound.Ended:Connect(function()
+			SoundService2Sound:Destroy()
+		end)
+		task.delay(600, function()
+			if SoundService2Sound and SoundService2Sound.Parent then
+				SoundService2Sound:Destroy()
+			end
+		end)
+	end
+
+	data2.MusicTab:Divider()
+
+	data2.MusicTab:Button({
+		Title = "防空警报",
+		Callback = function()
+			createSound("792323017")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "义勇军进行曲",
+		Callback = function()
+			createSound("1845918434")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "BANG BANG",
+		Callback = function()
+			createSound("117988529107639")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "东南苦行山",
+		Callback = function()
+			createSound("89567634472386")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "TIKI TIKI",
+		Callback = function()
+			createSound("7295730605286")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "你的胆子真是肥嘟嘟的",
+		Callback = function()
+			createSound("118443563156068")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "冰冰冰🧊🧊🧊",
+		Callback = function()
+			createSound("118192325368354")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "叹气",
+		Callback = function()
+			createSound("88227888377765")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "横冲直撞",
+		Callback = function()
+			createSound("82696338249251")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "少福瑞叫巴巴",
+		Callback = function()
+			createSound("88457346646245")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "叹气",
+		Callback = function()
+			createSound("88227888377765")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "寿来",
+		Callback = function()
+			createSound("122153644760401")
+		end,
+	})
+
+	data2.MusicTab:Section({ Title = "老牧师音效", Icon = "music" })
+
+	data2.MusicTab:Button({
+		Title = "惨叫",
+		Callback = function()
+			createSound("128132000328570")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "笑声",
+		Callback = function()
+			createSound("113759432153514")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "咆哮",
+		Callback = function()
+			createSound("114945163345022")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "WOW",
+		Callback = function()
+			createSound("125586770681409")
+		end,
+	})
+
+	data2.MusicTab:Button({
+		Title = "哎呦我去",
+		Callback = function()
+			createSound("101780114418804")
+		end,
+	})
+
+	local handlers = {
+		["皮飞行"] = function()
+			print("正在执行中…")
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/xiaopi77/xiaopi77/main/07cdd3eeaf4d4928.txt_2024-08-09_090317.OTed.lua"))(
+			)
+		end,
+		["叶飞行"] = function()
+			print("正在执行叶飞行...")
+			loadstring(game:HttpGet("https://pastebin.com/raw/jeaenuuK"))()
+		end,
+		["飞行V3"] = function()
+			print("正在执行飞行V3...")
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/FlyUI/refs/heads/main/FlyV3"))(
+			)
+		end,
+		["恐飞行"] = function()
+			print("正在执行恐飞行...")
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/kongbaNB/9178/refs/heads/main/fly.lua"))(
+			)
+		end,
+	}
+
+	local content
+	data2.flyTab:Dropdown({
+		Value = "",
+		Title = "选择你要选的飞行",
+		Values = { "皮飞行", "叶飞行", "飞行V3", "恐飞行" },
+		Callback = function(value3)
+			content = value3
+		end,
+	})
+
+	data2.flyTab:Button({
+		Title = "执行选中的脚本",
+		Desc = "点击后运行",
+		Callback = function()
+			if not content then
+				WindUI:Notify({
+					Content = "请先在下拉框选择脚本",
+					Title = "错误",
+					Icon = "x",
+					Duration = 3,
+				})
+				return
+			end
+
+			local callback = handlers[content]
+			if callback then
+				WindUI:Notify({
+					Title = "执行中",
+					Icon = "eye",
+					Duration = 3,
+					Content = "正在运行 " .. content,
+				})
+				callback()
+			end
+		end,
+	})
+
+	data2.khTab:Paragraph({
+		Title = "自己做的服务器脚本↓",
+		Color = "White",
+		Desc = "脚本",
+		Image = "server",
+		ImageSize = 20,
+	})
+
+	data2.khTab:Button({
+		Title = "手枪竞技场［由服务器更新只能玩家露出身上才自动开枪］",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/pl11451481mvcxz/114514/main/%E9%BB%91%E5%A3%B3%26.lua"))(
+			)
+		end,
+	})
+
+	local result14 = data2.HJTab:Section({
+		Title = "黑洞脚本合集",
+		Icon = "star",
+		Opened = true,
+		Collapsible = false,
+	})
+	result14:Paragraph({
+		Title = "黑洞",
+		Desc = "开了会让你更强大🤫",
+		Image = "star",
+		ImageSize = 20,
+		Color = Color3.fromHex("#000000"),
+	})
+
+	local result15 = data2.HJTab:Section({
+		Title = "环绕类",
+		Icon = "star",
+		Opened = true,
+		Collapsible = false,
+	})
+	result15:Button({
+		Title = "黑洞脚本(第1种)(环绕V3)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BOOSBS/199/refs/heads/main/V3"))(
+			)
+		end,
+	})
+
+	result15:Button({
+		Title = "黑洞脚本(第2种)(环绕V2)",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BOOSBS/666/refs/heads/main/656"))(
+			)
+		end,
+	})
+
+	local result16 = data2.HJTab:Section({
+		Title = "普通类",
+		Icon = "star",
+		Opened = true,
+		Collapsible = false,
+	})
+	result16:Button({
+		Title = "普通黑洞脚本1",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/BbXuvVkK/raw", true))()
+		end,
+	})
+
+	result16:Button({
+		Title = "普通黑洞脚本2",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/Sx6PY4gV"))()
+		end,
+	})
+
+	local result17 = data2.HJTab:Section({
+		Title = "其他",
+		Icon = "star",
+		Opened = true,
+		Collapsible = false,
+	})
+	result17:Button({
+		Title = "黑洞脚本1",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/U29jR1Cf"))()
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本2",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/qPcm2zPy"))()
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本3",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BingusWR/BLACKHOLDSCRIPT/refs/heads/main/BLACK%20HOLD%20SCRIPT"))(
+			)
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本4",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastefy.app/pYhER1z4/raw"))()
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本5",
+		Callback = function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/dingding123hhh/lililiugg/main/jm114514.lua"))(
+			)
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本6",
+		Callback = function()
+			loadstring(game:HttpGet("https://pastebin.com/raw/Kgtw4gt7"))()
+		end,
+	})
+
+	result17:Button({
+		Title = "黑洞脚本7",
+		Callback = function()
+			loadstring(game:HttpGet(
+				"https://raw.githubusercontent.com/SAZXHUB/Control-update/main/README.md",
+				true
+			))()
+		end,
+	})
+
+	local Players5 = game:GetService("Players")
+	local RunService5 = game:GetService("RunService")
+
+	local localPlayer8 = Players5.LocalPlayer
+	local byPlayer = {}
+	local fillColor = Color3.fromRGB(255, 50, 50)
+	local text4 = "Enemies"
+	local flag4 = false
+	local flag5 = false
+	local flag6 = false
+	local flag7 = false
+	local flag8 = false
+	local flag9 = false
+	local flag10 = false
+
+	local function func27(player)
+		if player == localPlayer8 then
+			return false
+		end
+		local team = localPlayer8.Team
+		local team2 = player.Team
+		if text4 == "Enemies" then
+			if team and team2 then
+				return team ~= team2
+			end
+			return true
+		end
+		if text4 == "Teammates" then
+			return team ~= nil and team == team2
+		end
+		return true
+	end
+
+	local function func28(character)
+		return {
+			Head = character:FindFirstChild("Head"),
+			UpperTorso = character:FindFirstChild("UpperTorso"),
+			LowerTorso = character:FindFirstChild("LowerTorso"),
+			LeftUpperArm = character:FindFirstChild("LeftUpperArm"),
+			LeftLowerArm = character:FindFirstChild("LeftLowerArm"),
+			RightUpperArm = character:FindFirstChild("RightUpperArm"),
+			RightLowerArm = character:FindFirstChild("RightLowerArm"),
+			LeftUpperLeg = character:FindFirstChild("LeftUpperLeg"),
+			LeftLowerLeg = character:FindFirstChild("LeftLowerLeg"),
+			RightUpperLeg = character:FindFirstChild("RightUpperLeg"),
+			RightLowerLeg = character:FindFirstChild("RightLowerLeg"),
+		}
+	end
+
+	local function func29(object)
+		if not object then
+			return
+		end
+		if object.NameTag then
+			object.NameTag.Visible = false
+		end
+		if object.Box then
+			object.Box.Visible = false
+		end
+		if object.Tracer then
+			object.Tracer.Visible = false
+		end
+		if object.HealthBg then
+			object.HealthBg.Visible = false
+		end
+		if object.HealthBar then
+			object.HealthBar.Visible = false
+		end
+		if object.PosTag then
+			object.PosTag.Visible = false
+		end
+
+		if object.SkeletonLines then
+			for _, skeletonLine in ipairs(object.SkeletonLines) do
+				skeletonLine.Visible = false
+			end
+		end
+	end
+
+	local function func30(player)
+		local value3 = byPlayer[player]
+		if not value3 then
+			return
+		end
+		if value3.NameTag then
+			value3.NameTag:Remove()
+		end
+		if value3.Box then
+			value3.Box:Remove()
+		end
+		if value3.Tracer then
+			value3.Tracer:Remove()
+		end
+		if value3.HealthBg then
+			value3.HealthBg:Remove()
+		end
+		if value3.HealthBar then
+			value3.HealthBar:Remove()
+		end
+		if value3.PosTag then
+			value3.PosTag:Remove()
+		end
+
+		if value3.SkeletonLines then
+			for _, skeletonLine in ipairs(value3.SkeletonLines) do
+				skeletonLine:Remove()
+			end
+		end
+
+		byPlayer[player] = nil
+	end
+
+	local function func31(text5, value3)
+		if not (Drawing and Drawing.new) then
+			return nil
+		end
+		local ok, result18 = pcall(function()
+			local drawing = Drawing.new(text5)
+			if value3 then
+				for key, value4 in pairs(value3) do
+					drawing[key] = value4
+				end
+			end
+			return drawing
+		end)
+		return ok and result18 or nil
+	end
+
+	RunService5.RenderStepped:Connect(function()
+		local currentCamera = workspace.CurrentCamera
+		if not currentCamera then
+			return
+		end
+
+		local viewportSize = currentCamera.ViewportSize
+		for _, player in pairs(Players5:GetPlayers()) do
+			if func27(player) and player.Character then
+				local character = player.Character
+				local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+				local head = character:FindFirstChild("Head")
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+				if not humanoidRootPart or not head or not humanoid or humanoid.Health <= 0 then
+					func29(byPlayer[player])
+					local espHighlight = character:FindFirstChild("ESP_Highlight")
+					if espHighlight then
+						espHighlight:Destroy()
+					end
+				else
+					byPlayer[player] = byPlayer[player] or {}
+					local value3 = byPlayer[player]
+
+					if flag4 then
+						if character:FindFirstChild("ESP_Highlight") then
+							character:FindFirstChild("ESP_Highlight").FillColor = fillColor
+						else
+							local espHighlight = Instance.new("Highlight")
+							espHighlight.Name = "ESP_Highlight"
+							espHighlight.FillColor = fillColor
+							espHighlight.OutlineColor = Color3.new(1, 1, 1)
+							espHighlight.Parent = character
+						end
+					else
+						local espHighlight = character:FindFirstChild("ESP_Highlight")
+						if espHighlight then
+							espHighlight:Destroy()
+						end
+					end
+
+					local screenPosition, onScreen = currentCamera:WorldToViewportPoint(humanoidRootPart.Position)
+					local screenPosition2, onScreen2 = currentCamera:WorldToViewportPoint(head.Position + Vector3.new(
+						0,
+						0.5,
+						0
+					))
+					local screenPosition3, onScreen3 = currentCamera:WorldToViewportPoint(humanoidRootPart.Position - Vector3.new(
+						0,
+						3,
+						0
+					))
+					if onScreen and onScreen2 and onScreen3 then
+						if flag5 then
+							if not value3.NameTag then
+								value3.NameTag = func31("Text", {
+									Size = 14,
+									Center = true,
+									Outline = true,
+									OutlineColor = Color3.new(0, 0, 0),
+								})
+							end
+							if value3.NameTag then
+								value3.NameTag.Text = player.Name
+								value3.NameTag.Position = Vector2.new(
+									screenPosition.X,
+									screenPosition2.Y - 20
+								)
+								value3.NameTag.Color = fillColor
+								value3.NameTag.Visible = true
+							end
+						elseif value3.NameTag then
+							value3.NameTag.Visible = false
+						end
+
+						local number6 = math.abs(screenPosition2.Y - screenPosition3.Y)
+						local number7 = number6 / 2
+						local position = Vector2.new(
+							screenPosition2.X - number7 / 2,
+							screenPosition2.Y
+						)
+						if flag6 then
+							if not value3.Box then
+								value3.Box = func31("Square", { Thickness = 1.5, Filled = false })
+							end
+							if value3.Box then
+								value3.Box.Size = Vector2.new(number7, number6)
+								value3.Box.Position = position
+								value3.Box.Color = fillColor
+								value3.Box.Visible = true
+							end
+						elseif value3.Box then
+							value3.Box.Visible = false
+						end
+
+						if flag7 then
+							if not value3.Tracer then
+								value3.Tracer = func31("Line", { Thickness = 1.5 })
+							end
+							if value3.Tracer then
+								value3.Tracer.From = Vector2.new(viewportSize.X / 2, viewportSize.Y)
+								value3.Tracer.To = Vector2.new(screenPosition.X, screenPosition.Y)
+								value3.Tracer.Color = fillColor
+								value3.Tracer.Visible = true
+							end
+						elseif value3.Tracer then
+							value3.Tracer.Visible = false
+						end
+
+						if flag8 then
+							if not value3.HealthBg then
+								value3.HealthBg = func31("Square", {
+									Thickness = 0,
+									Filled = true,
+									Color = Color3.new(0, 0, 0),
+								})
+							end
+							if not value3.HealthBar then
+								value3.HealthBar = func31("Square", {
+									Thickness = 0,
+									Filled = true,
+									Color = Color3.fromRGB(0, 255, 100),
+								})
+							end
+
+							if value3.HealthBg and value3.HealthBar then
+								local position2 = Vector2.new(
+									screenPosition2.X - number7 / 2 - 6,
+									screenPosition2.Y
+								)
+								value3.HealthBg.Size = Vector2.new(4, number6)
+								value3.HealthBg.Position = position2
+								value3.HealthBg.Visible = true
+								local number8 = math.clamp(
+									humanoid.Health / humanoid.MaxHealth,
+									0,
+									1
+								)
+								value3.HealthBar.Size = Vector2.new(4, number6 * number8)
+								value3.HealthBar.Position = Vector2.new(
+									position2.X,
+									position2.Y + number6 * (1 - number8)
+								)
+								value3.HealthBar.Visible = true
+							end
+						else
+							if value3.HealthBg then
+								value3.HealthBg.Visible = false
+							end
+							if value3.HealthBar then
+								value3.HealthBar.Visible = false
+							end
+						end
+
+						if flag10 then
+							if not value3.PosTag then
+								value3.PosTag = func31("Text", {
+									Size = 12,
+									Center = true,
+									Outline = true,
+									OutlineColor = Color3.new(0, 0, 0),
+								})
+							end
+							if value3.PosTag then
+								local distance = (humanoidRootPart.Position - currentCamera.CFrame.Position).Magnitude
+								value3.PosTag.Text = string.format(
+									"[%d, %d, %d] 距离: %d",
+									humanoidRootPart.Position.X,
+									humanoidRootPart.Position.Y,
+									humanoidRootPart.Position.Z,
+									distance
+								)
+								value3.PosTag.Position = Vector2.new(
+									screenPosition2.X,
+									screenPosition3.Y + 4
+								)
+								value3.PosTag.Color = Color3.fromRGB(255, 255, 0)
+								value3.PosTag.Visible = true
+							end
+						elseif value3.PosTag then
+							value3.PosTag.Visible = false
+						end
+
+						if flag9 then
+							local result18 = func28(character)
+							local list3 = {
+								{ result18.Head, result18.UpperTorso },
+								{ result18.UpperTorso, result18.LowerTorso },
+								{ result18.UpperTorso, result18.LeftUpperArm },
+								{ result18.LeftUpperArm, result18.LeftLowerArm },
+								{ result18.UpperTorso, result18.RightUpperArm },
+								{ result18.RightUpperArm, result18.RightLowerArm },
+								{ result18.LowerTorso, result18.LeftUpperLeg },
+								{ result18.LeftUpperLeg, result18.LeftLowerLeg },
+								{ result18.LowerTorso, result18.RightUpperLeg },
+								{ result18.RightUpperLeg, result18.RightLowerLeg },
+							}
+
+							value3.SkeletonLines = value3.SkeletonLines or {}
+
+							local skeletonLineIndex = 1
+							for _, item in ipairs(list3) do
+								local value4 = item[1]
+								local value5 = item[2]
+								if not (value4 and value5) then
+									continue
+								end
+								local screenPosition4, onScreen4 = currentCamera:WorldToViewportPoint(value4.Position)
+								local screenPosition5, onScreen5 = currentCamera:WorldToViewportPoint(value5.Position)
+								if onScreen4 and onScreen5 then
+									local skeletonLine = value3.SkeletonLines[skeletonLineIndex]
+									if not skeletonLine then
+										skeletonLine = func31("Line", { Thickness = 1 })
+										value3.SkeletonLines[skeletonLineIndex] = skeletonLine
+									end
+									if skeletonLine then
+										skeletonLine.From = Vector2.new(
+											screenPosition4.X,
+											screenPosition4.Y
+										)
+										skeletonLine.To = Vector2.new(
+											screenPosition5.X,
+											screenPosition5.Y
+										)
+										skeletonLine.Color = fillColor
+										skeletonLine.Visible = true
+									end
+								elseif value3.SkeletonLines[skeletonLineIndex] then
+									value3.SkeletonLines[skeletonLineIndex].Visible = false
+								end
+
+								skeletonLineIndex += 1
+							end
+
+							for i = skeletonLineIndex, #value3.SkeletonLines do
+								value3.SkeletonLines[i].Visible = false
+							end
+						elseif value3.SkeletonLines then
+							for _, skeletonLine in ipairs(value3.SkeletonLines) do
+								skeletonLine.Visible = false
+							end
+						end
+					else
+						func29(value3)
+					end
+				end
+			else
+				func29(byPlayer[player])
+				local espHighlight = player.Character
+					and player.Character:FindFirstChild("ESP_Highlight")
+				if espHighlight then
+					espHighlight:Destroy()
+				end
+			end
+		end
+	end)
+
+	Players5.PlayerRemoving:Connect(function(player)
+		local espHighlight = player.Character and player.Character:FindFirstChild("ESP_Highlight")
+		if espHighlight then
+			espHighlight:Destroy()
+		end
+		func30(player)
+	end)
+
+	local result18 = data2.HTab:Section({
+		Title = "ESP透视",
+		Icon = "eye",
+		Opened = true,
+		Collapsible = false,
+	})
+	result18:Paragraph({
+		Title = "ESP",
+		Color = "White",
+		Desc = " ",
+		Image = "user",
+		ImageSize = 20,
+	})
+
+	result18:Dropdown({
+		Value = "只显示对面",
+		Title = "显示队伍",
+		AllowNone = false,
+		Multi = false,
+		Values = { "只显示对面", "只显示队友", "显示所有人" },
+		Callback = function(value3)
+			if value3 == "只显示对面" then
+				text4 = "Enemies"
+				return
+			end
+			if value3 == "只显示队友" then
+				text4 = "Teammates"
+				return
+			end
+			text4 = "All"
+		end,
+	})
+
+	result18:Toggle({
+		Title = "开启人物高亮",
+		Desc = "角色高亮",
+		Callback = function(value3)
+			flag4 = value3
+			if value3 then
+				return
+			end
+			for _, player in pairs(Players5:GetPlayers()) do
+				local espHighlight = player.Character
+					and player.Character:FindFirstChild("ESP_Highlight")
+				if espHighlight then
+					espHighlight:Destroy()
+				end
+			end
+		end,
+	})
+
+	result18:Toggle({
+		Title = "开启名字显示",
+		Callback = function(value3)
+			flag5 = value3
+		end,
+	})
+
+	result18:Toggle({
+		Title = "开启2D方框",
+		Callback = function(value3)
+			flag6 = value3
+		end,
+	})
+
+	result18:Toggle({
+		Title = "开启射线",
+		Callback = function(value3)
+			flag7 = value3
+		end,
+	})
+
+	result18:Toggle({
+		Value = false,
+		Title = "血量条",
+		Callback = function(value3)
+			flag8 = value3
+		end,
+	})
+
+	result18:Toggle({
+		Value = false,
+		Title = "骨骼透视",
+		Callback = function(value3)
+			flag9 = value3
+		end,
+	})
+
+	result18:Toggle({
+		Value = false,
+		Title = "显示位置与距离",
+		Callback = function(value3)
+			flag10 = value3
+		end,
+	})
+
+	local function callback(fillColor2)
+		if typeof(fillColor2) ~= "Color3" then
+			if typeof(fillColor2) ~= "table"
+				or not fillColor2.R
+				or not fillColor2.G
+				or not fillColor2.B
+			then
+				return
+			end
+			fillColor2 = Color3.new(fillColor2.R, fillColor2.G, fillColor2.B)
+		end
+		fillColor = fillColor2
+		for _, player in pairs(Players5:GetPlayers()) do
+			local espHighlight = player.Character
+				and player.Character:FindFirstChild("ESP_Highlight")
+			if espHighlight then
+				espHighlight.FillColor = fillColor2
+				espHighlight.OutlineColor = Color3.new(1, 1, 1)
+			end
+		end
+	end
+
+	local colorPicker = data2.HTab.ColorPicker or data2.HTab.Colorpicker
+	if colorPicker then
+		pcall(function()
+			colorPicker(data2.HTab, {
+				Title = "ESP颜色",
+				Transparency = 0,
+				Default = fillColor,
+				Callback = callback,
+			})
+		end)
+	else
+		warn("当前 WindUI版本不支持 ColorPicker")
+	end
+
+	local silentAimSettings = {
+		Enabled = false,
+		TeamCheck = true,
+		VisibleCheck = false,
+		TargetPart = "HumanoidRootPart",
+		SilentAimMethod = "Raycast",
+		FOVRadius = 130,
+		FixedFOV = true,
+		HitChance = 100,
+		HeadshotChanceEnabled = false,
+		HeadshotChance = 0,
+		MaxDistance = 500,
+		PriorityMode = "准星最近",
+		Wallbang = false,
+		ShowTarget = false,
+		ToggleKey = "RightAlt",
+	}
+
+	getgenv().SilentAimSettings = silentAimSettings
+
+	local Players6 = game:GetService("Players")
+	local RunService6 = game:GetService("RunService")
+	local UserInputService = game:GetService("UserInputService")
+
+	local currentCamera = workspace.CurrentCamera
+	local localPlayer9 = Players6.LocalPlayer
+	local mouse = localPlayer9:GetMouse()
+	local list3 = { "Head", "HumanoidRootPart" }
+	local data7 = {}
+
+	local data8 = {
+		FindPartOnRayWithIgnoreList = {
+			ArgCountRequired = 3,
+			Args = { "Instance", "Ray", "table", "boolean", "boolean" },
+		},
+		FindPartOnRayWithWhitelist = {
+			ArgCountRequired = 3,
+			Args = { "Instance", "Ray", "table", "boolean" },
+		},
+		FindPartOnRay = {
+			ArgCountRequired = 2,
+			Args = { "Instance", "Ray", "Instance", "boolean", "boolean" },
+		},
+		Raycast = {
+			ArgCountRequired = 3,
+			Args = { "Instance", "Vector3", "Vector3", "RaycastParams" },
+		},
+	}
+
+	local function func32(value3)
+		local number6 = math.floor(value3)
+		return math.random() <= number6 / 100
+	end
+
+	local function func33(position)
+		local screenPosition, onScreen = currentCamera:WorldToViewportPoint(position)
+		return Vector2.new(screenPosition.X, screenPosition.Y), onScreen
+	end
+
+	local function func34(value3, object)
+		local count2 = 0
+		if #value3 < object.ArgCountRequired then
+			return false
+		end
+		for key, value4 in next, value3 do
+			if typeof(value4) == object.Args[key] then
+				count2 += 1
+			end
+		end
+		return object.ArgCountRequired <= count2
+	end
+
+	local function func35(origin, position)
+		return (position - origin).Unit * 1000
+	end
+
+	local function func36(humanoidRootPart)
+		if not humanoidRootPart then
+			return false
+		end
+		local character = localPlayer9.Character
+		if not (character and character:FindFirstChild("Head")) then
+			return false
+		end
+		local position = character.Head.Position
+		local delta = humanoidRootPart.Position - position
+		local raycastParams = RaycastParams.new()
+		raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+		raycastParams.FilterDescendantsInstances = { character, humanoidRootPart.Parent }
+		local raycastResult = workspace:Raycast(
+			position,
+			delta.Unit * delta.Magnitude,
+			raycastParams
+		)
+		return not raycastResult
+	end
+
+	local function func37()
+		local character = localPlayer9.Character
+		if not character or not character:FindFirstChild("HumanoidRootPart") then
+			return nil
+		end
+		local humanoidRootPart = character.HumanoidRootPart
+		local mouseLocation = silentAimSettings.FixedFOV and currentCamera.ViewportSize / 2
+			or UserInputService:GetMouseLocation()
+		local list4 = {}
+		for _, player in ipairs(Players6:GetPlayers()) do
+			if player == localPlayer9
+				or silentAimSettings.TeamCheck and player.Team == localPlayer9.Team
+			then
+				continue
+			end
+			local character2 = player.Character
+			local humanoid = character2 and character2:FindFirstChildOfClass("Humanoid")
+			local humanoidRootPart2 = character2
+				and humanoid
+				and humanoid.Health > 0
+				and (character2:FindFirstChild(silentAimSettings.TargetPart) or character2:FindFirstChild("HumanoidRootPart"))
+			if not (humanoidRootPart2 and (not silentAimSettings.VisibleCheck or func36(humanoidRootPart2))) then
+				continue
+			end
+
+			local dist = (humanoidRootPart.Position - humanoidRootPart2.Position).Magnitude
+			if not (dist <= silentAimSettings.MaxDistance) then
+				continue
+			end
+
+			if silentAimSettings.PriorityMode == "最近的人(无FOV)" then
+				table.insert(list4, {
+					character = character2,
+					fov = math.huge,
+					dist = dist,
+					health = humanoid.Health,
+				})
+			else
+				local result19, onScreen = func33(humanoidRootPart2.Position)
+				if onScreen then
+					local fov = (mouseLocation - result19).Magnitude
+					if fov <= silentAimSettings.FOVRadius then
+						table.insert(list4, {
+							character = character2,
+							fov = fov,
+							dist = dist,
+							health = humanoid.Health,
+						})
+					end
+				end
+			end
+		end
+
+		if #list4 == 0 then
+			return nil
+		end
+
+		table.sort(list4, function(a, b)
+			if silentAimSettings.PriorityMode == "最低血量" then
+				return a.health < b.health
+			end
+			if silentAimSettings.PriorityMode == "距离最近"
+				or silentAimSettings.PriorityMode == "最近的人(无FOV)"
+			then
+				return a.dist < b.dist
+			end
+			return a.fov < b.fov
+		end)
+
+		return list4[1].character
+	end
+
+	local value3
+	RunService6.RenderStepped:Connect(function()
+		value3 = nil
+		if not silentAimSettings.Enabled then
+			return
+		end
+		local character = func37()
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local humanoidRootPart = humanoid
+			and humanoid.Health > 0
+			and (character:FindFirstChild(silentAimSettings.TargetPart) or character:FindFirstChild("HumanoidRootPart"))
+		if humanoidRootPart then
+			local head = silentAimSettings.HeadshotChanceEnabled
+				and func32(silentAimSettings.HeadshotChance)
+				and character:FindFirstChild("Head")
+			if head then
+				humanoidRootPart = head
+			end
+			value3 = humanoidRootPart
+		end
+	end)
+
+	local func38
+	func38 = hookmetamethod(game, "__namecall", newcclosure(function(...)
+		local key = getnamecallmethod()
+		local list4 = { ... }
+		local value4 = list4[1]
+		if silentAimSettings.Enabled
+			and not checkcaller()
+			and func32(silentAimSettings.HitChance)
+			and value3
+		then
+			local silentAimMethod = silentAimSettings.SilentAimMethod
+			if key == "FindPartOnRayWithIgnoreList" and silentAimMethod == key
+				or key == "FindPartOnRayWithWhitelist" and silentAimMethod == key
+				or (key == "FindPartOnRay" or key == "findPartOnRay") and silentAimMethod:lower() == key:lower(
+				)
+			then
+				if func34(list4, data8[key] or data8.FindPartOnRay) then
+					if silentAimSettings.Wallbang then
+						return value3, value3.Position, value3.CFrame.LookVector, value3.Material
+					end
+					list4[2] = Ray.new(list4[2].Origin, func35(list4[2].Origin, value3.Position))
+					return func38(unpack(list4))
+				end
+			elseif key == "Raycast" and silentAimMethod == key then
+				if func34(list4, data8.Raycast) then
+					if not silentAimSettings.Wallbang then
+						list4[3] = func35(list4[2], value3.Position)
+						return func38(unpack(list4))
+					end
+					local result19 = func35(list4[2], value3.Position)
+					local raycastParams = RaycastParams.new()
+					raycastParams.FilterType = Enum.RaycastFilterType.Include
+					raycastParams.FilterDescendantsInstances = { value3.Parent }
+					return func38(value4, list4[2], result19, raycastParams)
+				end
+			elseif (key == "ScreenPointToRay" or key == "ViewportPointToRay")
+				and silentAimMethod == key
+				and value4 == currentCamera
+			then
+				local position = currentCamera.CFrame.Position
+				local direction = (value3.Position - position).Unit
+				return Ray.new(position, direction)
+			end
+		end
+
+		return func38(...)
+	end))
+
+	local func39
+	func39 = hookmetamethod(game, "__index", newcclosure(function(value4, value5)
+		if value4 == mouse
+			and not checkcaller()
+			and silentAimSettings.Enabled
+			and silentAimSettings.SilentAimMethod == "Mouse.Hit/Target"
+			and value3
+		then
+			if value5 == "Target" or value5 == "target" then
+				return value3
+			end
+			if value5 == "Hit" or value5 == "hit" then
+				return value3.CFrame
+			end
+		end
+		return func39(value4, value5)
+	end))
+
+	local result19 = data2.AWTab:Section({
+		Title = "静默自瞄",
+		Icon = "crosshair",
+		Opened = true,
+		Collapsible = false,
+	})
+	result19:Paragraph({
+		Title = "静默自瞄",
+		Desc = " ",
+		Image = "crosshair",
+		ImageSize = 20,
+		Color = Color3.fromHex("#30ff6a"),
+	})
+
+	result19:Toggle({
+		Value = false,
+		Title = "静默自瞄",
+		Desc = "成为黑壳",
+		Callback = function(enabled)
+			silentAimSettings.Enabled = enabled
+			if not enabled then
+				value3 = nil
+			end
+		end,
+	})
+
+	result19:Toggle({
+		Value = true,
+		Title = "队伍检查",
+		Desc = "不锁队友",
+		Callback = function(teamCheck)
+			silentAimSettings.TeamCheck = teamCheck
+		end,
+	})
+
+	result19:Toggle({
+		Value = false,
+		Title = "可见性检查",
+		Desc = "隔着墙不锁",
+		Callback = function(visibleCheck)
+			silentAimSettings.VisibleCheck = visibleCheck
+		end,
+	})
+
+	result19:Toggle({
+		Value = false,
+		Title = "穿墙 (Wallbang)",
+		Desc = " ",
+		Callback = function(wallbang)
+			silentAimSettings.Wallbang = wallbang
+		end,
+	})
+
+	result19:Dropdown({
+		Value = "Raycast",
+		Title = "静默方式",
+		Values = {
+			"Raycast",
+			"FindPartOnRay",
+			"FindPartOnRayWithWhitelist",
+			"FindPartOnRayWithIgnoreList",
+			"ScreenPointToRay",
+			"ViewportPointToRay",
+			"Ray",
+			"Mouse.Hit/Target",
+		},
+		Callback = function(silentAimMethod)
+			silentAimSettings.SilentAimMethod = silentAimMethod
+		end,
+	})
+
+	result19:Dropdown({
+		Value = "HumanoidRootPart",
+		Title = "瞄准部位",
+		Values = { "Head", "HumanoidRootPart", "Random" },
+		Callback = function(targetPart)
+			silentAimSettings.TargetPart = targetPart
+		end,
+	})
+
+	result19:Dropdown({
+		Value = "准星最近",
+		Title = "优先模式",
+		Values = { "准星最近", "距离最近", "最低血量", "最近的人(无FOV)" },
+		Callback = function(priorityMode)
+			silentAimSettings.PriorityMode = priorityMode
+		end,
+	})
+
+	result19:Input({
+		Value = "130",
+		Title = "FOV范围",
+		Desc = "默认130",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local fovRadius = tonumber(value4)
+			if fovRadius and fovRadius > 0 then
+				silentAimSettings.FOVRadius = fovRadius
+			end
+		end,
+	})
+
+	result19:Input({
+		Value = "500",
+		Title = "最大距离",
+		Desc = "默认500",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local maxDistance = tonumber(value4)
+			if maxDistance and maxDistance > 0 then
+				silentAimSettings.MaxDistance = maxDistance
+			end
+		end,
+	})
+
+	result19:Input({
+		Value = "100",
+		Title = "命中率%",
+		Desc = "0-100",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local number6 = tonumber(value4)
+			if number6 then
+				silentAimSettings.HitChance = math.clamp(number6, 0, 100)
+			end
+		end,
+	})
+
+	result19:Toggle({
+		Value = false,
+		Title = "启用爆头概率",
+		Callback = function(headshotChanceEnabled)
+			silentAimSettings.HeadshotChanceEnabled = headshotChanceEnabled
+		end,
+	})
+
+	result19:Input({
+		Value = "0",
+		Title = "爆头概率%",
+		Desc = "0-100",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local number6 = tonumber(value4)
+			if number6 then
+				silentAimSettings.HeadshotChance = math.clamp(number6, 0, 100)
+			end
+		end,
+	})
+
+	local function func40()
+		local names = {}
+		for _, player in ipairs(Players5:GetPlayers()) do
+			if player ~= localPlayer8
+				and (not SilentAim or not SilentAim.TeamCheck or player.Team ~= localPlayer8.Team)
+			then
+				table.insert(names, player.Name)
+			end
+		end
+		return names
+	end
+
+	result19:Dropdown({
+		Title = "移出不静默自瞄的玩家",
+		Desc = "移出不静默自瞄的玩家",
+		AllowNone = true,
+		Values = func40(),
+		Callback = function() end,
+	})
+
+	local Players7 = game:GetService("Players")
+	local RunService7 = game:GetService("RunService")
+
+	local localPlayer10 = Players7.LocalPlayer
+	local flag11 = false
+	local number6 = 10
+	local flag12 = true
+	local byHumanoidRootPart = {}
+
+	local function func41(player)
+		if not flag12 then
+			return false
+		end
+		if localPlayer10.Team and player.Team and localPlayer10.Team == player.Team then
+			return true
+		end
+		return false
+	end
+
+	local function func42()
+		for _, player in ipairs(Players7:GetPlayers()) do
+			local humanoidRootPart = player.Character
+				and player.Character:FindFirstChild("HumanoidRootPart")
+			if not (humanoidRootPart and byHumanoidRootPart[humanoidRootPart]) then
+				continue
+			end
+			pcall(function()
+				humanoidRootPart.Size = byHumanoidRootPart[humanoidRootPart].Size
+				humanoidRootPart.Transparency = byHumanoidRootPart[humanoidRootPart].Transparency
+				humanoidRootPart.Color = byHumanoidRootPart[humanoidRootPart].Color
+				humanoidRootPart.Material = byHumanoidRootPart[humanoidRootPart].Material
+				humanoidRootPart.CanCollide = byHumanoidRootPart[humanoidRootPart].CanCollide
+				byHumanoidRootPart[humanoidRootPart] = nil
+			end)
+		end
+	end
+
+	local function onRenderStepped()
+		if not flag11 then
+			func42()
+			return
+		end
+
+		for _, player in ipairs(Players7:GetPlayers()) do
+			local flag13 = false
+			if player ~= localPlayer10 and player.Character and not func41(player) then
+				flag13 = true
+			end
+
+			local humanoidRootPart = player.Character
+				and player.Character:FindFirstChild("HumanoidRootPart")
+			if not humanoidRootPart then
+				continue
+			end
+
+			pcall(function()
+				if flag13 then
+					if not byHumanoidRootPart[humanoidRootPart] then
+						byHumanoidRootPart[humanoidRootPart] = {
+							Size = humanoidRootPart.Size,
+							Transparency = humanoidRootPart.Transparency,
+							Color = humanoidRootPart.Color,
+							Material = humanoidRootPart.Material,
+							CanCollide = humanoidRootPart.CanCollide,
+						}
+					end
+					humanoidRootPart.Size = Vector3.new(number6, number6, number6)
+					humanoidRootPart.Transparency = 0.5
+					humanoidRootPart.Color = Color3.fromRGB(255, 255, 255)
+					humanoidRootPart.Material = Enum.Material.Neon
+					humanoidRootPart.CanCollide = false
+					return
+				end
+
+				if byHumanoidRootPart[humanoidRootPart] then
+					humanoidRootPart.Size = byHumanoidRootPart[humanoidRootPart].Size
+					humanoidRootPart.Transparency = byHumanoidRootPart[humanoidRootPart].Transparency
+					humanoidRootPart.Color = byHumanoidRootPart[humanoidRootPart].Color
+					humanoidRootPart.Material = byHumanoidRootPart[humanoidRootPart].Material
+					humanoidRootPart.CanCollide = byHumanoidRootPart[humanoidRootPart].CanCollide
+					byHumanoidRootPart[humanoidRootPart] = nil
+				end
+			end)
+		end
+	end
+
+	local connection2
+
+	local function func43()
+		connection2 = connection2 or RunService7.RenderStepped:Connect(onRenderStepped)
+	end
+
+	local function func44()
+		if connection2 then
+			connection2:Disconnect()
+			connection2 = nil
+		end
+		func42()
+	end
+
+	local result20 = data2.AWTab:Section({
+		Title = "碰撞箱扩展",
+		Icon = "square",
+		Opened = true,
+		Collapsible = false,
+	})
+	result20:Paragraph({
+		Title = "碰撞箱扩展",
+		Color = "Green",
+		Desc = "调整玩家的判定框大小",
+		Image = "crosshair",
+		ImageSize = 20,
+	})
+
+	result20:Toggle({
+		Value = false,
+		Title = "碰撞箱扩展(大部分游戏可用)",
+		Desc = "开启后放大玩家判定框",
+		Callback = function(value4)
+			flag11 = value4
+			if value4 then
+				func43()
+				return
+			end
+			func44()
+		end,
+	})
+
+	result20:Toggle({
+		Value = true,
+		Title = "队伍检查(Team Check)",
+		Desc = "开启后不会影响队友",
+		Callback = function(value4)
+			flag12 = value4
+			onRenderStepped()
+		end,
+	})
+
+	result20:Input({
+		Value = "10",
+		Title = "碰撞箱大小",
+		Desc = "输入数字",
+		Placeholder = "输入数字...",
+		Callback = function(value4)
+			local number7 = tonumber(value4)
+			if number7 and number7 > 0 and number7 <= 50 then
+				number6 = number7
+				onRenderStepped()
+			end
+		end,
+	})
+
+	localPlayer10.CharacterAdded:Connect(function()
+		task.wait(0.2)
+		if flag11 then
+			onRenderStepped()
+			return
+		end
+		func42()
+	end)
+
+	local Players8 = game:GetService("Players")
+	local RunService8 = game:GetService("RunService")
+	local UserInputService2 = game:GetService("UserInputService")
+
+	local currentCamera2 = workspace.CurrentCamera
+	local localPlayer11 = Players8.LocalPlayer
+
+	local data9 = {
+		Enabled = false,
+		FOV = 200,
+		TeamCheck = true,
+		VisibleCheck = false,
+		TargetPart = "Head",
+		MaxDistance = 1000,
+		Smoothness = 0.25,
+		OnlyHold = false,
+		Priority = "准星最近",
+	}
+
+	local function func45(player)
+		if data9.TeamCheck then
+			return localPlayer11.Team and player.Team and localPlayer11.Team == player.Team
+		end
+		return false
+	end
+
+	local function func46(humanoidRootPart, character)
+		if not humanoidRootPart or not character then
+			return false
+		end
+		local character2 = localPlayer11.Character
+		local head = character2 and character2:FindFirstChild("Head")
+		if not head then
+			return false
+		end
+		local raycastParams = RaycastParams.new()
+		raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+		raycastParams.FilterDescendantsInstances = { character2, character }
+		local raycastResult = workspace:Raycast(
+			head.Position,
+			humanoidRootPart.Position - head.Position,
+			raycastParams
+		)
+		return not raycastResult
+	end
+
+	local function func47()
+		local character = localPlayer11.Character
+		if not character or not character:FindFirstChild("HumanoidRootPart") then
+			return nil, nil
+		end
+		local humanoidRootPart = character.HumanoidRootPart
+		local number7 = currentCamera2.ViewportSize / 2
+		local huge = math.huge
+		local character2
+		local humanoidRootPart2
+		for _, player in ipairs(Players8:GetPlayers()) do
+			if not (player ~= localPlayer11 and not func45(player) and player.Character) then
+				continue
+			end
+			local character3 = player.Character
+			local humanoid = character3:FindFirstChildOfClass("Humanoid")
+			local humanoidRootPart3 = humanoid
+				and humanoid.Health > 0
+				and (character3:FindFirstChild(data9.TargetPart) or character3:FindFirstChild("HumanoidRootPart"))
+			if not (humanoidRootPart3 and (not data9.VisibleCheck or func46(
+				humanoidRootPart3,
+				character3
+			))) then
+				continue
+			end
+
+			local distance = (humanoidRootPart.Position - humanoidRootPart3.Position).Magnitude
+			if not (distance <= data9.MaxDistance) then
+				continue
+			end
+
+			local screenPosition, onScreen = currentCamera2:WorldToViewportPoint(humanoidRootPart3.Position)
+			if not onScreen then
+				continue
+			end
+
+			local distance2 = (Vector2.new(screenPosition.X, screenPosition.Y) - number7).Magnitude
+			if not (distance2 <= data9.FOV) then
+				continue
+			end
+
+			local health
+			if data9.Priority == "最低血量" then
+				health = humanoid.Health
+			elseif data9.Priority == "距离最近" then
+				health = distance
+			else
+				health = distance2
+			end
+
+			if health < huge then
+				huge = health
+				character2 = character3
+				humanoidRootPart2 = humanoidRootPart3
+			end
+		end
+
+		return character2, humanoidRootPart2
+	end
+
+	RunService8.RenderStepped:Connect(function(deltaTime)
+		if not data9.Enabled then
+			data9.Target = nil
+			data9.TargetChar = nil
+			return
+		end
+
+		if data9.OnlyHold then
+			local result21 = UserInputService2:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+			if not result21 then
+				result21 = UserInputService2:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+			end
+			if not result21 then
+				data9.Target = nil
+				data9.TargetChar = nil
+				return
+			end
+		end
+
+		data9.TargetChar, data9.Target = func47()
+		if not data9.Target then
+			return
+		end
+		local position = currentCamera2.CFrame.Position
+		local position2 = data9.Target.Position
+		local cframe = CFrame.new(position, position2)
+		currentCamera2.CFrame = currentCamera2.CFrame:Lerp(
+			cframe,
+			math.clamp(data9.Smoothness, 0.01, 1)
+		)
+	end)
+
+	local result21 = data2.ez:Section({
+		Title = "自瞄",
+		Icon = "crosshair",
+		Opened = true,
+		Collapsible = false,
+	})
+	result21:Toggle({
+		Value = false,
+		Title = "开启自瞄 (锁视角)",
+		Callback = function(enabled)
+			data9.Enabled = enabled
+			if not enabled then
+				data9.Target = nil
+				data9.TargetChar = nil
+			end
+		end,
+	})
+
+	result21:Toggle({
+		Value = true,
+		Title = "队伍检查",
+		Callback = function(teamCheck)
+			data9.TeamCheck = teamCheck
+		end,
+	})
+
+	result21:Toggle({
+		Value = false,
+		Title = "可见性检查",
+		Callback = function(visibleCheck)
+			data9.VisibleCheck = visibleCheck
+		end,
+	})
+
+	result21:Dropdown({
+		Value = "Head",
+		Title = "瞄准部位",
+		Values = { "Head", "HumanoidRootPart", "UpperTorso", "LowerTorso" },
+		Callback = function(targetPart)
+			data9.TargetPart = targetPart
+		end,
+	})
+
+	result21:Dropdown({
+		Value = "准星最近",
+		Title = "优先模式",
+		Values = { "准星最近", "距离最近", "最低血量" },
+		Callback = function(priority)
+			data9.Priority = priority
+		end,
+	})
+
+	result21:Input({
+		Value = "200",
+		Title = "FOV范围",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local fov = tonumber(value4)
+			if fov then
+				data9.FOV = fov
+			end
+		end,
+	})
+
+	result21:Input({
+		Value = "1000",
+		Title = "最大距离",
+		Placeholder = "输入数字",
+		Callback = function(value4)
+			local maxDistance = tonumber(value4)
+			if maxDistance then
+				data9.MaxDistance = maxDistance
+			end
+		end,
+	})
+
+	result21:Input({
+		Value = "0.25",
+		Title = "平滑度 (0.01-1)",
+		Desc = "越小越慢，越大越快",
+		Placeholder = "0.25",
+		Callback = function(value4)
+			local number7 = tonumber(value4)
+			if number7 then
+				data9.Smoothness = math.clamp(number7, 0.01, 1)
+			end
+		end,
+	})
+
+	return
+end
+
+game:GetService("StarterGui"):SetCore("SendNotification", {
+	Title = "加载失败",
+	Text = "请检查网络或注入器！",
+	Duration = 5,
+})
